@@ -334,6 +334,7 @@
           <button type="button" data-tourney-tier="Masters" class="tourney-tier-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Masters</button>
           <button type="button" data-tourney-tier="LOCK//IN" class="tourney-tier-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">LOCK//IN</button>
           <button type="button" data-tourney-tier="EWC" class="tourney-tier-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">EWC</button>
+          <button type="button" data-tourney-tier="Event" class="tourney-tier-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">이벤트 · 오프시즌</button>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2.5">
@@ -1725,8 +1726,7 @@
         roster: [
           { handle: 'xffero', playerId: null, flag: '🇮🇩', role: 'Sentinel', roleKo: '감시자', isIGL: false },
           { handle: 'Monyet', playerId: null, flag: '🇮🇩', role: 'Controller', roleKo: '전략가', isIGL: false },
-          { handle: 'Jemkin', playerId: null, flag: '🇷🇺', role: 'Duelist', roleKo: '타격대', isIGL: false },
-          { handle: 'Kushy', playerId: null, flag: '🇮🇩', role: 'Initiator', roleKo: '척후대', isIGL: false }
+          { handle: 'Jemkin', playerId: null, flag: '🇷🇺', role: 'Duelist', roleKo: '타격대', isIGL: false }
         ]
       },
       {
@@ -2284,23 +2284,31 @@
     // Verified VCT Global International Tournaments (2021–2026, Liquipedia & Wikipedia)
     const INTERNATIONAL_EVENTS = [
       // 2026
+      { id: 'ev-2026-rbhg', year: '2026', tier: 'Event', status: 'upcoming', name: 'Red Bull Home Ground 2026', date: '2026.12.10 – 12.13', location: '🇺🇸 로스앤젤레스', prize: '$100,000', winner: 'TBD', winnerLeague: '', runnerUp: 'TBD', runnerUpLeague: '', score: '개최 예정', note: '10개 팀 참가 글로벌 오프시즌 초청전 (LA 개최 예정)' },
+      { id: 'ev-2026-radiant', year: '2026', tier: 'Event', status: 'ongoing', name: 'VALORANT Radiant International Invitational 2026', date: '2026.12.06 – 12.12', location: '🇨🇳 샤먼', prize: '초청전', winner: 'TBD', winnerLeague: '', runnerUp: 'TBD', runnerUpLeague: '', score: '진행 중', note: 'TJ Sports 주최 6팀 VCT 파트너 시리즈 (AG·LEV·TE·VIT·JDG·GEN 참가)' },
+      { id: 'ev-2026-sem', year: '2026', tier: 'Event', name: 'Shanghai Esports Masters 2026', date: '2026.12.05 – 12.06', location: '🇨🇳 상하이', prize: '초청전', winner: 'Fnatic', winnerLeague: 'EMEA', runnerUp: 'Bilibili Gaming', runnerUpLeague: 'CN', score: '3 : 2', note: 'Fnatic 2027 신로스터(valyn·marteen·Minny·kaajak·Cloud) 데뷔전 우승 (3-4위: DRG·EDG)' },
       { id: 'ev-2026-ch', year: '2026', tier: 'Champions', name: 'VALORANT Champions 2026', date: '2026.09.24 – 10.18', location: '🇨🇳 상하이', prize: '$2,250,000', winner: 'LOUD', winnerLeague: 'Americas', runnerUp: 'Team Vitality', runnerUpLeague: 'EMEA', score: '3 : 1', note: 'LOUD, 사상 최초 Champions 2회 우승 달성 (MVP: erde)' },
       { id: 'ev-2026-ewc', year: '2026', tier: 'EWC', name: 'Esports World Cup 2026', date: '2026.07.02 – 07.12', location: '🇫🇷 파리', prize: '$2,000,000', winner: '100 Thieves', winnerLeague: 'Americas', runnerUp: 'NRG', runnerUpLeague: 'Americas', score: '결승 승', note: '아메리카스 내전 결승, 100 Thieves 우승' },
       { id: 'ev-2026-lon', year: '2026', tier: 'Masters', name: 'VALORANT Masters London 2026', date: '2026.06.06 – 06.21', location: '🇬🇧 런던', prize: '$1,000,000', winner: 'Leviatán', winnerLeague: 'Americas', runnerUp: 'Paper Rex', runnerUpLeague: 'Pacific', score: '3 : 2', note: '풀세트 접전 끝 Leviatán 구단 첫 마스터스 우승' },
       { id: 'ev-2026-san', year: '2026', tier: 'Masters', name: 'VALORANT Masters Santiago 2026', date: '2026.02.28 – 03.15', location: '🇨🇱 산티아고', prize: '$1,000,000', winner: 'Nongshim RedForce', winnerLeague: 'Pacific', runnerUp: 'Paper Rex', runnerUpLeague: 'Pacific', score: '3 : 0', note: '퍼시픽 내전 결승, 농심 레드포스 셧아웃 우승 (MVP: Dambi)' },
 
       // 2025
+      { id: 'ev-2025-svl', year: '2025', tier: 'Event', name: 'SOOP VALORANT League 2025', date: '2025.12.02 – 12.07', location: '🇰🇷 서울', prize: '$80,000', winner: 'T1', winnerLeague: 'Pacific', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '3 : 2', note: '서울 개최 오프시즌 초청전, T1 풀세트 접전 끝 우승 (우승 $25,000)' },
+      { id: 'ev-2025-rbhg', year: '2025', tier: 'Event', name: 'Red Bull Home Ground 2025', date: '2025.11.13 – 11.16', location: '🇺🇸 뉴욕', prize: '$100,000', winner: 'G2 Esports', winnerLeague: 'Americas', runnerUp: 'NRG', runnerUpLeague: 'Americas', score: '3 : 0', note: '뉴욕 17개 팀 참가 오프시즌 초청전, G2 Esports 셧아웃 우승 (우승 $50,000)' },
       { id: 'ev-2025-ch', year: '2025', tier: 'Champions', name: 'VALORANT Champions 2025', date: '2025.09.12 – 10.05', location: '🇫🇷 파리', prize: '$2,250,000', winner: 'NRG', winnerLeague: 'Americas', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '결승 승', note: 'Ethan 사상 첫 개인 Champions 2회 우승 달성' },
       { id: 'ev-2025-ewc', year: '2025', tier: 'EWC', name: 'Esports World Cup 2025', date: '2025.07.08 – 07.13', location: '🇸🇦 리야드', prize: '$1,250,000', winner: 'Team Heretics', winnerLeague: 'EMEA', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '결승 승', note: 'EMEA 내전 결승, Team Heretics 첫 국제대회 우승' },
       { id: 'ev-2025-tor', year: '2025', tier: 'Masters', name: 'VALORANT Masters Toronto 2025', date: '2025.06.07 – 06.22', location: '🇨🇦 토론토', prize: '$1,000,000', winner: 'Paper Rex', winnerLeague: 'Pacific', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '결승 승', note: 'Paper Rex 숙원의 첫 국제대회 트로피 획득' },
       { id: 'ev-2025-bkk', year: '2025', tier: 'Masters', name: 'VALORANT Masters Bangkok 2025', date: '2025.02.20 – 03.02', location: '🇹🇭 방콕', prize: '$500,000', winner: 'T1', winnerLeague: 'Pacific', runnerUp: 'G2 Esports', runnerUpLeague: 'Americas', score: '3 : 2', note: 'stax·BuZz·Meteor·iZu의 T1 풀세트 명승부 우승 (MVP: Meteor)' },
 
       // 2024
+      { id: 'ev-2024-rbhg5', year: '2024', tier: 'Event', name: 'Red Bull Home Ground #5', date: '2024.11.21 – 11.23', location: '🇩🇪 베를린', prize: '$100,000', winner: 'T1', winnerLeague: 'Pacific', runnerUp: 'Cloud9', runnerUpLeague: 'Americas', score: '3 : 1', note: '베를린 8팀 오프시즌 초청전, T1 우승 (우승 $50,000)' },
       { id: 'ev-2024-ch', year: '2024', tier: 'Champions', name: 'VALORANT Champions 2024', date: '2024.08.01 – 08.25', location: '🇰🇷 서울 · 인천', prize: '$2,250,000', winner: 'EDward Gaming', winnerLeague: 'CN', runnerUp: 'Team Heretics', runnerUpLeague: 'EMEA', score: '3 : 2', note: 'VCT CN 사상 첫 국제대회 우승 (MVP: ZmjjKK)' },
       { id: 'ev-2024-sha', year: '2024', tier: 'Masters', name: 'VALORANT Masters Shanghai 2024', date: '2024.05.23 – 06.09', location: '🇨🇳 상하이', prize: '$1,000,000', winner: 'Gen.G Esports', winnerLeague: 'Pacific', runnerUp: 'Team Heretics', runnerUpLeague: 'EMEA', score: '3 : 2', note: '한국·퍼시픽 리그 사상 첫 국제대회 우승' },
       { id: 'ev-2024-mad', year: '2024', tier: 'Masters', name: 'VALORANT Masters Madrid 2024', date: '2024.03.14 – 03.24', location: '🇪🇸 마드리드', prize: '$500,000', winner: 'Sentinels', winnerLeague: 'Americas', runnerUp: 'Gen.G Esports', runnerUpLeague: 'Pacific', score: '3 : 2', note: 'TenZ·zekken·johnqt의 Sentinels 두 번째 마스터스 우승' },
 
       // 2023
+      { id: 'ev-2023-avl', year: '2023', tier: 'Event', name: 'AfreecaTV VALORANT League 2023', date: '2023.12.10 (결승)', location: '🇰🇷 서울', prize: '우승 $25,000', winner: 'Sentinels', winnerLeague: 'Americas', runnerUp: 'Paper Rex', runnerUpLeague: 'Pacific', score: '3 : 0', note: '서울 개최 오프시즌 초청전, Sentinels 3:0 완승 우승' },
+      { id: 'ev-2023-rbhg4', year: '2023', tier: 'Event', name: 'Red Bull Home Ground #4', date: '2023.11.03 – 11.05', location: '🇯🇵 도쿄', prize: '$100,000', winner: 'Fnatic', winnerLeague: 'EMEA', runnerUp: 'Cloud9', runnerUpLeague: 'Americas', score: '결승 승', note: '도쿄 8팀 오프시즌 초청전, Fnatic 우승' },
       { id: 'ev-2023-ch', year: '2023', tier: 'Champions', name: 'VALORANT Champions 2023', date: '2023.08.06 – 08.26', location: '🇺🇸 로스앤젤레스', prize: '$2,250,000', winner: 'Evil Geniuses', winnerLeague: 'Americas', runnerUp: 'Paper Rex', runnerUpLeague: 'Pacific', score: '3 : 1', note: 'Demon1·Ethan·jawgemo의 EG 언더독 신화 우승' },
       { id: 'ev-2023-tok', year: '2023', tier: 'Masters', name: 'VALORANT Masters Tokyo 2023', date: '2023.06.11 – 06.25', location: '🇯🇵 도쿄 · 지바', prize: '$1,000,000', winner: 'Fnatic', winnerLeague: 'EMEA', runnerUp: 'Evil Geniuses', runnerUpLeague: 'Americas', score: '3 : 0', note: 'Fnatic 사상 최초 국제대회 2연속 우승 달성' },
       { id: 'ev-2023-lock', year: '2023', tier: 'LOCK//IN', name: 'VCT 2023: LOCK//IN São Paulo', date: '2023.02.13 – 03.04', location: '🇧🇷 상파울루', prize: '$500,000', winner: 'Fnatic', winnerLeague: 'EMEA', runnerUp: 'LOUD', runnerUpLeague: 'Americas', score: '3 : 2', note: '파트너십 개막 32팀 토너먼트, Fnatic 3-11 대역전 우승' },
@@ -2320,7 +2328,7 @@
     // 2. APPLICATION STATE & STORAGE
     // =========================================================================
     const STORAGE_KEY = 'vct_transfer_archive_data';
-    const DATA_VERSION = '2026.12.07-v13';
+    const DATA_VERSION = '2026.12.08-v16';
     let state = {
       players: [],
       transfers: [],
@@ -2463,6 +2471,10 @@
           PARTNERED_TEAMS.length = 0;
           data.teams.forEach(t => PARTNERED_TEAMS.push(t));
         }
+        if (Array.isArray(data.tournaments) && data.tournaments.length > 0) {
+          INTERNATIONAL_EVENTS.length = 0;
+          data.tournaments.forEach(ev => INTERNATIONAL_EVENTS.push(ev));
+        }
         saveState();
         const cfg = getAutoSyncSettings();
         cfg.url = url;
@@ -2533,7 +2545,28 @@
           ok: missingIgl.length === 0,
           label: '확정 5인 로스터 IGL 지정',
           detail: missingIgl.length === 0 ? `${confirmedTeams.length}개 확정팀 전원 지정` : `미지정 ${missingIgl.length}팀`
-        }
+        },
+        (() => {
+          const tourneyIds = new Set();
+          let dupTourney = 0;
+          let invalidTourney = 0;
+          let ongoingCnt = 0;
+          let upcomingCnt = 0;
+          INTERNATIONAL_EVENTS.forEach(ev => {
+            if (tourneyIds.has(ev.id)) dupTourney++;
+            tourneyIds.add(ev.id);
+            if (ev.status === 'ongoing') ongoingCnt++;
+            else if (ev.status === 'upcoming') upcomingCnt++;
+            else if (!ev.winner || !ev.score) invalidTourney++;
+          });
+          return {
+            ok: dupTourney === 0 && invalidTourney === 0,
+            label: '국제 · 이벤트 대회 데이터 정합성',
+            detail: dupTourney === 0 && invalidTourney === 0
+              ? `총 ${INTERNATIONAL_EVENTS.length}개 정상 (진행중 ${ongoingCnt} · 예정 ${upcomingCnt})`
+              : `중복 ${dupTourney} · 누락 ${invalidTourney}`
+          };
+        })()
       ];
 
       container.innerHTML = checks.map(c => `
@@ -2985,37 +3018,44 @@
         Champions: 'bg-amber-500/20 text-amber-300 border-amber-400/50',
         Masters: 'bg-val-red/20 text-val-red border-val-red/50',
         'LOCK//IN': 'bg-val-teal/20 text-val-teal border-val-teal/50',
-        EWC: 'bg-purple-500/20 text-purple-300 border-purple-400/50'
+        EWC: 'bg-purple-500/20 text-purple-300 border-purple-400/50',
+        Event: 'bg-sky-500/20 text-sky-300 border-sky-400/50'
       };
       return map[tier] || 'bg-slate-700 text-slate-300 border-slate-600';
     }
 
     function renderTournaments() {
-      // Dynamic Summary KPIs
+      // Dynamic Summary KPIs (exclude ongoing/upcoming TBD events from winner stats)
       const winCounts = {};
       const runnerCounts = {};
       const leagueWins = { Americas: 0, EMEA: 0, Pacific: 0, CN: 0 };
+      const tierCounts = { Champions: 0, Masters: 0, 'LOCK//IN': 0, EWC: 0, Event: 0 };
+
       INTERNATIONAL_EVENTS.forEach(ev => {
+        if (tierCounts[ev.tier] !== undefined) tierCounts[ev.tier]++;
+        if (ev.status === 'ongoing' || ev.status === 'upcoming' || ev.winner === 'TBD') return;
         winCounts[ev.winner] = (winCounts[ev.winner] || 0) + 1;
-        runnerCounts[ev.runnerUp] = (runnerCounts[ev.runnerUp] || 0) + 1;
+        if (ev.runnerUp && ev.runnerUp !== 'TBD') {
+          runnerCounts[ev.runnerUp] = (runnerCounts[ev.runnerUp] || 0) + 1;
+        }
         if (leagueWins[ev.winnerLeague] !== undefined) leagueWins[ev.winnerLeague]++;
       });
 
       const topWinners = Object.entries(winCounts).sort((a, b) => b[1] - a[1]);
-      const maxWin = topWinners[0][1];
+      const maxWin = topWinners.length ? topWinners[0][1] : 0;
       const topWinnerNames = topWinners.filter(x => x[1] === maxWin).map(x => x[0]).join(' · ');
 
       const topRunners = Object.entries(runnerCounts).sort((a, b) => b[1] - a[1]);
-      const maxRunner = topRunners[0][1];
+      const maxRunner = topRunners.length ? topRunners[0][1] : 0;
       const topRunnerNames = topRunners.filter(x => x[1] === maxRunner).map(x => x[0]).join(' · ');
 
       const summaryEl = document.getElementById('tournamentSummaryStrip');
       if (summaryEl) {
         summaryEl.innerHTML = `
           <div class="bg-val-surface border border-val-border rounded-2xl p-4">
-            <p class="text-[11px] font-bold text-slate-400 uppercase">총 국제대회 (2021–2026)</p>
+            <p class="text-[11px] font-bold text-slate-400 uppercase">총 국제 · 이벤트 대회</p>
             <p class="text-2xl font-black text-white mt-1">${INTERNATIONAL_EVENTS.length}개</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Champions 6 · Masters 11 · LOCK//IN 1 · EWC 2</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Ch ${tierCounts.Champions} · Mas ${tierCounts.Masters} · LOCK ${tierCounts['LOCK//IN']} · EWC ${tierCounts.EWC} · 이벤트 ${tierCounts.Event}</p>
           </div>
           <div class="bg-val-surface border border-amber-500/30 rounded-2xl p-4">
             <p class="text-[11px] font-bold text-amber-300 uppercase">🏆 최다 우승 팀 (${maxWin}회)</p>
@@ -3065,51 +3105,83 @@
         return;
       }
 
-      listEl.innerHTML = filtered.map(ev => `
-        <div class="p-4 sm:px-5 hover:bg-val-card/50 transition-colors grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-          <!-- Tournament Info -->
-          <div class="md:col-span-4 space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded text-[10px] font-black border ${getTierBadgeClass(ev.tier)}">${escapeHtml(ev.tier)}</span>
-              <span class="text-sm font-extrabold text-white">${escapeHtml(ev.name)}</span>
-            </div>
-            <p class="text-xs text-slate-400">${escapeHtml(ev.location)} · ${escapeHtml(ev.date)} · <span class="text-slate-300 font-medium">${escapeHtml(ev.prize)}</span></p>
-            <p class="text-[11px] text-slate-400/90">${escapeHtml(ev.note)}</p>
-          </div>
-
-          <!-- Winner -->
-          <div class="md:col-span-3">
-            <div class="flex items-center justify-between md:justify-start gap-2 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-base">🏆</span>
-                <span class="text-sm font-black text-amber-300 truncate">${escapeHtml(ev.winner)}</span>
+      listEl.innerHTML = filtered.map(ev => {
+        const tierLabel = ev.tier === 'Event' ? '이벤트' : ev.tier;
+        const isPending = ev.status === 'ongoing' || ev.status === 'upcoming' || ev.winner === 'TBD';
+        const resultColumns = isPending
+          ? `
+            <div class="md:col-span-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 border ${
+                ev.status === 'ongoing'
+                  ? 'bg-val-red/10 border-val-red/40'
+                  : 'bg-sky-500/10 border-sky-400/30'
+              }">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-black ${
+                    ev.status === 'ongoing'
+                      ? 'bg-val-red/20 text-val-red'
+                      : 'bg-sky-500/20 text-sky-300'
+                  }">
+                    ${ev.status === 'ongoing' ? '<span class="w-1.5 h-1.5 rounded-full bg-val-red animate-pulse"></span>진행 중' : '📅 개최 예정'}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-200">
+                    ${ev.status === 'ongoing' ? '현재 대회 진행 중 · 결승 종료 후 우승팀 반영' : '개막 예정 · 경기 결과 확정 시 업데이트'}
+                  </span>
+                </div>
+                <span class="font-mono text-[11px] font-bold text-slate-400">${escapeHtml(ev.score)}</span>
               </div>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.winnerLeague)}">${escapeHtml(ev.winnerLeague)}</span>
             </div>
-          </div>
-
-          <!-- Score -->
-          <div class="md:col-span-1 text-center">
-            <span class="inline-block px-2 py-1 rounded-lg bg-val-bg border border-val-border font-mono text-xs font-bold text-slate-200">${escapeHtml(ev.score)}</span>
-          </div>
-
-          <!-- Runner-up -->
-          <div class="md:col-span-3">
-            <div class="flex items-center justify-between md:justify-start gap-2 bg-val-bg border border-val-border rounded-xl px-3 py-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-base">🥈</span>
-                <span class="text-sm font-bold text-slate-200 truncate">${escapeHtml(ev.runnerUp)}</span>
+          `
+          : `
+            <!-- Winner -->
+            <div class="md:col-span-3">
+              <div class="flex items-center justify-between md:justify-start gap-2 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-base">🏆</span>
+                  <span class="text-sm font-black text-amber-300 truncate">${escapeHtml(ev.winner)}</span>
+                </div>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.winnerLeague)}">${escapeHtml(ev.winnerLeague)}</span>
               </div>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.runnerUpLeague)}">${escapeHtml(ev.runnerUpLeague)}</span>
+            </div>
+
+            <!-- Score -->
+            <div class="md:col-span-1 text-center">
+              <span class="inline-block px-2 py-1 rounded-lg bg-val-bg border border-val-border font-mono text-xs font-bold text-slate-200">${escapeHtml(ev.score)}</span>
+            </div>
+
+            <!-- Runner-up -->
+            <div class="md:col-span-3">
+              <div class="flex items-center justify-between md:justify-start gap-2 bg-val-bg border border-val-border rounded-xl px-3 py-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-base">🥈</span>
+                  <span class="text-sm font-bold text-slate-200 truncate">${escapeHtml(ev.runnerUp)}</span>
+                </div>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.runnerUpLeague)}">${escapeHtml(ev.runnerUpLeague)}</span>
+              </div>
+            </div>
+          `;
+
+        return `
+          <div class="p-4 sm:px-5 hover:bg-val-card/50 transition-colors grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+            <!-- Tournament Info -->
+            <div class="md:col-span-4 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-black border ${getTierBadgeClass(ev.tier)}">${escapeHtml(tierLabel)}</span>
+                <span class="text-sm font-extrabold text-white">${escapeHtml(ev.name)}</span>
+              </div>
+              <p class="text-xs text-slate-400">${escapeHtml(ev.location)} · ${escapeHtml(ev.date)} · <span class="text-slate-300 font-medium">${escapeHtml(ev.prize)}</span></p>
+              <p class="text-[11px] text-slate-400/90">${escapeHtml(ev.note)}</p>
+            </div>
+
+            ${resultColumns}
+
+            <!-- Year -->
+            <div class="hidden md:block md:col-span-1 text-right font-mono text-sm font-extrabold text-slate-400">
+              ${escapeHtml(ev.year)}
             </div>
           </div>
-
-          <!-- Year -->
-          <div class="hidden md:block md:col-span-1 text-right font-mono text-sm font-extrabold text-slate-400">
-            ${escapeHtml(ev.year)}
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       if (window.lucide) lucide.createIcons();
     }
@@ -3950,7 +4022,7 @@
 
       // Export JSON
       document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ version: DATA_VERSION, updatedAt: new Date().toISOString(), players: state.players, transfers: state.transfers, teams: PARTNERED_TEAMS }, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify({ version: DATA_VERSION, updatedAt: new Date().toISOString(), players: state.players, transfers: state.transfers, teams: PARTNERED_TEAMS, tournaments: INTERNATIONAL_EVENTS }, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
