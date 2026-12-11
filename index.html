@@ -1484,6 +1484,40 @@
         photos: [],
         sourceUrl: 'https://liquipedia.net/valorant/Zander',
         achievements: [{"year": "2026", "title": "VCT 2027 Americas Kickoff 북미 퀄리파이어 우승", "team": "Shopify Rebellion Black", "tier": "gold"}]
+      },
+      {
+        id: 'autumn',
+        handle: 'Autumn',
+        realName: 'Kale Dunne',
+        country: 'AU',
+        flag: '🇦🇺',
+        league: 'Pacific',
+        currentTeam: 'RRQ',
+        status: 'Active',
+        role: 'Flex',
+        winnings: 'VCT Pacific Stage 2 2026 우승',
+        highlight: '호주 플렉스 — ORDER·FPX(2023~2025)·Global Esports(2026 퍼시픽 Stage 2 우승)를 거쳐 2026-12-10 RRQ 합류 (Riot 승인 대기)',
+        photo: '',
+        photos: [],
+        sourceUrl: 'https://liquipedia.net/valorant/Autumn',
+        achievements: [{"year": "2026", "title": "VCT Pacific Stage 2 우승", "team": "Global Esports", "tier": "gold"}]
+      },
+      {
+        id: 'kushy',
+        handle: 'Kushy',
+        realName: 'Bryan Carlos Setiawan',
+        country: 'ID',
+        flag: '🇮🇩',
+        league: 'Pacific',
+        currentTeam: 'FA (전 RRQ)',
+        status: 'Active',
+        role: 'Initiator',
+        winnings: 'VCT Pacific Stage 1 2025 우승',
+        highlight: 'RRQ 2시즌(2024.10~2026.12) 활약 후 2026-12-07 공식 방출 — RRQ 첫 우승(Stage 1 2025) 주역, 2027 FA 신분',
+        photo: '',
+        photos: [],
+        sourceUrl: 'https://liquipedia.net/valorant/Kushy',
+        achievements: [{"year": "2025", "title": "VCT Pacific Stage 1 우승 (RRQ 창단 첫 VCT 우승)", "team": "RRQ", "tier": "gold"}, {"year": "2025", "title": "VCT Pacific Stage 2 준우승", "team": "RRQ", "tier": "silver"}]
       }
     ];
 
@@ -1621,7 +1655,9 @@
       { id: 'tr-961', date: '2025-12-12', playerId: 'purp0', from: 'FA', to: 'Team Liquid', league: 'EMEA', type: '이적', note: 'Team Liquid 2026 시즌 합류', contractTerm: '11개월', buyout: 'FA 영입', salary: '비공개' },
       { id: 'tr-962', date: '2025-11-11', playerId: 'keiko', from: 'Team Liquid', to: 'NRG', league: 'Americas', type: '이적', note: 'EMEA에서 아메리카스 NRG 이적', contractTerm: '1년', buyout: '비공개', salary: '비공개' },
       { id: 'tr-963', date: '2023-11-04', playerId: 'keiko', from: 'Apeks', to: 'Team Liquid', league: 'EMEA', type: '이적', note: 'VCT EMEA 1부 데뷔 및 2025 Stage 2 우승', contractTerm: '2년', buyout: '비공개', salary: '비공개' },
-      { id: 'tr-964', date: '2021-02-08', playerId: 'd4v41', from: 'FA', to: 'Paper Rex', league: 'Pacific', type: '이적', note: 'Paper Rex 창단 멤버 입단, 5년 8개월 활약', contractTerm: '5년 8개월', buyout: '창단 멤버', salary: '비공개' }
+      { id: 'tr-964', date: '2021-02-08', playerId: 'd4v41', from: 'FA', to: 'Paper Rex', league: 'Pacific', type: '이적', note: 'Paper Rex 창단 멤버 입단, 5년 8개월 활약', contractTerm: '5년 8개월', buyout: '창단 멤버', salary: '비공개' },
+      { id: 'tr-965', date: '2026-12-10', playerId: 'autumn', from: 'FA', to: 'RRQ', league: 'Pacific', type: '이적', note: 'RRQ 공식 영입 발표 (Riot 승인 대기) — 호주 플렉스, GE 퍼시픽 Stage 2 우승 멤버', contractTerm: '2027 시즌~', buyout: 'FA 영입', salary: '비공개' },
+      { id: 'tr-966', date: '2026-12-07', playerId: 'kushy', from: 'RRQ', to: 'FA', league: 'Pacific', type: '비활성화', note: 'RRQ 공식 방출 — 2시즌 동행 종료 (Stage 1 2025 우승 주역), 2027 FA 신분', contractTerm: '계약 해지', buyout: '-', salary: '비공개' }
     ];
 
 
@@ -2331,7 +2367,7 @@
     // 2. APPLICATION STATE & STORAGE
     // =========================================================================
     const STORAGE_KEY = 'vct_transfer_archive_data';
-    const DATA_VERSION = '2026.12.11-v21';
+    const DATA_VERSION = '2026.12.11-v22';
     let state = {
       players: [],
       transfers: [],
