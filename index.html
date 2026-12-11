@@ -1630,7 +1630,7 @@
       // PACIFIC
       {
         id: 't1',
-        name: 'T1',
+        name: 'T1', coaches: [{"handle": "Sacy", "flag": "🇧🇷", "role": "감독"}, {"handle": "sungmin", "flag": "🇰🇷", "role": "코치"}],
         league: 'Pacific',
         website: 'https://www.t1.gg/teams',
         websiteLabel: '공식 사이트',
@@ -1647,7 +1647,7 @@
       },
       {
         id: 'geng',
-        name: 'Gen.G Esports',
+        name: 'Gen.G Esports', coaches: [{"handle": "solo", "flag": "🇰🇷", "role": "감독"}, {"handle": "HSK", "flag": "🇰🇷", "role": "코치"}],
         league: 'Pacific',
         website: 'https://geng.gg/',
         websiteLabel: '공식 사이트',
@@ -1664,7 +1664,7 @@
       },
       {
         id: 'prx',
-        name: 'Paper Rex',
+        name: 'Paper Rex', coaches: [{"handle": "alecks", "flag": "🇫🇷", "role": "감독"}, {"handle": "Panda", "flag": "🇺🇸", "role": "퍼포먼스 코치"}],
         league: 'Pacific',
         website: 'https://pprx.team/',
         websiteLabel: '공식 사이트',
@@ -1681,16 +1681,16 @@
       },
       {
         id: 'cr',
-        name: 'Crazy Raccoon',
+        name: 'Crazy Raccoon', coaches: [{"handle": "Vorz", "flag": "🇯🇵", "role": "감독"}, {"handle": "NorthernLights", "flag": "🇯🇵", "role": "코치"}],
         league: 'Pacific',
         website: 'https://crazyraccoon.jp/ko/',
         websiteLabel: '공식 사이트',
         country: '🇯🇵',
         status: '확정',
-        note: '2027 VCT Pacific 신규 파트너십 합류, CLZ(IGL) 중심에 SugarZ3ro 영입',
+        note: '2027 VCT Pacific 신규 파트너십 합류, SugarZ3ro(IGL)·Meiy(주장) 중심 일본 드림팀 완성',
         roster: [
-          { handle: 'CLZ', playerId: null, flag: '🇯🇵', role: 'Initiator', roleKo: '척후대', isIGL: true },
-          { handle: 'SugarZ3ro', playerId: 'sugarz3ro', flag: '🇯🇵', role: 'Controller', roleKo: '전략가', isIGL: false },
+          { handle: 'CLZ', playerId: null, flag: '🇯🇵', role: 'Initiator', roleKo: '척후대', isIGL: false },
+          { handle: 'SugarZ3ro', playerId: 'sugarz3ro', flag: '🇯🇵', role: 'Controller', roleKo: '전략가', isIGL: true },
           { handle: 'Meiy', playerId: null, flag: '🇯🇵', role: 'Duelist', roleKo: '타격대', isIGL: false },
           { handle: 'akame', playerId: null, flag: '🇰🇷', role: 'Flex', roleKo: '플렉스', isIGL: false },
           { handle: 'Aace', playerId: null, flag: '🇯🇵', role: 'Sentinel', roleKo: '감시자', isIGL: false }
@@ -1699,7 +1699,7 @@
 
       {
         id: 'zeta',
-        name: 'ZETA DIVISION',
+        name: 'ZETA DIVISION', coaches: [{"handle": "Astell", "flag": "🇰🇷", "role": "감독"}, {"handle": "JUNiOR", "flag": "🇯🇵", "role": "코치"}, {"handle": "XQQ", "flag": "🇯🇵", "role": "코치"}],
         league: 'Pacific',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -1716,53 +1716,56 @@
       },
       {
         id: 'rrq',
-        name: 'Rex Regum Qeon',
+        name: 'Rex Regum Qeon', coaches: [{"handle": "Faded", "flag": "🇺🇸", "role": "감독"}],
         league: 'Pacific',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
         country: '🇮🇩',
         status: '진행중',
-        note: 'Monyet·xffero·Jemkin·Kushy 핵심 4인 유지, 5번째 멤버 발표 대기 중',
+        note: 'Monyet·xffero·Jemkin 핵심 3인에 Autumn(12/10) 영입 · 5번째 멤버 발표 대기 중',
         roster: [
           { handle: 'xffero', playerId: null, flag: '🇮🇩', role: 'Sentinel', roleKo: '감시자', isIGL: false },
           { handle: 'Monyet', playerId: null, flag: '🇮🇩', role: 'Controller', roleKo: '전략가', isIGL: false },
           { handle: 'Jemkin', playerId: null, flag: '🇷🇺', role: 'Duelist', roleKo: '타격대', isIGL: false },
-          { handle: 'Kushy', playerId: null, flag: '🇮🇩', role: 'Initiator', roleKo: '척후대', isIGL: false }
+          { handle: 'Autumn', playerId: null, flag: '🇦🇺', role: 'Flex', roleKo: '플렉스 / 타격대', isIGL: false }
         ]
       },
       {
         id: 'fs',
-        name: 'FULL SENSE',
+        name: 'FULL SENSE', coaches: [{"handle": "Crws", "flag": "🇹🇭", "role": "감독"}, {"handle": "THEELOVEFAMILY", "flag": "🇹🇭", "role": "코치"}, {"handle": "Alecks", "flag": "🇮🇹", "role": "애널리스트"}],
         league: 'Pacific',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
         country: '🇹🇭',
         status: '확정',
-        note: 'Kr1stal(IGL)·ara 영입으로 2027 VCT Pacific 파트너십 로스터 확정',
+        note: 'Kr1stal(IGL)·ara(🇷🇴) 영입 및 JitboyS·Killua·seph1roth 재계약, Leviathan 서브 6인 로스터',
         roster: [
           { handle: 'Kr1stal', playerId: null, flag: '🇷🇺', role: 'Initiator', roleKo: '척후대', isIGL: true },
-          { handle: 'seph1roth', playerId: null, flag: '🇹🇭', role: 'Duelist', roleKo: '타격대', isIGL: false },
-          { handle: 'Leviathan', playerId: null, flag: '🇹🇭', role: 'Controller', roleKo: '전략가', isIGL: false },
+          { handle: 'ara', playerId: null, flag: '🇷🇴', role: 'Duelist', roleKo: '타격대', isIGL: false },
+          { handle: 'JitboyS', playerId: null, flag: '🇹🇭', role: 'Controller', roleKo: '전략가', isIGL: false },
           { handle: 'Killua', playerId: null, flag: '🇹🇭', role: 'Flex', roleKo: '플렉스', isIGL: false },
-          { handle: 'ara', playerId: null, flag: '🇹🇭', role: 'Sentinel', roleKo: '감시자', isIGL: false }
+          { handle: 'seph1roth', playerId: null, flag: '🇹🇭', role: 'Sentinel', roleKo: '감시자', isIGL: false },
+          { handle: 'Leviathan', playerId: null, flag: '🇹🇭', role: 'Controller', roleKo: '서브 · 전략가', isIGL: false }
         ]
       },
       {
         id: 'gam',
-        name: 'GAM Esports',
+        name: 'GAM Esports', coaches: [],
         league: 'Pacific',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
         country: '🇻🇳',
-        status: '발표 대기',
-        note: '2027 VCT Pacific 신규 파트너십 합류 · 공식 5인 로스터 발표 대기 중',
-        roster: []
+        status: '진행중',
+        note: '2027 VCT Pacific 신규 파트너십 합류 · crazyguy 영입(11/27), 추가 멤버 발표 대기 중',
+        roster: [
+          { handle: 'crazyguy', playerId: null, flag: '🇻🇳', role: 'Flex', roleKo: '플렉스 / IGL', isIGL: true }
+        ]
       },
 
       // AMERICAS
       {
         id: 'nrg',
-        name: 'NRG',
+        name: 'NRG', coaches: [{"handle": "bonkar", "flag": "🇸🇪", "role": "감독"}, {"handle": "mitch", "flag": "🇺🇸", "role": "코치"}],
         league: 'Americas',
         website: 'https://nrg.gg/',
         websiteLabel: '공식 사이트',
@@ -1779,7 +1782,7 @@
       },
       {
         id: 'sen',
-        name: 'Sentinels',
+        name: 'Sentinels', coaches: [{"handle": "Ewok", "flag": "🇿🇦", "role": "감독"}],
         league: 'Americas',
         website: 'https://sentinels.gg/',
         websiteLabel: '공식 사이트',
@@ -1796,7 +1799,7 @@
       },
       {
         id: 'g2',
-        name: 'G2 Esports',
+        name: 'G2 Esports', coaches: [{"handle": "JoshRT", "flag": "🇺🇸", "role": "감독"}, {"handle": "shhhack", "flag": "🇸🇰", "role": "코치"}],
         league: 'Americas',
         website: 'https://g2esports.com/',
         websiteLabel: '공식 사이트',
@@ -1813,7 +1816,7 @@
       },
       {
         id: '100t',
-        name: '100 Thieves',
+        name: '100 Thieves', coaches: [{"handle": "Nbs", "flag": "🇱🇹", "role": "감독"}, {"handle": "d00mbr0s", "flag": "🇸🇪", "role": "코치"}],
         league: 'Americas',
         website: 'https://100thieves.com/',
         websiteLabel: '공식 사이트',
@@ -1831,7 +1834,7 @@
 
       {
         id: 'lev',
-        name: 'Leviatán',
+        name: 'Leviatán', coaches: [{"handle": "Onur", "flag": "🇦🇷", "role": "감독"}, {"handle": "Jhein", "flag": "🇦🇷", "role": "코치"}],
         league: 'Americas',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -1848,7 +1851,7 @@
       },
       {
         id: 'loud',
-        name: 'LOUD',
+        name: 'LOUD', coaches: [{"handle": "Romanilly", "flag": "🇦🇷", "role": "감독"}, {"handle": "Bati", "flag": "🇵🇹", "role": "코치"}],
         league: 'Americas',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -1865,7 +1868,7 @@
       },
       {
         id: 'mibr',
-        name: 'MIBR',
+        name: 'MIBR', coaches: [],
         league: 'Americas',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -1876,7 +1879,7 @@
       },
       {
         id: 'kru',
-        name: 'KRÜ Esports',
+        name: 'KRÜ Esports', coaches: [],
         league: 'Americas',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -1889,7 +1892,7 @@
       // EMEA
       {
         id: 'vit',
-        name: 'Team Vitality',
+        name: 'Team Vitality', coaches: [{"handle": "Scuttt", "flag": "🇮🇪", "role": "감독"}, {"handle": "slk", "flag": "🇷🇺", "role": "코치"}],
         league: 'EMEA',
         website: 'https://vitality.gg/en',
         websiteLabel: '공식 사이트',
@@ -1906,7 +1909,7 @@
       },
       {
         id: 'fnc',
-        name: 'Fnatic',
+        name: 'Fnatic', coaches: [{"handle": "ANGE1", "flag": "🇺🇦", "role": "감독"}, {"handle": "ShadoW", "flag": "🇸🇪", "role": "코치"}],
         league: 'EMEA',
         website: 'https://fnatic.com/',
         websiteLabel: '공식 사이트',
@@ -1923,7 +1926,7 @@
       },
       {
         id: 'm8',
-        name: 'Gentle Mates',
+        name: 'Gentle Mates', coaches: [{"handle": "Kaplan", "flag": "🇺🇸", "role": "감독"}, {"handle": "Desmo", "flag": "🇩🇰", "role": "코치"}],
         league: 'EMEA',
         website: 'https://www.gentlemates.com/esports',
         websiteLabel: '공식 사이트',
@@ -1940,7 +1943,7 @@
       },
       {
         id: 'fut',
-        name: 'FUT Esports',
+        name: 'FUT Esports', coaches: [{"handle": "Mavera", "flag": "🇹🇷", "role": "감독"}, {"handle": "Bambino", "flag": "🇬🇧", "role": "코치"}],
         league: 'EMEA',
         website: 'https://futesports.gg/',
         websiteLabel: '공식 사이트',
@@ -1958,7 +1961,7 @@
 
       {
         id: 'tl',
-        name: 'Team Liquid',
+        name: 'Team Liquid', coaches: [{"handle": "LohaN", "flag": "🇵🇹", "role": "감독"}, {"handle": "yaotziN", "flag": "🇵🇱", "role": "코치"}],
         league: 'EMEA',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -1973,7 +1976,7 @@
       },
       {
         id: 'th',
-        name: 'Team Heretics',
+        name: 'Team Heretics', coaches: [],
         league: 'EMEA',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -1987,7 +1990,7 @@
       },
       {
         id: 'kc',
-        name: 'Karmine Corp',
+        name: 'Karmine Corp', coaches: [{"handle": "ZE1SH", "flag": "🇪🇬", "role": "감독"}, {"handle": "simoz", "flag": "🇮🇹", "role": "코치"}],
         league: 'EMEA',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -2004,7 +2007,7 @@
       },
       {
         id: 'bbl',
-        name: 'BBL Esports',
+        name: 'BBL Esports', coaches: [{"handle": "KEY", "flag": "🇹🇷", "role": "감독"}],
         league: 'EMEA',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -2023,7 +2026,7 @@
       // CHINA
       {
         id: 'xlg',
-        name: 'Xi Lai Gaming (XLG)',
+        name: 'Xi Lai Gaming (XLG)', coaches: [{"handle": "hvoya", "flag": "🇷🇺", "role": "감독"}, {"handle": "steady", "flag": "🇷🇺", "role": "코치"}],
         league: 'CN',
         website: 'https://liquipedia.net/valorant/XLG_Esports',
         websiteLabel: '팀 프로필',
@@ -2040,7 +2043,7 @@
       },
       {
         id: 'ag',
-        name: 'All Gamers',
+        name: 'All Gamers', coaches: [{"handle": "Fayde", "flag": "🇲🇾", "role": "감독"}, {"handle": "Septem7", "flag": "🇨🇳", "role": "코치"}, {"handle": "ANXiOS", "flag": "🇷🇺", "role": "코치"}],
         league: 'CN',
         website: 'https://liquipedia.net/valorant/All_Gamers',
         websiteLabel: '팀 프로필',
@@ -2057,24 +2060,24 @@
       },
       {
         id: 'te',
-        name: 'Trace Esports',
+        name: 'Trace Esports', coaches: [{"handle": "AfteR", "flag": "🇹🇼", "role": "감독"}, {"handle": "3water", "flag": "🇨🇳", "role": "코치"}, {"handle": "Muggle", "flag": "🇨🇳", "role": "코치"}],
         league: 'CN',
         website: 'https://liquipedia.net/valorant/Trace_Esports',
         websiteLabel: '팀 프로필',
         country: '🇨🇳',
         status: '확정',
-        note: '전 EDG 우승 주역 nobody·CHICHOO 동반 영입으로 탄탄한 운영력 확보',
+        note: '전 EDG 주역 nobody·CHICHOO와 Nicc 영입, Kai·deLb 잔류로 5인 주전 완성 (LuoK1ng·FengF 비주전 로스터)',
         roster: [
           { handle: 'nobody', playerId: 'nobody', flag: '🇨🇳', role: 'Initiator', roleKo: '척후대', isIGL: true },
-          { handle: 'CHICHOO', playerId: 'chichoo', flag: '🇨🇳', role: 'Sentinel', roleKo: '감시자', isIGL: false },
-          { handle: 'Kai', playerId: null, flag: '🇨🇳', role: 'Duelist', roleKo: '타격대', isIGL: false },
-          { handle: 'LuoK1ng', playerId: null, flag: '🇨🇳', role: 'Controller', roleKo: '전략가', isIGL: false },
-          { handle: 'FengF', playerId: null, flag: '🇨🇳', role: 'Flex', roleKo: '플렉스', isIGL: false }
+          { handle: 'CHICHOO', playerId: 'chichoo', flag: '🇨🇳', role: 'Controller', roleKo: '전략가/감시자', isIGL: false },
+          { handle: 'Kai', playerId: null, flag: '🇨🇳', role: 'Sentinel', roleKo: '감시자', isIGL: false },
+          { handle: 'deLb', playerId: null, flag: '🇮🇩', role: 'Duelist', roleKo: '타격대', isIGL: false },
+          { handle: 'Nicc', playerId: null, flag: '🇹🇼', role: 'Initiator', roleKo: '척후대', isIGL: false }
         ]
       },
       {
         id: 'blg',
-        name: 'Bilibili Gaming',
+        name: 'Bilibili Gaming', coaches: [{"handle": "itopata", "flag": "🇧🇬", "role": "감독"}],
         league: 'CN',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -2091,7 +2094,7 @@
       },
       {
         id: 'edg',
-        name: 'EDward Gaming',
+        name: 'EDward Gaming', coaches: [],
         league: 'CN',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -2105,7 +2108,7 @@
       },
       {
         id: 'jdg',
-        name: 'JD Gaming',
+        name: 'JD Gaming', coaches: [{"handle": "bail", "flag": "🇰🇷", "role": "감독"}, {"handle": "JeXeN", "flag": "🇨🇳", "role": "코치"}],
         league: 'CN',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -2122,7 +2125,7 @@
       },
       {
         id: 'tyloo',
-        name: 'TYLOO',
+        name: 'TYLOO', coaches: [{"handle": "hypnotizing", "flag": "🇨🇳", "role": "감독"}, {"handle": "sword9", "flag": "🇨🇳", "role": "코치"}],
         league: 'CN',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -2138,7 +2141,7 @@
       },
       {
         id: 'wbg',
-        name: 'Weibo Gaming',
+        name: 'Weibo Gaming', coaches: [],
         league: 'CN',
         website: 'https://valorantesports.com/partner-teams',
         websiteLabel: 'VCT 공식',
@@ -2159,7 +2162,7 @@
       // =========================================================================
       {
         id: 'varrel',
-        name: 'VARREL',
+        name: 'VARREL', coaches: [{"handle": "TK9", "flag": "🇰🇷", "role": "감독"}, {"handle": "Jovi", "flag": "🇺🇸", "role": "코치"}],
         league: 'Pacific',
         isQualifier: true,
         qualifierBadge: '🇰🇷 한국 퀄리파이어 우승',
@@ -2178,7 +2181,7 @@
       },
       {
         id: 'srb',
-        name: 'Shopify Rebellion Black',
+        name: 'Shopify Rebellion Black', coaches: [{"handle": "effys", "flag": "🇨🇦", "role": "감독"}, {"handle": "oderus", "flag": "🇺🇸", "role": "코치"}],
         league: 'Americas',
         isQualifier: true,
         qualifierBadge: '🇺🇸 북미 퀄리파이어 우승',
@@ -2197,7 +2200,7 @@
       },
       {
         id: '2game',
-        name: '2GAME Esports',
+        name: '2GAME Esports', coaches: [{"handle": "gaabxx", "flag": "🇧🇷", "role": "감독"}],
         league: 'Americas',
         isQualifier: true,
         qualifierBadge: '🇧🇷 브라질 퀄리파이어 우승',
@@ -2213,26 +2216,25 @@
       },
       {
         id: 'mandatory',
-        name: 'Mandatory',
+        name: 'Mandatory', coaches: [{"handle": "Larsson", "flag": "🇫🇷", "role": "감독"}, {"handle": "SKAZZ", "flag": "🇫🇷", "role": "코치"}],
         league: 'EMEA',
         isQualifier: true,
         qualifierBadge: '🇪🇺 유럽 퀄리파이어 우승',
         website: 'https://liquipedia.net/valorant/Mandatory',
         websiteLabel: '팀 프로필',
         country: '🇫🇷',
-        status: '확정',
+        status: '진행중',
         note: '12월 5일 VCT 2027 EMEA 유럽 퀄리파이어 우승 · starxo·MiniBoo·Kicks 본선 진출',
         roster: [
           { handle: 'starxo', playerId: 'starxo', flag: '🇵🇱', role: 'Initiator', roleKo: '척후대', isIGL: true },
           { handle: 'MiniBoo', playerId: 'miniboo', flag: '🇱🇹', role: 'Duelist', roleKo: '타격대', isIGL: false },
-          { handle: 'Kicks', playerId: null, flag: '🇪🇪', role: 'Flex', roleKo: '플렉스', isIGL: false },
           { handle: 'runneR', playerId: null, flag: '🇲🇰', role: 'Controller', roleKo: '전략가', isIGL: false },
           { handle: 'Veqaj', playerId: null, flag: '🇫🇷', role: 'Sentinel', roleKo: '감시자', isIGL: false }
         ]
       },
       {
         id: 'barca',
-        name: 'Barça eSports',
+        name: 'Barça eSports', coaches: [{"handle": "meisoN", "flag": "🇪🇸", "role": "감독"}, {"handle": "xikii", "flag": "🇪🇸", "role": "코치"}],
         league: 'EMEA',
         isQualifier: true,
         qualifierBadge: '🇪🇺 유럽 퀄리파이어 우승',
@@ -2251,7 +2253,7 @@
       },
       {
         id: 'galatasaray',
-        name: 'Galatasaray Esports',
+        name: 'Galatasaray Esports', coaches: [{"handle": "Viento", "flag": "🇹🇷", "role": "감독"}, {"handle": "fleecs", "flag": "🇹🇷", "role": "코치"}, {"handle": "baroś", "flag": "🇹🇷", "role": "코치"}],
         league: 'EMEA',
         isQualifier: true,
         qualifierBadge: '🇹🇷 튀르키예 퀄리파이어 우승',
@@ -2266,7 +2268,7 @@
       },
       {
         id: 'drg',
-        name: 'Dragon Ranger Gaming',
+        name: 'Dragon Ranger Gaming', coaches: [],
         league: 'CN',
         isQualifier: true,
         qualifierBadge: '🇨🇳 CN 게스트 시드 진출',
@@ -2285,8 +2287,8 @@
     // Verified VCT Global International Tournaments (2021–2026, Liquipedia & Wikipedia)
     const INTERNATIONAL_EVENTS = [
       // 2026
-      { id: 'ev-2026-rbhg', year: '2026', tier: 'Event', status: 'upcoming', name: 'Red Bull Home Ground 2026', date: '2026.12.10 – 12.13', location: '🇺🇸 로스앤젤레스', prize: '$100,000', winner: 'TBD', winnerLeague: '', runnerUp: 'TBD', runnerUpLeague: '', score: '개최 예정', note: '10개 팀 참가 글로벌 오프시즌 초청전 (LA 개최 예정)' },
-      { id: 'ev-2026-radiant', year: '2026', tier: 'Event', status: 'ongoing', name: 'VALORANT Radiant International Invitational 2026', date: '2026.12.06 – 12.12', location: '🇨🇳 샤먼', prize: '초청전', winner: 'TBD', winnerLeague: '', runnerUp: 'TBD', runnerUpLeague: '', score: '진행 중', note: 'TJ Sports 주최 6팀 VCT 파트너 시리즈 (AG·LEV·TE·VIT·JDG·GEN 참가)' },
+      { id: 'ev-2026-rbhg', year: '2026', tier: 'Event', status: 'ongoing', name: 'Red Bull Home Ground 2026', date: '2026.12.10 – 12.13', location: '🇺🇸 로스앤젤레스', prize: '$100,000', winner: 'TBD', winnerLeague: '', runnerUp: 'TBD', runnerUpLeague: '', score: '진행 중', note: '10팀 LA 오프시즌 초청전 (12.11 개막 · NRG 비자 불참→ENVY 합류, SRB·YFP 참가)' },
+      { id: 'ev-2026-radiant', year: '2026', tier: 'Event', status: 'ongoing', name: 'VALORANT Radiant International Invitational 2026', date: '2026.12.06 – 12.12', location: '🇨🇳 샤먼', prize: '초청전', winner: 'TBD', winnerLeague: '', runnerUp: 'TBD', runnerUpLeague: '', score: '진행 중', note: 'LEVIATÁN 3:0 TE 결승 선착 · AG vs VIT 4강(12.11) · 결승(12.12)' },
       { id: 'ev-2026-sem', year: '2026', tier: 'Event', name: 'Shanghai Esports Masters 2026', date: '2026.12.05 – 12.06', location: '🇨🇳 상하이', prize: '초청전', winner: 'Fnatic', winnerLeague: 'EMEA', runnerUp: 'Bilibili Gaming', runnerUpLeague: 'CN', score: '3 : 2', note: 'Fnatic 2027 신로스터(valyn·marteen·Minny·kaajak·Cloud) 데뷔전 우승 (3-4위: DRG·EDG)' },
       { id: 'ev-2026-ch', year: '2026', tier: 'Champions', name: 'VALORANT Champions 2026', date: '2026.09.24 – 10.18', location: '🇨🇳 상하이', prize: '$2,250,000', winner: 'LOUD', winnerLeague: 'Americas', runnerUp: 'Team Vitality', runnerUpLeague: 'EMEA', score: '3 : 1', note: 'LOUD, 사상 최초 Champions 2회 우승 달성 (MVP: erde)' },
       { id: 'ev-2026-ewc', year: '2026', tier: 'EWC', name: 'Esports World Cup 2026', date: '2026.07.02 – 07.12', location: '🇫🇷 파리', prize: '$2,000,000', winner: '100 Thieves', winnerLeague: 'Americas', runnerUp: 'NRG', runnerUpLeague: 'Americas', score: '결승 승', note: '아메리카스 내전 결승, 100 Thieves 우승' },
@@ -2329,7 +2331,7 @@
     // 2. APPLICATION STATE & STORAGE
     // =========================================================================
     const STORAGE_KEY = 'vct_transfer_archive_data';
-    const DATA_VERSION = '2026.12.08-v16';
+    const DATA_VERSION = '2026.12.11-v21';
     let state = {
       players: [],
       transfers: [],
@@ -2523,7 +2525,7 @@
       partnerOnly.forEach(t => { if (regionCounts[t.league] !== undefined) regionCounts[t.league]++; });
       const regionsBalanced = Object.values(regionCounts).every(c => c === 8);
 
-      const confirmedTeams = PARTNERED_TEAMS.filter(t => t.status === '확정' && t.roster.length === 5);
+      const confirmedTeams = PARTNERED_TEAMS.filter(t => t.status === '확정' && t.roster.length >= 5);
       const missingIgl = confirmedTeams.filter(t => !t.roster.some(m => m.isIGL));
 
       const checks = [
@@ -2904,7 +2906,7 @@
       const filtered = PARTNERED_TEAMS.filter(team => {
         if (state.teamLeague === 'Qualifier') { if (!team.isQualifier) return false; } else if (state.teamLeague !== 'all' && team.league !== state.teamLeague) return false;
         if (q) {
-          const hay = `${team.name} ${team.league} ${team.note} ${team.roster.map(r => `${r.handle} ${r.role} ${r.roleKo} ${r.isIGL ? 'igl' : ''}`).join(' ')}`.toLowerCase();
+          const hay = `${team.name} ${team.league} ${team.note} ${team.roster.map(r => `${r.handle} ${r.role} ${r.roleKo} ${r.isIGL ? 'igl' : ''}`).join(' ')} ${(team.coaches || []).map(c => `${c.handle} ${c.role}`).join(' ')}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -3006,6 +3008,26 @@
                   ⏳ 잔여 ${5 - team.roster.length}인 로스터 발표 대기 중 · 업데이트 예정
                 </div>
               ` : ''}
+            </div>
+            <div class="px-4 py-2.5 bg-val-bg/60 border-t border-val-border/80 flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 shrink-0">
+                <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-val-teal"></i>코칭 스태프
+              </span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${(team.coaches && team.coaches.length > 0) ? team.coaches.map(c => `
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
+                    c.role === '감독'
+                      ? 'bg-val-teal/15 text-val-teal border-val-teal/40'
+                      : 'bg-slate-700/40 text-slate-200 border-slate-600/60'
+                  }">
+                    <span class="text-[10px] opacity-85">${escapeHtml(c.role)}</span>
+                    <span>${escapeHtml(c.flag)}</span>
+                    <span class="font-bold text-white">${escapeHtml(c.handle)}</span>
+                  </span>
+                `).join('') : `
+                  <span class="text-[11px] text-slate-500">발표 대기 중</span>
+                `}
+              </div>
             </div>
           </article>
         `;
