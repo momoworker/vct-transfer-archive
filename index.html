@@ -109,6 +109,9 @@
           <button type="button" data-tab="tournaments" class="nav-tab px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="trophy" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>국제 대회
           </button>
+          <button type="button" data-tab="stats" class="nav-tab px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="activity" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>선수 스탯
+          </button>
           <button type="button" data-tab="analytics" class="nav-tab px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>분석 · 비교
           </button>
@@ -143,6 +146,9 @@
           </button>
           <button type="button" data-tab="tournaments" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="trophy" class="w-4 h-4"></i>국제 대회
+          </button>
+          <button type="button" data-tab="stats" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4"></i>선수 스탯
           </button>
           <button type="button" data-tab="analytics" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="bar-chart-3" class="w-4 h-4"></i>분석 · 비교
@@ -368,6 +374,101 @@
     </section>
 
     <!-- TAB 3: ANALYTICS, H2H COMPARE & DREAM ROSTER -->
+    <!-- TAB: PLAYER PERFORMANCE STATS (VLR.gg Style) -->
+    <section id="tab-stats" class="tab-panel hidden space-y-5">
+      <!-- Header & External VLR.gg Quick Links -->
+      <div class="bg-val-surface border border-val-border rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-val-red/20 text-val-red border border-val-red/40">VLR.gg STYLE</span>
+            <h2 class="text-lg sm:text-xl font-black text-white">2026 국제대회 선수 퍼포먼스 스탯</h2>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">VLR.gg · Liquipedia 공식 집계 기반 · 컬럼 헤더를 클릭해 Rating · ACS · K:D · KAST · ADR · HS% 순으로 즉시 정렬하세요.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://www.vlr.gg/stats" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-val-red hover:bg-val-redDark text-white text-xs font-bold transition-colors">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>VLR.gg 글로벌 Stats
+          </a>
+          <a id="statsEventVlrLink" href="https://www.vlr.gg/event/stats/2766/valorant-champions-2026" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-val-card hover:bg-val-border border border-val-border text-slate-200 text-xs font-bold transition-colors">
+            <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>선택 대회 원문 스탯
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Leaders Strip -->
+      <div id="statsLeadersStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- VLR.gg-style Filter Bar -->
+      <div class="bg-val-surface border border-val-border rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-stats-event="all" class="stats-event-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">전체 2026 대회</button>
+          <button type="button" data-stats-event="ev-2026-ch" class="stats-event-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Champions 2026</button>
+          <button type="button" data-stats-event="ev-2026-rbhg" class="stats-event-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Red Bull Home Ground 2026</button>
+          <button type="button" data-stats-event="ev-2026-radiant" class="stats-event-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Radiant Invitational 2026</button>
+          <button type="button" data-stats-event="ev-2026-sem" class="stats-event-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Shanghai Esports Masters 2026</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+          <div class="lg:col-span-4 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="statsSearchInput" type="text" placeholder="선수명 또는 팀명 검색 (예: lukxo, trent, Chronicle)..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-val-bg border border-val-border text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-val-red" />
+          </div>
+          <div class="lg:col-span-3">
+            <select id="statsLeagueFilter" class="w-full px-3 py-2 rounded-xl bg-val-bg border border-val-border text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-val-red">
+              <option value="all">전체 리그</option>
+              <option value="Americas">VCT Americas</option>
+              <option value="EMEA">VCT EMEA</option>
+              <option value="Pacific">VCT Pacific</option>
+              <option value="CN">VCT CN</option>
+            </select>
+          </div>
+          <div class="lg:col-span-3">
+            <select id="statsMinRoundsFilter" class="w-full px-3 py-2 rounded-xl bg-val-bg border border-val-border text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-val-red">
+              <option value="0">최소 라운드: 제한 없음</option>
+              <option value="100">100+ 라운드</option>
+              <option value="150">150+ 라운드</option>
+              <option value="200">200+ 라운드</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2 flex items-center justify-between lg:justify-end gap-2">
+            <span id="statsCountBadge" class="text-xs font-semibold text-slate-400">0명</span>
+            <button id="resetStatsFiltersBtn" type="button" class="px-3 py-2 rounded-xl bg-val-card hover:bg-val-border border border-val-border text-xs font-bold text-slate-200 transition-colors">초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heatmap Sortable Stats Table -->
+      <div class="bg-val-surface border border-val-border rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse min-w-[920px]">
+            <thead>
+              <tr class="bg-val-card/80 border-b border-val-border text-[11px] font-extrabold uppercase tracking-wider text-slate-400 select-none">
+                <th class="py-3 px-4 sticky left-0 bg-val-card/95 z-10">선수 / 팀</th>
+                <th class="py-3 px-3">대회</th>
+                <th data-sort-col="maps" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">Maps</th>
+                <th data-sort-col="rounds" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">Rnd</th>
+                <th data-sort-col="rating" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">R</th>
+                <th data-sort-col="acs" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">ACS</th>
+                <th data-sort-col="kd" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">K:D</th>
+                <th data-sort-col="kast" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">KAST</th>
+                <th data-sort-col="adr" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">ADR</th>
+                <th data-sort-col="kpr" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">KPR</th>
+                <th data-sort-col="apr" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">APR</th>
+                <th data-sort-col="fkfd" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">FK:FD</th>
+                <th data-sort-col="hs" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">HS%</th>
+                <th data-sort-col="kmax" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">KMAX</th>
+              </tr>
+            </thead>
+            <tbody id="statsTableBody" class="divide-y divide-val-border/60 text-xs"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-2.5 bg-val-bg/60 border-t border-val-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>💡 히트맵 색상: <span class="text-emerald-300 font-bold">최상위</span> · <span class="text-teal-300 font-bold">상위</span> · <span class="text-amber-300 font-bold">평균</span> · <span class="text-rose-300 font-bold">하위</span></span>
+          <span>출처: VLR.gg Event Stats & Liquipedia Statistics (미집계 항목은 - 표기)</span>
+        </div>
+      </div>
+    </section>
+
     <section id="tab-analytics" class="tab-panel hidden space-y-5">
       <!-- Sub-navigation for Pro Tools -->
       <div class="bg-val-surface/90 border border-val-border rounded-xl p-2 flex flex-wrap items-center gap-1.5">
@@ -753,6 +854,14 @@
     <div class="bg-val-surface border border-val-border rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div id="playerModalHeader" class="p-5 border-b border-val-border flex items-start justify-between gap-4 bg-val-card/70"></div>
       <div id="playerModalBody" class="p-5 overflow-y-auto scrollbar-thin space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Tournament Match Results Detail Modal -->
+  <div id="tournamentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-val-surface border border-val-border rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div id="tournamentModalHeader" class="p-5 border-b border-val-border flex items-start justify-between gap-4 bg-val-card/70"></div>
+      <div id="tournamentModalBody" class="p-5 overflow-y-auto scrollbar-thin space-y-5"></div>
     </div>
   </div>
 
@@ -1484,11 +1593,29 @@
         photos: [],
         sourceUrl: 'https://liquipedia.net/valorant/Zander',
         achievements: [{"year": "2026", "title": "VCT 2027 Americas Kickoff 북미 퀄리파이어 우승", "team": "Shopify Rebellion Black", "tier": "gold"}]
+      },
+      {
+        id: 'xavi8k',
+        handle: 'xavi8k',
+        realName: 'Xavier Juan',
+        country: 'PH',
+        flag: '🇵🇭',
+        league: 'Pacific',
+        currentTeam: 'Rex Regum Qeon',
+        status: 'Active',
+        role: 'Initiator',
+        winnings: 'VCT Pacific IGL',
+        highlight: 'Global Esports 출신 필리핀 IGL·척후대, 2026년 12월 RRQ 합류로 2027 5인 로스터 완성',
+        photo: '',
+        photos: [],
+        sourceUrl: 'https://www.vlr.gg/player/7754/xavi8k',
+        achievements: []
       }
     ];
 
     const DEFAULT_TRANSFERS = [
       // 2026 Stove League & Recent
+      { id: 'tr-100', date: '2026-12-12', playerId: 'xavi8k', from: 'Global Esports', to: 'Rex Regum Qeon', league: 'Pacific', type: '이적', note: 'RRQ 2027 주전 5인 로스터 완성 및 IGL 합류 (VLR.gg 공식 확인)', contractTerm: '2027 시즌~', buyout: 'FA 영입', salary: '비공개' },
       { id: 'tr-101', date: '2026-12-04', playerId: 'zekken', from: 'MIBR', to: 'NRG', league: 'Americas', type: '이적', note: '2026 스토브리그 아메리카스 초대형 이적' , contractTerm: '2027 시즌~', buyout: '비공개', salary: '비공개' },
       { id: 'tr-102', date: '2026-12-01', playerId: 'zmjjkk', from: 'EDward Gaming', to: 'XLG Esports', league: 'CN', type: '이적', note: '5년 넘게 몸담은 EDG를 떠나 XLG 합류' , contractTerm: '2027 시즌~', buyout: '비공개', salary: '비공개' },
       { id: 'tr-103', date: '2026-11-26', playerId: 'jinggg', from: 'Paper Rex', to: 'All Gamers', league: 'CN', type: '이적', note: 'PRX 퇴단 후 VCT CN 무대 도전' , contractTerm: '2027 시즌~', buyout: 'FA 영입', salary: '비공개' },
@@ -1724,7 +1851,7 @@
         status: '확정',
         note: 'Autumn(12/10)·xavi8k(12/12) 연속 영입으로 Monyet·xffero·Jemkin과 2027 5인 로스터 확정',
         roster: [
-          { handle: 'xavi8k', playerId: null, flag: '🇵🇭', role: 'Initiator', roleKo: '척후대', isIGL: true },
+          { handle: 'xavi8k', playerId: 'xavi8k', flag: '🇵🇭', role: 'Initiator', roleKo: '척후대', isIGL: true },
           { handle: 'xffero', playerId: null, flag: '🇮🇩', role: 'Sentinel', roleKo: '감시자', isIGL: false },
           { handle: 'Monyet', playerId: null, flag: '🇮🇩', role: 'Controller', roleKo: '전략가', isIGL: false },
           { handle: 'Jemkin', playerId: null, flag: '🇷🇺', role: 'Duelist', roleKo: '타격대', isIGL: false },
@@ -2305,9 +2432,9 @@
       // 2025
       { id: 'ev-2025-svl', year: '2025', tier: 'Event', name: 'SOOP VALORANT League 2025', date: '2025.12.02 – 12.07', location: '🇰🇷 서울', prize: '$80,000', winner: 'T1', winnerLeague: 'Pacific', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '3 : 2', note: '서울 개최 오프시즌 초청전, T1 풀세트 접전 끝 우승 (우승 $25,000)' },
       { id: 'ev-2025-rbhg', year: '2025', tier: 'Event', name: 'Red Bull Home Ground 2025', date: '2025.11.13 – 11.16', location: '🇺🇸 뉴욕', prize: '$100,000', winner: 'G2 Esports', winnerLeague: 'Americas', runnerUp: 'NRG', runnerUpLeague: 'Americas', score: '3 : 0', note: '뉴욕 17개 팀 참가 오프시즌 초청전, G2 Esports 셧아웃 우승 (우승 $50,000)' },
-      { id: 'ev-2025-ch', year: '2025', tier: 'Champions', name: 'VALORANT Champions 2025', date: '2025.09.12 – 10.05', location: '🇫🇷 파리', prize: '$2,250,000', winner: 'NRG', winnerLeague: 'Americas', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '결승 승', note: 'Ethan 사상 첫 개인 Champions 2회 우승 달성' },
+      { id: 'ev-2025-ch', year: '2025', tier: 'Champions', name: 'VALORANT Champions 2025', date: '2025.09.12 – 10.05', location: '🇫🇷 파리', prize: '$2,250,000', winner: 'NRG', winnerLeague: 'Americas', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '3 : 2', note: 'Ethan 사상 첫 개인 Champions 2회 우승 달성' },
       { id: 'ev-2025-ewc', year: '2025', tier: 'EWC', name: 'Esports World Cup 2025', date: '2025.07.08 – 07.13', location: '🇸🇦 리야드', prize: '$1,250,000', winner: 'Team Heretics', winnerLeague: 'EMEA', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '결승 승', note: 'EMEA 내전 결승, Team Heretics 첫 국제대회 우승' },
-      { id: 'ev-2025-tor', year: '2025', tier: 'Masters', name: 'VALORANT Masters Toronto 2025', date: '2025.06.07 – 06.22', location: '🇨🇦 토론토', prize: '$1,000,000', winner: 'Paper Rex', winnerLeague: 'Pacific', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '결승 승', note: 'Paper Rex 숙원의 첫 국제대회 트로피 획득' },
+      { id: 'ev-2025-tor', year: '2025', tier: 'Masters', name: 'VALORANT Masters Toronto 2025', date: '2025.06.07 – 06.22', location: '🇨🇦 토론토', prize: '$1,000,000', winner: 'Paper Rex', winnerLeague: 'Pacific', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '3 : 1', note: 'Paper Rex 숙원의 첫 국제대회 트로피 획득' },
       { id: 'ev-2025-bkk', year: '2025', tier: 'Masters', name: 'VALORANT Masters Bangkok 2025', date: '2025.02.20 – 03.02', location: '🇹🇭 방콕', prize: '$500,000', winner: 'T1', winnerLeague: 'Pacific', runnerUp: 'G2 Esports', runnerUpLeague: 'Americas', score: '3 : 2', note: 'stax·BuZz·Meteor·iZu의 T1 풀세트 명승부 우승 (MVP: Meteor)' },
 
       // 2024
@@ -2334,11 +2461,216 @@
       { id: 'ev-2021-rey', year: '2021', tier: 'Masters', name: 'VALORANT Masters Reykjavík 2021', date: '2021.05.24 – 05.30', location: '🇮🇸 레이캬비크', prize: '$600,000', winner: 'Sentinels', winnerLeague: 'Americas', runnerUp: 'Fnatic', runnerUpLeague: 'EMEA', score: '3 : 0', note: '최초의 오프라인 국제대회, TenZ MVP 무패 우승' }
     ];
 
+    // Verified Match Results, Playoff Brackets & Official Links per Tournament
+    const TOURNAMENT_RESULTS = {
+      'ev-2026-rbhg': {
+        vlrUrl: 'https://www.vlr.gg/event/3121/red-bull-home-ground-2026',
+        liquipediaUrl: 'https://liquipedia.net/valorant/Red_Bull/Home_Ground/2026',
+        standings: ['5–6위: ENVY · ZETA DIVISION', '7–8위: T1 · 100 Thieves', '9–10위: YFP · SR Black'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: '4강 1경기 승자', scoreA: '-', scoreB: '-', teamB: '4강 2경기 승자', detail: '12/14(월) 10:00 KST 예정', status: 'upcoming' },
+          { stage: '4강 2경기 (Bo3)', teamA: 'Sentinels', scoreA: '-', scoreB: '-', teamB: 'G2 Esports', detail: '12/13(일) 12:00 KST 진행', status: 'ongoing' },
+          { stage: '4강 1경기 (Bo3)', teamA: 'Fnatic', scoreA: '1', scoreB: '0', teamB: 'LOUD', detail: 'Sunset 13–8 · 2세트 진행 중 (12/13 기준)', status: 'ongoing' },
+          { stage: '8강 2경기 (Bo1)', teamA: 'G2 Esports', scoreA: '13', scoreB: '4', teamB: 'ZETA DIVISION', detail: 'Haven · trent 20킬 332 ACS (G2 4강 진출)', status: 'completed' },
+          { stage: '8강 1경기 (Bo1)', teamA: 'LOUD', scoreA: '13', scoreB: '9', teamB: 'ENVY', detail: 'Summit · tkzin 26킬 318 ACS (LOUD 4강 진출)', status: 'completed' },
+          { stage: '조별리그 (Brimstone)', teamA: 'Fnatic', scoreA: '2', scoreB: '0', teamB: 'T1', detail: 'Abyss 13–5 · Bind 13–4 (Fnatic 조 1위 4강 직행)', status: 'completed' },
+          { stage: '조별리그 (Sage)', teamA: 'Sentinels', scoreA: '2', scoreB: '0', teamB: 'SR Black', detail: 'Sentinels 조 1위 4강 직행', status: 'completed' }
+        ]
+      },
+      'ev-2026-radiant': {
+        vlrUrl: 'https://www.vlr.gg/event/3251/radiant-international-invitational-2026',
+        liquipediaUrl: 'https://liquipedia.net/valorant/VALORANT_Radiant_International_Invitational/2026',
+        standings: ['1위: Leviatán', '2위: All Gamers', '3–4위: Team Vitality · Trace Esports', '5위: Gen.G · 6위: JD Gaming'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'Leviatán', scoreA: '3', scoreB: '2', teamB: 'All Gamers', detail: 'Haven 11–13 · Lotus 9–13 · Sunset 13–7 · Summit 13–2 · Abyss 13–7 (리버스 스윕)', status: 'completed' },
+          { stage: '4강 2경기 (Bo5)', teamA: 'All Gamers', scoreA: '3', scoreB: '2', teamB: 'Team Vitality', detail: 'Sunset 1–13 · Lotus 13–6 · Abyss 4–13 · Summit 13–6 · Haven 13–11', status: 'completed' },
+          { stage: '4강 1경기 (Bo5)', teamA: 'Leviatán', scoreA: '3', scoreB: '0', teamB: 'Trace Esports', detail: 'Leviatán 3:0 완승으로 결승 선착', status: 'completed' }
+        ]
+      },
+      'ev-2026-sem': {
+        vlrUrl: 'https://www.vlr.gg/event/3252/shanghai-esports-masters-2026',
+        liquipediaUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026',
+        standings: ['1위: Fnatic', '2위: Bilibili Gaming', '3–4위: Dragon Ranger Gaming · EDward Gaming'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'Fnatic', scoreA: '3', scoreB: '2', teamB: 'Bilibili Gaming', detail: 'Fnatic 2027 신로스터(valyn·marteen·Minny·kaajak·Cloud) 데뷔전 우승', status: 'completed' },
+          { stage: '4강 2경기 (Bo3)', teamA: 'Bilibili Gaming', scoreA: '2', scoreB: '0', teamB: 'EDward Gaming', detail: 'CN 내전 BLG 완승', status: 'completed' },
+          { stage: '4강 1경기 (Bo3)', teamA: 'Fnatic', scoreA: '2', scoreB: '0', teamB: 'Dragon Ranger Gaming', detail: 'Fnatic 2:0 결승 진출', status: 'completed' }
+        ]
+      },
+      'ev-2026-ch': {
+        vlrUrl: 'https://www.vlr.gg/event/2766/valorant-champions-2026',
+        liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2026/Champions',
+        standings: ['1위: LOUD ($1,000,000)', '2위: Team Vitality ($400,000)', '3위: 100 Thieves ($250,000)', '4위: G2 Esports ($130,000)'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'LOUD', scoreA: '3', scoreB: '1', teamB: 'Team Vitality', detail: 'LOUD 사상 최초 Champions 2회 우승 (MVP: erde)', status: 'completed' },
+          { stage: '패자 결승 (Bo5)', teamA: 'Team Vitality', scoreA: '3', scoreB: '1', teamB: '100 Thieves', detail: 'Vitality 결승 진출', status: 'completed' },
+          { stage: '승자 결승 (Bo3)', teamA: 'LOUD', scoreA: '2', scoreB: '1', teamB: 'Team Vitality', detail: 'LOUD 결승 직행', status: 'completed' },
+          { stage: '패자 3라운드 (Bo3)', teamA: '100 Thieves', scoreA: '2', scoreB: '1', teamB: 'G2 Esports', detail: '100T 최종 3위 확정', status: 'completed' },
+          { stage: '패자 2라운드 (Bo3)', teamA: 'G2 Esports', scoreA: '2', scoreB: '1', teamB: 'T1', detail: 'T1 공동 5–6위 마감', status: 'completed' }
+        ]
+      },
+      'ev-2026-ewc': {
+        liquipediaUrl: 'https://liquipedia.net/valorant/Esports_World_Cup/2026',
+        standings: ['1위: 100 Thieves', '2위: NRG'],
+        matches: [
+          { stage: '결승', teamA: '100 Thieves', scoreA: '승', scoreB: '패', teamB: 'NRG', detail: '아메리카스 내전 결승, 100 Thieves 우승', status: 'completed' }
+        ]
+      },
+      'ev-2026-lon': {
+        vlrUrl: 'https://www.vlr.gg/event/2765/valorant-masters-london-2026',
+        liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2026/Masters/London',
+        standings: ['1위: Leviatán ($350,000)', '2위: Paper Rex ($200,000)', '3위: EDward Gaming ($125,000)', '4위: Team Vitality ($75,000)'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'Leviatán', scoreA: '3', scoreB: '2', teamB: 'Paper Rex', detail: '풀세트 접전 끝 Leviatán 구단 첫 마스터스 우승', status: 'completed' },
+          { stage: '패자 결승 (Bo5)', teamA: 'Leviatán', scoreA: '3', scoreB: '0', teamB: 'EDward Gaming', detail: 'Leviatán 셧아웃으로 결승 진출', status: 'completed' },
+          { stage: '승자 결승 (Bo3)', teamA: 'Paper Rex', scoreA: '2', scoreB: '1', teamB: 'EDward Gaming', detail: 'Paper Rex 결승 선착', status: 'completed' },
+          { stage: '패자 3라운드 (Bo3)', teamA: 'Leviatán', scoreA: '2', scoreB: '0', teamB: 'Team Vitality', detail: 'Vitality 4위 마감', status: 'completed' }
+        ]
+      },
+      'ev-2026-san': {
+        vlrUrl: 'https://www.vlr.gg/event/2760/valorant-masters-santiago-2026',
+        liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2026/Masters/Santiago',
+        standings: ['1위: Nongshim RedForce ($350,000)', '2위: Paper Rex ($200,000)', '3위: NRG ($125,000)', '4위: G2 Esports ($75,000)'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'Nongshim RedForce', scoreA: '3', scoreB: '0', teamB: 'Paper Rex', detail: '퍼시픽 내전 결승, 농심 레드포스 3:0 셧아웃 우승 (MVP: Dambi)', status: 'completed' },
+          { stage: '패자 결승 (Bo5)', teamA: 'Paper Rex', scoreA: '3', scoreB: '1', teamB: 'NRG', detail: 'Paper Rex 결승 진출', status: 'completed' },
+          { stage: '승자 결승 (Bo3)', teamA: 'Nongshim RedForce', scoreA: '2', scoreB: '0', teamB: 'NRG', detail: '농심 무실세트 결승 직행', status: 'completed' },
+          { stage: '패자 3라운드 (Bo3)', teamA: 'Paper Rex', scoreA: '2', scoreB: '1', teamB: 'G2 Esports', detail: 'G2 Esports 4위 마감', status: 'completed' }
+        ]
+      },
+      'ev-2025-svl': {
+        vlrUrl: 'https://www.vlr.gg/event/2656/soop-valorant-league-2025',
+        liquipediaUrl: 'https://liquipedia.net/valorant/SOOP_VALORANT_League/2025',
+        standings: ['1위: T1 ($25,000)', '2위: Fnatic ($15,000)', '3–4위: Gen.G · SLT Seongnam ($10,000)'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'T1', scoreA: '3', scoreB: '2', teamB: 'Fnatic', detail: '서울 개최 오프시즌 초청전 풀세트 접전 우승', status: 'completed' },
+          { stage: '4강 2경기 (Bo3)', teamA: 'Fnatic', scoreA: '2', scoreB: '0', teamB: 'Gen.G', detail: 'Fnatic 결승 진출', status: 'completed' },
+          { stage: '4강 1경기 (Bo3)', teamA: 'T1', scoreA: '2', scoreB: '0', teamB: 'SLT Seongnam', detail: 'T1 결승 진출', status: 'completed' }
+        ]
+      },
+      'ev-2025-rbhg': {
+        vlrUrl: 'https://www.vlr.gg/event/2602/red-bull-home-ground-2025',
+        liquipediaUrl: 'https://liquipedia.net/valorant/Red_Bull/Home_Ground/2025',
+        standings: ['1위: G2 Esports ($50,000)', '2위: NRG ($20,000)', '3위: ZETA DIVISION ($15,000)', '4위: Fnatic ($5,000)'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'G2 Esports', scoreA: '3', scoreB: '0', teamB: 'NRG', detail: '뉴욕 오프시즌 초청전 G2 셧아웃 우승', status: 'completed' },
+          { stage: '패자 결승 (Bo3)', teamA: 'G2 Esports', scoreA: '2', scoreB: '0', teamB: 'ZETA DIVISION', detail: 'G2 결승 진출 (ZETA 3위)', status: 'completed' },
+          { stage: '승자 결승 (Bo3)', teamA: 'NRG', scoreA: '2', scoreB: '0', teamB: 'ZETA DIVISION', detail: 'NRG 결승 직행', status: 'completed' }
+        ]
+      },
+      'ev-2025-ch': {
+        vlrUrl: 'https://www.vlr.gg/event/2283/valorant-champions-2025',
+        liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2025/Champions',
+        standings: ['1위: NRG ($1,000,000)', '2위: Fnatic ($400,000)', '3위: DRX ($250,000)', '4위: Paper Rex ($130,000)'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'NRG', scoreA: '3', scoreB: '2', teamB: 'Fnatic', detail: 'Ethan 사상 첫 개인 Champions 2회 우승 달성', status: 'completed' },
+          { stage: '패자 결승 (Bo5)', teamA: 'Fnatic', scoreA: '3', scoreB: '1', teamB: 'DRX', detail: 'Fnatic 결승 진출 · DRX 3위', status: 'completed' },
+          { stage: '승자 결승 (Bo3)', teamA: 'NRG', scoreA: '2', scoreB: '0', teamB: 'Fnatic', detail: 'NRG 결승 직행', status: 'completed' },
+          { stage: '패자 3라운드 (Bo3)', teamA: 'DRX', scoreA: '2', scoreB: '0', teamB: 'Paper Rex', detail: 'DRX 최종 3위 확보', status: 'completed' }
+        ]
+      },
+      'ev-2025-ewc': {
+        liquipediaUrl: 'https://liquipedia.net/valorant/Esports_World_Cup/2025',
+        standings: ['1위: Team Heretics', '2위: Fnatic'],
+        matches: [
+          { stage: '결승', teamA: 'Team Heretics', scoreA: '승', scoreB: '패', teamB: 'Fnatic', detail: 'EMEA 내전 결승, Team Heretics 첫 국제대회 우승', status: 'completed' }
+        ]
+      },
+      'ev-2025-tor': {
+        vlrUrl: 'https://www.vlr.gg/event/2282/valorant-masters-toronto-2025',
+        liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2025/Masters/Toronto',
+        standings: ['1위: Paper Rex ($350,000)', '2위: Fnatic ($200,000)', '3위: Wolves Esports ($125,000)', '4위: G2 Esports ($75,000)'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'Paper Rex', scoreA: '3', scoreB: '1', teamB: 'Fnatic', detail: 'Paper Rex 숙원의 첫 국제대회 우승 달성', status: 'completed' },
+          { stage: '패자 결승 (Bo5)', teamA: 'Fnatic', scoreA: '3', scoreB: '1', teamB: 'Wolves Esports', detail: 'Fnatic 결승 진출 · Wolves 3위 돌풍', status: 'completed' },
+          { stage: '승자 결승 (Bo3)', teamA: 'Paper Rex', scoreA: '2', scoreB: '0', teamB: 'Wolves Esports', detail: 'Paper Rex 결승 직행', status: 'completed' },
+          { stage: '패자 3라운드 (Bo3)', teamA: 'Fnatic', scoreA: '2', scoreB: '0', teamB: 'G2 Esports', detail: 'G2 Esports 4위 마감', status: 'completed' }
+        ]
+      },
+      'ev-2025-bkk': {
+        vlrUrl: 'https://www.vlr.gg/event/2281/valorant-masters-bangkok-2025',
+        liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2025/Masters/Bangkok',
+        standings: ['1위: T1 ($250,000)', '2위: G2 Esports ($100,000)', '3위: EDward Gaming ($65,000)', '4위: Team Vitality ($35,000)'],
+        matches: [
+          { stage: '결승 (Bo5)', teamA: 'T1', scoreA: '3', scoreB: '2', teamB: 'G2 Esports', detail: 'stax·BuZz·Meteor·iZu의 T1 풀세트 명승부 우승 (MVP: Meteor)', status: 'completed' },
+          { stage: '패자 결승 (Bo5)', teamA: 'T1', scoreA: '3', scoreB: '1', teamB: 'EDward Gaming', detail: 'T1 패자조 돌파 결승 진출', status: 'completed' },
+          { stage: '승자 결승 (Bo3)', teamA: 'G2 Esports', scoreA: '2', scoreB: '0', teamB: 'EDward Gaming', detail: 'G2 결승 선착', status: 'completed' },
+          { stage: '패자 1라운드 (Bo3)', teamA: 'T1', scoreA: '2', scoreB: '1', teamB: 'Team Vitality', detail: 'Vitality 4위 마감', status: 'completed' }
+        ]
+      },
+      'ev-2024-rbhg5': { liquipediaUrl: 'https://liquipedia.net/valorant/Red_Bull/Home_Ground/5' },
+      'ev-2024-ch': { liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2024/Champions' },
+      'ev-2024-sha': { liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2024/Stage_1/Masters' },
+      'ev-2024-mad': { liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2024/Masters/Madrid' },
+      'ev-2023-avl': { liquipediaUrl: 'https://liquipedia.net/valorant/AfreecaTV/VALORANT_LEAGUE' },
+      'ev-2023-rbhg4': { liquipediaUrl: 'https://liquipedia.net/valorant/Red_Bull/Home_Ground/4' },
+      'ev-2023-ch': { liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2023/Champions' },
+      'ev-2023-tok': { liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2023/Masters' },
+      'ev-2023-lock': { liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2023/LOCK//IN_S%C3%A3o_Paulo' },
+      'ev-2022-ch': { liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2022/Champions' },
+      'ev-2022-cop': { liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2022/Stage_2/Masters' },
+      'ev-2022-rey': { liquipediaUrl: 'https://liquipedia.net/valorant/VCT/2022/Stage_1/Masters' },
+      'ev-2021-ch': { liquipediaUrl: 'https://liquipedia.net/valorant/VALORANT_Champions_Tour/2021/Champions' },
+      'ev-2021-ber': { liquipediaUrl: 'https://liquipedia.net/valorant/VALORANT_Champions_Tour/2021/Stage_3/Masters' },
+      'ev-2021-rey': { liquipediaUrl: 'https://liquipedia.net/valorant/VALORANT_Champions_Tour/2021/Stage_2/Masters' }
+    };
+
     // =========================================================================
     // 2. APPLICATION STATE & STORAGE
     // =========================================================================
     const STORAGE_KEY = 'vct_transfer_archive_data';
-    const DATA_VERSION = '2026.12.13-v23';
+
+    // Verified 2026 Tournament Player Performance Stats (VLR.gg & Liquipedia)
+    const PLAYER_STATS_2026 = [
+      // VALORANT Champions 2026 (VLR.gg event/stats/2766)
+      { player: 'lukxo', team: 'LOUD', league: 'Americas', flag: '🇧🇷', eventId: 'ev-2026-ch', eventShort: 'Champions 2026', maps: 18, rounds: 398, rating: 1.22, acs: 244, kd: 1.41, kast: 72, adr: 153.8, kpr: 0.89, apr: 0.13, fkfd: 1.38, hs: 24, kmax: 35, vlrUrl: 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026' },
+      { player: 'erde', team: 'LOUD', league: 'Americas', flag: '🇧🇷', eventId: 'ev-2026-ch', eventShort: 'Champions 2026', maps: 18, rounds: 398, rating: 1.21, acs: 224, kd: 1.28, kast: 77, adr: 149.7, kpr: 0.78, apr: 0.40, fkfd: 0.82, hs: 32, kmax: null, vlrUrl: 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026' },
+      { player: 'PatMen', team: 'Global Esports', league: 'Pacific', flag: '🇵🇭', eventId: 'ev-2026-ch', eventShort: 'Champions 2026', maps: 7, rounds: 149, rating: 1.17, acs: 234, kd: 1.17, kast: 79, adr: 153.8, kpr: 0.86, apr: 0.32, fkfd: 2.17, hs: 36, kmax: 25, vlrUrl: 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026' },
+      { player: 'kamo', team: 'Team Liquid', league: 'EMEA', flag: '🇵🇱', eventId: 'ev-2026-ch', eventShort: 'Champions 2026', maps: 8, rounds: 159, rating: 1.13, acs: 245, kd: 1.17, kast: 71, adr: 159.5, kpr: 0.86, apr: 0.19, fkfd: 1.35, hs: 24, kmax: 29, vlrUrl: 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026' },
+      { player: 'N4RRATE', team: 'Karmine Corp', league: 'EMEA', flag: '🇺🇸', eventId: 'ev-2026-ch', eventShort: 'Champions 2026', maps: 8, rounds: 160, rating: 1.12, acs: 227, kd: 1.17, kast: 73, adr: 147.0, kpr: 0.80, apr: 0.20, fkfd: 1.63, hs: 29, kmax: 25, vlrUrl: 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026' },
+      { player: 'Timotino', team: '100 Thieves', league: 'Americas', flag: '🇺🇸', eventId: 'ev-2026-ch', eventShort: 'Champions 2026', maps: 18, rounds: 376, rating: 1.09, acs: 238, kd: 1.17, kast: 72, adr: 153.5, kpr: 0.82, apr: 0.26, fkfd: 1.12, hs: 25, kmax: 24, vlrUrl: 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026' },
+      { player: 'tkzin', team: 'LOUD', league: 'Americas', flag: '🇧🇷', eventId: 'ev-2026-ch', eventShort: 'Champions 2026', maps: 18, rounds: 398, rating: 1.02, acs: 229, kd: 1.09, kast: 68, adr: 152.9, kpr: 0.82, apr: 0.18, fkfd: 1.00, hs: 36, kmax: 37, vlrUrl: 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026' },
+      { player: 'Derke', playerId: 'derke', team: 'Team Vitality', league: 'EMEA', flag: '🇫🇮', eventId: 'ev-2026-ch', eventShort: 'Champions 2026', maps: 21, rounds: 466, rating: 0.96, acs: 214, kd: 1.03, kast: 67, adr: 139.6, kpr: 0.76, apr: 0.16, fkfd: 1.10, hs: 24, kmax: 29, vlrUrl: 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026' },
+      { player: 'UdoTan', team: 'Global Esports', league: 'Pacific', flag: '🇰🇷', eventId: 'ev-2026-ch', eventShort: 'Champions 2026', maps: 7, rounds: 149, rating: 0.90, acs: 225, kd: 0.92, kast: 67, adr: 136.2, kpr: 0.76, apr: 0.24, fkfd: 1.29, hs: 29, kmax: 22, vlrUrl: 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026' },
+
+      // Red Bull Home Ground 2026 (VLR.gg event/stats/3121)
+      { player: 'trent', team: 'G2 Esports', league: 'Americas', flag: '🇺🇸', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 5, rounds: 109, rating: 1.33, acs: 207, kd: 1.46, kast: 81, adr: 136.4, kpr: 0.75, apr: 0.47, fkfd: 1.60, hs: 32, kmax: 27, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'basic', team: 'LOUD', league: 'Americas', flag: '🇧🇷', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 4, rounds: 110, rating: 1.25, acs: 235, kd: 1.22, kast: 77, adr: 150.8, kpr: 0.82, apr: 0.45, fkfd: 1.80, hs: 25, kmax: 42, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'brawk', team: 'Sentinels', league: 'Americas', flag: '🇺🇸', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 4, rounds: 109, rating: 1.17, acs: 217, kd: 1.14, kast: 81, adr: 142.2, kpr: 0.72, apr: 0.47, fkfd: 1.00, hs: 15, kmax: 24, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'HYUNMIN', team: 'G2 Esports', league: 'Americas', flag: '🇰🇷', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 5, rounds: 109, rating: 1.14, acs: 227, kd: 1.24, kast: 79, adr: 145.5, kpr: 0.81, apr: 0.39, fkfd: 1.25, hs: 32, kmax: 21, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'vora', team: '100 Thieves', league: 'Americas', flag: '🇨🇦', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 5, rounds: 121, rating: 1.14, acs: 217, kd: 1.13, kast: 79, adr: 144.6, kpr: 0.74, apr: 0.40, fkfd: 0.57, hs: 27, kmax: 22, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'leaf', team: 'G2 Esports', league: 'Americas', flag: '🇺🇸', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 5, rounds: 109, rating: 1.12, acs: 214, kd: 1.18, kast: 77, adr: 141.9, kpr: 0.77, apr: 0.23, fkfd: 1.33, hs: 30, kmax: 23, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'Asuna', team: '100 Thieves', league: 'Americas', flag: '🇺🇸', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 5, rounds: 121, rating: 1.12, acs: 196, kd: 1.08, kast: 83, adr: 123.9, kpr: 0.70, apr: 0.48, fkfd: 1.08, hs: 19, kmax: 24, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'valyn', team: 'Fnatic', league: 'EMEA', flag: '🇺🇸', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 6, rounds: 135, rating: 1.09, acs: 198, kd: 1.03, kast: 75, adr: 126.1, kpr: 0.68, apr: 0.43, fkfd: 0.88, hs: 28, kmax: 22, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'kiNgg', team: 'G2 Esports', league: 'Americas', flag: '🇨🇱', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 5, rounds: 109, rating: 1.07, acs: 192, kd: 1.11, kast: 75, adr: 115.7, kpr: 0.67, apr: 0.46, fkfd: 1.83, hs: 31, kmax: 25, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'johnqt', team: 'Sentinels', league: 'Americas', flag: '🇲🇦', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 4, rounds: 109, rating: 1.04, acs: 173, kd: 1.04, kast: 78, adr: 103.7, kpr: 0.65, apr: 0.51, fkfd: 0.67, hs: 25, kmax: 23, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+      { player: 'Sato', team: 'G2 Esports', league: 'Americas', flag: '🇧🇷', eventId: 'ev-2026-rbhg', eventShort: 'Red Bull HG 2026', maps: 5, rounds: 109, rating: 0.98, acs: 205, kd: 1.00, kast: 75, adr: 140.2, kpr: 0.72, apr: 0.32, fkfd: 0.88, hs: 36, kmax: 18, vlrUrl: 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026' },
+
+      // VALORANT Radiant International Invitational 2026 (VLR.gg event/stats/3251)
+      { player: 'lukxo', team: 'Leviatán', league: 'Americas', flag: '🇧🇷', eventId: 'ev-2026-radiant', eventShort: 'Radiant Inv. 2026', maps: 12, rounds: 255, rating: null, acs: 266, kd: 1.45, kast: null, adr: 199.1, kpr: 0.95, apr: 0.16, fkfd: 2.00, hs: null, kmax: 29, vlrUrl: 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026' },
+      { player: 'Chronicle', playerId: 'chronicle', team: 'Team Vitality', league: 'EMEA', flag: '🇷🇺', eventId: 'ev-2026-radiant', eventShort: 'Radiant Inv. 2026', maps: 10, rounds: 197, rating: null, acs: 251, kd: 1.32, kast: null, adr: 177.0, kpr: 0.87, apr: 0.23, fkfd: 2.00, hs: null, kmax: 23, vlrUrl: 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026' },
+      { player: 't3xture', playerId: 't3xture', team: 'Gen.G Esports', league: 'Pacific', flag: '🇰🇷', eventId: 'ev-2026-radiant', eventShort: 'Radiant Inv. 2026', maps: 5, rounds: 116, rating: null, acs: 243, kd: 1.25, kast: null, adr: null, kpr: 0.86, apr: 0.12, fkfd: null, hs: null, kmax: 28, vlrUrl: 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026' },
+      { player: 'spike', team: 'Leviatán', league: 'Americas', flag: '🇧🇷', eventId: 'ev-2026-radiant', eventShort: 'Radiant Inv. 2026', maps: 12, rounds: 255, rating: null, acs: 238, kd: 1.25, kast: null, adr: 177.7, kpr: 0.85, apr: 0.27, fkfd: 1.50, hs: null, kmax: 30, vlrUrl: 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026' },
+      { player: 'f4ngeer', team: 'All Gamers', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-radiant', eventShort: 'Radiant Inv. 2026', maps: 14, rounds: 282, rating: null, acs: 233, kd: 1.23, kast: null, adr: 152.8, kpr: 0.85, apr: 0.23, fkfd: 1.33, hs: null, kmax: 25, vlrUrl: 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026' },
+      { player: 'Dambi', team: 'Gen.G Esports', league: 'Pacific', flag: '🇰🇷', eventId: 'ev-2026-radiant', eventShort: 'Radiant Inv. 2026', maps: 5, rounds: 116, rating: null, acs: 231, kd: 1.07, kast: null, adr: null, kpr: 0.81, apr: 0.32, fkfd: null, hs: null, kmax: 31, vlrUrl: 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026' },
+      { player: 'Jinggg', playerId: 'jinggg', team: 'All Gamers', league: 'CN', flag: '🇸🇬', eventId: 'ev-2026-radiant', eventShort: 'Radiant Inv. 2026', maps: 14, rounds: 282, rating: null, acs: 230, kd: 1.06, kast: null, adr: 180.4, kpr: 0.82, apr: 0.30, fkfd: 2.25, hs: null, kmax: 28, vlrUrl: 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026' },
+      { player: 'erde', team: 'Leviatán', league: 'Americas', flag: '🇧🇷', eventId: 'ev-2026-radiant', eventShort: 'Radiant Inv. 2026', maps: 12, rounds: 255, rating: null, acs: 221, kd: 1.45, kast: null, adr: 100.3, kpr: 0.80, apr: 0.35, fkfd: 0.40, hs: null, kmax: 27, vlrUrl: 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026' },
+      { player: 'Sayonara', team: 'Team Vitality', league: 'EMEA', flag: '🇲🇩', eventId: 'ev-2026-radiant', eventShort: 'Radiant Inv. 2026', maps: 10, rounds: 197, rating: null, acs: 208, kd: 1.17, kast: null, adr: 110.8, kpr: 0.76, apr: 0.30, fkfd: 0.50, hs: null, kmax: 21, vlrUrl: 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026' },
+
+      // Shanghai Esports Masters 2026 (Liquipedia Statistics)
+      { player: 'stew', team: 'EDward Gaming', league: 'CN', flag: '🇰🇷', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 278, kd: 1.28, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' },
+      { player: 'AAAAY', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 242, kd: 1.41, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' },
+      { player: 'SpiritZ1', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇹🇼', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 233, kd: 1.28, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' },
+      { player: 'whzy', team: 'Bilibili Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 7, rounds: null, rating: null, acs: 207, kd: 1.22, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' },
+      { player: 'alvinboy', team: 'Bilibili Gaming', league: 'CN', flag: '🇨🇦', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 7, rounds: null, rating: null, acs: 194, kd: 1.45, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' },
+      { player: 'Minny', team: 'Fnatic', league: 'EMEA', flag: '🇨🇿', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 7, rounds: null, rating: null, acs: 192, kd: 1.23, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' },
+      { player: 'Smoggy', team: 'Bilibili Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 7, rounds: null, rating: null, acs: 190, kd: 1.05, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' },
+      { player: 'marteen', team: 'Fnatic', league: 'EMEA', flag: '🇨🇿', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 7, rounds: null, rating: null, acs: 184, kd: 1.05, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' },
+      { player: 'nephh', team: 'Bilibili Gaming', league: 'CN', flag: '🇸🇬', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 7, rounds: null, rating: null, acs: 180, kd: 1.05, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' },
+      { player: 'lucas', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 180, kd: 0.81, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' }
+    ];
+
+    const DATA_VERSION = '2026.12.13-v25';
     let state = {
       players: [],
       transfers: [],
@@ -2365,6 +2697,12 @@
       ],
       tourneyTier: 'all',
       tourneyYear: 'all',
+      statsEvent: 'all',
+      statsLeague: 'all',
+      statsSearch: '',
+      statsMinRounds: 0,
+      statsSortCol: 'acs',
+      statsSortDir: 'desc',
       tourneySearch: ''
     };
 
@@ -3191,13 +3529,19 @@
             </div>
           `;
 
+        const detailInfo = TOURNAMENT_RESULTS[ev.id] || {};
+        const matchCount = Array.isArray(detailInfo.matches) ? detailInfo.matches.length : 0;
+        const detailBadge = matchCount > 0
+          ? `경기 결과 ${matchCount}건 ▸`
+          : '결승 · 대진표 ▸';
+
         return `
-          <div class="p-4 sm:px-5 hover:bg-val-card/50 transition-colors grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div role="button" tabindex="0" data-event-id="${escapeHtml(ev.id)}" class="tournament-row-btn group p-4 sm:px-5 hover:bg-val-card/65 transition-colors grid grid-cols-1 md:grid-cols-12 gap-3 items-center cursor-pointer focus:outline-none focus:bg-val-card/70">
             <!-- Tournament Info -->
             <div class="md:col-span-4 space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2 py-0.5 rounded text-[10px] font-black border ${getTierBadgeClass(ev.tier)}">${escapeHtml(tierLabel)}</span>
-                <span class="text-sm font-extrabold text-white">${escapeHtml(ev.name)}</span>
+                <span class="text-sm font-extrabold text-white group-hover:text-val-red transition-colors">${escapeHtml(ev.name)}</span>
               </div>
               <p class="text-xs text-slate-400">${escapeHtml(ev.location)} · ${escapeHtml(ev.date)} · <span class="text-slate-300 font-medium">${escapeHtml(ev.prize)}</span></p>
               <p class="text-[11px] text-slate-400/90">${escapeHtml(ev.note)}</p>
@@ -3205,15 +3549,174 @@
 
             ${resultColumns}
 
-            <!-- Year -->
-            <div class="hidden md:block md:col-span-1 text-right font-mono text-sm font-extrabold text-slate-400">
-              ${escapeHtml(ev.year)}
+            <!-- Year & Match Result CTA -->
+            <div class="md:col-span-1 flex md:flex-col items-center md:items-end justify-between gap-1.5">
+              <span class="font-mono text-xs sm:text-sm font-extrabold text-slate-400">${escapeHtml(ev.year)}</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-val-bg border border-val-border text-val-teal group-hover:border-val-red group-hover:text-white transition-colors whitespace-nowrap">${detailBadge}</span>
             </div>
           </div>
         `;
       }).join('');
 
+      listEl.querySelectorAll('.tournament-row-btn').forEach(el => {
+        el.addEventListener('click', () => openTournamentModal(el.dataset.eventId));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openTournamentModal(el.dataset.eventId);
+          }
+        });
+      });
+
       if (window.lucide) lucide.createIcons();
+    }
+
+    function getStatHeatClass(val, thresholds) {
+      if (val === null || val === undefined || Number.isNaN(val)) return 'text-slate-500';
+      if (val >= thresholds[0]) return 'bg-emerald-500/20 text-emerald-300 font-black';
+      if (val >= thresholds[1]) return 'bg-teal-500/15 text-teal-300 font-bold';
+      if (val >= thresholds[2]) return 'bg-amber-500/10 text-amber-200 font-semibold';
+      return 'bg-rose-500/10 text-rose-300 font-medium';
+    }
+
+    function renderStatsTable() {
+      const eventVlrMap = {
+        'all': 'https://www.vlr.gg/stats',
+        'ev-2026-ch': 'https://www.vlr.gg/event/stats/2766/valorant-champions-2026',
+        'ev-2026-rbhg': 'https://www.vlr.gg/event/stats/3121/red-bull-home-ground-2026',
+        'ev-2026-radiant': 'https://www.vlr.gg/event/stats/3251/radiant-international-invitational-2026',
+        'ev-2026-sem': 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics'
+      };
+      const extBtn = document.getElementById('statsEventVlrLink');
+      if (extBtn) extBtn.href = eventVlrMap[state.statsEvent] || 'https://www.vlr.gg/stats';
+
+      document.querySelectorAll('.stats-event-btn').forEach(btn => {
+        const active = btn.dataset.statsEvent === state.statsEvent;
+        btn.className = `stats-event-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+          active
+            ? 'bg-val-red text-white shadow-md shadow-val-red/20'
+            : 'bg-val-bg text-slate-300 border border-val-border hover:border-val-red/60'
+        }`;
+      });
+
+      const q = state.statsSearch.trim().toLowerCase();
+      const filtered = PLAYER_STATS_2026.filter(row => {
+        if (state.statsEvent !== 'all' && row.eventId !== state.statsEvent) return false;
+        if (state.statsLeague !== 'all' && row.league !== state.statsLeague) return false;
+        if (state.statsMinRounds > 0 && (!row.rounds || row.rounds < state.statsMinRounds)) return false;
+        if (q) {
+          const hay = `${row.player} ${row.team} ${row.eventShort}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const col = state.statsSortCol;
+      const dir = state.statsSortDir === 'asc' ? 1 : -1;
+      filtered.sort((a, b) => {
+        const va = a[col];
+        const vb = b[col];
+        if (va === null || va === undefined) return 1;
+        if (vb === null || vb === undefined) return -1;
+        return (va - vb) * dir;
+      });
+
+      // Update sort header indicators
+      document.querySelectorAll('.stats-sort-th').forEach(th => {
+        const isCur = th.dataset.sortCol === col;
+        const baseLabel = th.dataset.baseLabel || th.textContent.replace(/[▲▼]/g, '').trim();
+        th.dataset.baseLabel = baseLabel;
+        th.innerHTML = isCur
+          ? `<span class="text-val-red">${baseLabel} ${state.statsSortDir === 'desc' ? '▼' : '▲'}</span>`
+          : baseLabel;
+      });
+
+      const badgeEl = document.getElementById('statsCountBadge');
+      if (badgeEl) badgeEl.textContent = `${filtered.length}건`;
+
+      // Dynamic Leaders Strip
+      const leadersEl = document.getElementById('statsLeadersStrip');
+      if (leadersEl) {
+        const topBy = (key) => {
+          const valid = filtered.filter(r => r[key] !== null && r[key] !== undefined);
+          if (!valid.length) return null;
+          return valid.reduce((best, cur) => (cur[key] > best[key] ? cur : best), valid[0]);
+        };
+        const topR = topBy('rating');
+        const topAcs = topBy('acs');
+        const topKd = topBy('kd');
+        const topHs = topBy('hs');
+
+        const card = (title, row, valStr, accent) => `
+          <div class="bg-val-surface border border-val-border rounded-2xl p-3.5">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${title}</p>
+            ${row
+              ? `<p class="text-xl font-black ${accent} mt-1 font-mono">${valStr}</p>
+                 <p class="text-xs font-bold text-white mt-0.5 truncate">${escapeHtml(row.flag)} ${escapeHtml(row.player)} <span class="text-slate-400 font-normal">· ${escapeHtml(row.team)}</span></p>`
+              : `<p class="text-sm font-bold text-slate-500 mt-1.5">-</p>`
+            }
+          </div>
+        `;
+        leadersEl.innerHTML =
+          card('최고 Rating', topR, topR ? topR.rating.toFixed(2) : '-', 'text-emerald-300') +
+          card('최고 ACS', topAcs, topAcs ? String(topAcs.acs) : '-', 'text-val-red') +
+          card('최고 K:D', topKd, topKd ? topKd.kd.toFixed(2) : '-', 'text-teal-300') +
+          card('최고 HS%', topHs, topHs ? `${topHs.hs}%` : '-', 'text-amber-300');
+      }
+
+      const tbody = document.getElementById('statsTableBody');
+      if (!tbody) return;
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="14" class="py-10 text-center text-slate-400 text-sm">조건에 맞는 선수 스탯 기록이 없습니다.</td></tr>`;
+        return;
+      }
+
+      const fmt = (v, digits = 2, suffix = '') => (v === null || v === undefined ? '-' : `${Number(v).toFixed(digits)}${suffix}`);
+
+      tbody.innerHTML = filtered.map(row => {
+        const matchedPlayer = state.players.find(p => p.id === row.playerId || p.handle.toLowerCase() === row.player.toLowerCase());
+        const playerBtn = matchedPlayer
+          ? `<button type="button" data-open-player="${escapeHtml(matchedPlayer.id)}" class="stats-player-link font-extrabold text-white hover:text-val-red transition-colors text-left">${escapeHtml(row.flag)} ${escapeHtml(row.player)}</button>`
+          : `<span class="font-extrabold text-white">${escapeHtml(row.flag)} ${escapeHtml(row.player)}</span>`;
+
+        return `
+          <tr class="hover:bg-val-card/55 transition-colors">
+            <td class="py-2.5 px-4 sticky left-0 bg-val-surface/95 z-10 border-r border-val-border/40">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="truncate">${playerBtn}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${escapeHtml(row.team)}</div>
+                </div>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border shrink-0 ${getLeagueBadgeClass(row.league)}">${escapeHtml(row.league)}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <button type="button" data-open-event="${escapeHtml(row.eventId)}" class="stats-event-link px-2 py-0.5 rounded-md bg-val-bg border border-val-border hover:border-val-red text-[11px] font-semibold text-slate-200 hover:text-white transition-colors">
+                ${escapeHtml(row.eventShort)}
+              </button>
+            </td>
+            <td class="py-2.5 px-2.5 text-center font-mono text-slate-300">${row.maps ?? '-'}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono text-slate-300">${row.rounds ?? '-'}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono ${getStatHeatClass(row.rating, [1.20, 1.10, 1.00])}">${fmt(row.rating, 2)}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono ${getStatHeatClass(row.acs, [240, 220, 195])}">${row.acs ?? '-'}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono ${getStatHeatClass(row.kd, [1.30, 1.15, 1.00])}">${fmt(row.kd, 2)}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono ${getStatHeatClass(row.kast, [78, 73, 68])}">${row.kast !== null && row.kast !== undefined ? row.kast + '%' : '-'}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono ${getStatHeatClass(row.adr, [160, 145, 130])}">${fmt(row.adr, 1)}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono text-slate-200">${fmt(row.kpr, 2)}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono text-slate-300">${fmt(row.apr, 2)}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono ${getStatHeatClass(row.fkfd, [1.50, 1.15, 0.90])}">${fmt(row.fkfd, 2)}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono ${getStatHeatClass(row.hs, [32, 26, 20])}">${row.hs !== null && row.hs !== undefined ? row.hs + '%' : '-'}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono font-bold text-slate-200">${row.kmax ?? '-'}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.stats-player-link').forEach(btn => {
+        btn.addEventListener('click', () => openPlayerModal(btn.dataset.openPlayer));
+      });
+      tbody.querySelectorAll('.stats-event-link').forEach(btn => {
+        btn.addEventListener('click', () => openTournamentModal(btn.dataset.openEvent));
+      });
     }
 
     function renderAnalyticsCharts() {
@@ -3746,6 +4249,161 @@
       modal.classList.remove('flex');
     }
 
+    function openTournamentModal(eventId) {
+      const ev = INTERNATIONAL_EVENTS.find(item => item.id === eventId);
+      if (!ev) return;
+
+      const info = TOURNAMENT_RESULTS[ev.id] || {};
+      const tierLabel = ev.tier === 'Event' ? '이벤트' : ev.tier;
+      const isPending = ev.status === 'ongoing' || ev.status === 'upcoming' || ev.winner === 'TBD';
+
+      document.getElementById('tournamentModalHeader').innerHTML = `
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[11px] font-black border ${getTierBadgeClass(ev.tier)}">${escapeHtml(tierLabel)}</span>
+            ${ev.status === 'ongoing'
+              ? '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-black bg-val-red/20 text-val-red"><span class="w-1.5 h-1.5 rounded-full bg-val-red animate-pulse"></span>진행 중</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">대회 종료</span>'
+            }
+            <span class="font-mono text-xs font-bold text-slate-400">${escapeHtml(ev.year)}</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-black text-white leading-snug">${escapeHtml(ev.name)}</h3>
+          <p class="text-xs text-slate-300">${escapeHtml(ev.location)} · ${escapeHtml(ev.date)} · 총상금 <span class="font-bold text-white">${escapeHtml(ev.prize)}</span></p>
+        </div>
+        <button id="closeTournamentModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-val-border transition-colors shrink-0" aria-label="닫기">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      `;
+
+      const summaryBanner = isPending
+        ? `
+          <div class="rounded-xl p-4 bg-val-red/10 border border-val-red/35 space-y-1">
+            <p class="text-xs font-black text-val-red uppercase tracking-wider">실시간 진행 현황</p>
+            <p class="text-sm text-slate-100 font-semibold">${escapeHtml(ev.note)}</p>
+          </div>
+        `
+        : `
+          <div class="grid grid-cols-1 sm:grid-cols-11 gap-2.5 items-center bg-val-bg border border-val-border rounded-xl p-4">
+            <div class="sm:col-span-5 flex items-center justify-between gap-2 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3.5 py-2.5">
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold text-amber-300 uppercase">🏆 우승 (Champion)</p>
+                <p class="text-base font-black text-white truncate">${escapeHtml(ev.winner)}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.winnerLeague)}">${escapeHtml(ev.winnerLeague)}</span>
+            </div>
+            <div class="sm:col-span-1 text-center">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-val-surface border border-val-border font-mono text-sm font-black text-white">${escapeHtml(ev.score)}</span>
+            </div>
+            <div class="sm:col-span-5 flex items-center justify-between gap-2 bg-val-surface border border-val-border rounded-xl px-3.5 py-2.5">
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold text-slate-400 uppercase">🥈 준우승 (Runner-up)</p>
+                <p class="text-base font-bold text-slate-100 truncate">${escapeHtml(ev.runnerUp)}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.runnerUpLeague)}">${escapeHtml(ev.runnerUpLeague)}</span>
+            </div>
+            <p class="sm:col-span-11 text-xs text-slate-300 pt-1">${escapeHtml(ev.note)}</p>
+          </div>
+        `;
+
+      const standingsHtml = Array.isArray(info.standings) && info.standings.length > 0
+        ? `
+          <div>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">최종 순위 요약</h4>
+            <div class="flex flex-wrap gap-2">
+              ${info.standings.map(s => `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-val-card border border-val-border text-slate-200">${escapeHtml(s)}</span>`).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      const matchList = Array.isArray(info.matches) && info.matches.length > 0
+        ? info.matches
+        : (!isPending ? [{
+            stage: '결승 (Grand Final)',
+            teamA: ev.winner,
+            scoreA: ev.score.includes(':') ? ev.score.split(':')[0].trim() : '승',
+            scoreB: ev.score.includes(':') ? ev.score.split(':')[1].trim() : '패',
+            teamB: ev.runnerUp,
+            detail: ev.note,
+            status: 'completed'
+          }] : []);
+
+      const matchesHtml = matchList.length > 0
+        ? `
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">주요 경기 결과 (${matchList.length}경기)</h4>
+              <span class="text-[11px] text-slate-500">공식 기록 기준</span>
+            </div>
+            <div class="space-y-2">
+              ${matchList.map(m => {
+                const nA = Number(m.scoreA);
+                const nB = Number(m.scoreB);
+                const aWin = m.status === 'completed' && ((Number.isFinite(nA) && Number.isFinite(nB) && nA > nB) || m.scoreA === '승');
+                const bWin = m.status === 'completed' && ((Number.isFinite(nA) && Number.isFinite(nB) && nB > nA) || m.scoreB === '승');
+                const stageBadgeClass = m.status === 'ongoing'
+                  ? 'bg-val-red/20 text-val-red border-val-red/40'
+                  : m.status === 'upcoming'
+                    ? 'bg-sky-500/15 text-sky-300 border-sky-400/30'
+                    : 'bg-val-surface text-slate-300 border-val-border';
+                return `
+                  <div class="rounded-xl bg-val-bg border border-val-border p-3.5 space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${stageBadgeClass}">${escapeHtml(m.stage)}</span>
+                      <div class="flex items-center gap-2 sm:gap-3 text-sm">
+                        <span class="${aWin ? 'font-black text-amber-300' : 'font-semibold text-slate-200'}">${escapeHtml(m.teamA)}</span>
+                        <span class="px-2 py-0.5 rounded-md bg-val-card border border-val-border font-mono text-xs font-black text-white">${escapeHtml(m.scoreA)} : ${escapeHtml(m.scoreB)}</span>
+                        <span class="${bWin ? 'font-black text-amber-300' : 'font-semibold text-slate-200'}">${escapeHtml(m.teamB)}</span>
+                      </div>
+                    </div>
+                    ${m.detail ? `<p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(m.detail)}</p>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      const links = [];
+      if (info.vlrUrl) {
+        links.push(`<a href="${escapeHtml(info.vlrUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-val-red hover:bg-val-redDark text-white text-xs font-bold transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i>VLR.gg 전체 경기 결과</a>`);
+      }
+      if (info.liquipediaUrl) {
+        links.push(`<a href="${escapeHtml(info.liquipediaUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-val-card hover:bg-val-border border border-val-border text-slate-100 text-xs font-bold transition-colors"><i data-lucide="git-branch" class="w-3.5 h-3.5"></i>Liquipedia 전체 대진표 · 통계</a>`);
+      }
+
+      const linksHtml = links.length > 0
+        ? `
+          <div class="pt-2 border-t border-val-border flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-400">전체 매치 로그·맵별 스탯 원문 보기</span>
+            <div class="flex flex-wrap gap-2">${links.join('')}</div>
+          </div>
+        `
+        : '';
+
+      document.getElementById('tournamentModalBody').innerHTML = `
+        ${summaryBanner}
+        ${standingsHtml}
+        ${matchesHtml}
+        ${linksHtml}
+      `;
+
+      document.getElementById('closeTournamentModalBtn').addEventListener('click', closeTournamentModal);
+
+      const modal = document.getElementById('tournamentModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeTournamentModal() {
+      const modal = document.getElementById('tournamentModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function switchTab(tabName) {
       state.activeTab = tabName;
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
@@ -3780,6 +4438,8 @@
       renderTournaments();
       } else if (tabName === 'tournaments') {
         renderTournaments();
+      } else if (tabName === 'stats') {
+        renderStatsTable();
       } else if (tabName === 'feed') {
         renderTransferFeed();
       }
@@ -3877,9 +4537,13 @@
       document.getElementById('playerModal').addEventListener('click', (e) => {
         if (e.target.id === 'playerModal') closePlayerModal();
       });
+      document.getElementById('tournamentModal').addEventListener('click', (e) => {
+        if (e.target.id === 'tournamentModal') closeTournamentModal();
+      });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closePlayerModal();
+          closeTournamentModal();
           document.getElementById('resetModal').classList.add('hidden');
           document.getElementById('resetModal').classList.remove('flex');
         }
@@ -4207,9 +4871,53 @@
         }
       });
 
+      // Stats Tab Filters & Sortable Headers
+      document.querySelectorAll('.stats-event-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.statsEvent = btn.dataset.statsEvent;
+          renderStatsTable();
+        });
+      });
+      document.getElementById('statsSearchInput').addEventListener('input', (e) => {
+        state.statsSearch = e.target.value;
+        renderStatsTable();
+      });
+      document.getElementById('statsLeagueFilter').addEventListener('change', (e) => {
+        state.statsLeague = e.target.value;
+        renderStatsTable();
+      });
+      document.getElementById('statsMinRoundsFilter').addEventListener('change', (e) => {
+        state.statsMinRounds = Number(e.target.value) || 0;
+        renderStatsTable();
+      });
+      document.getElementById('resetStatsFiltersBtn').addEventListener('click', () => {
+        state.statsEvent = 'all';
+        state.statsLeague = 'all';
+        state.statsSearch = '';
+        state.statsMinRounds = 0;
+        state.statsSortCol = 'acs';
+        state.statsSortDir = 'desc';
+        document.getElementById('statsSearchInput').value = '';
+        document.getElementById('statsLeagueFilter').value = 'all';
+        document.getElementById('statsMinRoundsFilter').value = '0';
+        renderStatsTable();
+      });
+      document.querySelectorAll('.stats-sort-th').forEach(th => {
+        th.addEventListener('click', () => {
+          const col = th.dataset.sortCol;
+          if (state.statsSortCol === col) {
+            state.statsSortDir = state.statsSortDir === 'desc' ? 'asc' : 'desc';
+          } else {
+            state.statsSortCol = col;
+            state.statsSortDir = 'desc';
+          }
+          renderStatsTable();
+        });
+      });
+
       // URL Hash initial routing (#feed, #players, #teams, #tournaments, #analytics, #manage)
       const initialHash = (window.location.hash || '').replace('#', '');
-      if (['feed', 'players', 'teams', 'tournaments', 'analytics', 'manage'].includes(initialHash)) {
+      if (['feed', 'players', 'teams', 'tournaments', 'stats', 'analytics', 'manage'].includes(initialHash)) {
         switchTab(initialHash);
       }
 
