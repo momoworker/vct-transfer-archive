@@ -37,10 +37,42 @@
     };
   </script>
   <style>
-    body {
+    :root {
+      /* 4 VCT League Tokens (unified visual weight) */
+      --league-pacific: #14B8A6;
+      --league-pacific-bg: rgba(20, 184, 166, 0.14);
+      --league-pacific-border: rgba(20, 184, 166, 0.38);
+      --league-pacific-text: #5EEAD4;
+
+      --league-americas: #F97316;
+      --league-americas-bg: rgba(249, 115, 22, 0.14);
+      --league-americas-border: rgba(249, 115, 22, 0.38);
+      --league-americas-text: #FDBA74;
+
+      --league-emea: #6366F1;
+      --league-emea-bg: rgba(99, 102, 241, 0.14);
+      --league-emea-border: rgba(99, 102, 241, 0.38);
+      --league-emea-text: #A5B4FC;
+
+      --league-cn: #F43F5E;
+      --league-cn-bg: rgba(244, 63, 94, 0.14);
+      --league-cn-border: rgba(244, 63, 94, 0.38);
+      --league-cn-text: #FDA4AF;
+
+      /* Status Semantic Tokens */
+      --status-transfer: #FF4655;
+      --status-return: #14B8A6;
+      --status-loan: #38BDF8;
+      --status-extend: #F59E0B;
+      --status-inactive: #94A3B8;
+
+      /* Core Brand Accent */
+      --accent-primary: #FF4655;
+    }
+    html, body {
       background-color: #0F1923;
       color: #ECE8E1;
-      overflow-x: hidden;
+      overflow-x: clip;
       letter-spacing: -0.015em;
       font-feature-settings: "tnum" 1;
     }
@@ -48,7 +80,74 @@
       clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
     }
     .hero-overlay {
-      background: linear-gradient(180deg, rgba(15,25,35,0.84) 0%, rgba(15,25,35,0.96) 100%);
+      background: linear-gradient(180deg, rgba(11,19,27,0.88) 0%, rgba(15,25,35,0.98) 100%);
+    }
+    /* Unified League Token Badges */
+    .league-badge-Pacific { background: var(--league-pacific-bg); color: var(--league-pacific-text); border-color: var(--league-pacific-border); }
+    .league-badge-Americas { background: var(--league-americas-bg); color: var(--league-americas-text); border-color: var(--league-americas-border); }
+    .league-badge-EMEA { background: var(--league-emea-bg); color: var(--league-emea-text); border-color: var(--league-emea-border); }
+    .league-badge-CN { background: var(--league-cn-bg); color: var(--league-cn-text); border-color: var(--league-cn-border); }
+
+    /* Unified Neutral Role Badge */
+    .role-badge-neutral {
+      background: rgba(30, 41, 59, 0.78);
+      color: #CBD5E1;
+      border-color: rgba(100, 116, 139, 0.42);
+    }
+
+    /* Uniform inline SVG & Country Flag Alignment */
+    .vct-ico {
+      display: inline-block;
+      width: 1.05em;
+      height: 1.05em;
+      vertical-align: -0.16em;
+      flex-shrink: 0;
+    }
+    .flag-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95em;
+      line-height: 1;
+      vertical-align: middle;
+      width: 1.25em;
+    }
+
+    /* Shimmer Skeleton for Loading State */
+    @keyframes vctShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .vct-skeleton {
+      background: linear-gradient(90deg, rgba(30,45,61,0.55) 25%, rgba(51,72,94,0.65) 50%, rgba(30,45,61,0.55) 75%);
+      background-size: 200% 100%;
+      animation: vctShimmer 1.4s ease-in-out infinite;
+    }
+
+    /* Stats Column Glossary Tooltip */
+    .stat-th-wrap { position: relative; display: inline-flex; align-items: center; gap: 3px; }
+    .stat-tooltip-box {
+      position: fixed;
+      z-index: 70;
+      max-width: 240px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #0B131B;
+      border: 1px solid #334155;
+      color: #F1F5F9;
+      font-size: 11px;
+      line-height: 1.45;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+      pointer-events: none;
+    }
+
+    /* Mobile Touch Target Floor (44px) for main controls */
+    @media (max-width: 767px) {
+      .touch-target { min-height: 44px; }
+    }
+    .mobile-scroll-fade {
+      mask-image: linear-gradient(to right, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
     }
     .val-accent-line {
       position: relative;
@@ -115,7 +214,7 @@
           <button type="button" data-tab="analytics" class="nav-tab px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>분석 · 비교
           </button>
-          <button type="button" data-tab="manage" class="nav-tab px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
+          <button type="button" data-tab="manage" data-admin-only="1" class="nav-tab hidden px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="plus-circle" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>기록 추가
           </button>
         </nav>
@@ -124,7 +223,7 @@
         <div class="flex items-center gap-2">
           <span class="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-val-surface border border-val-border text-slate-300">
             <span class="w-2 h-2 rounded-full bg-val-teal animate-pulse"></span>
-            <span id="headerLatestDate">최신 기록 2026.12.04</span>
+            <span id="headerLatestDate">최신 기록 2026-12-12</span>
           </span>
           <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg bg-val-surface border border-val-border text-slate-200 hover:border-val-red" aria-label="메뉴 열기">
             <i data-lucide="menu" class="w-5 h-5"></i>
@@ -135,31 +234,55 @@
       <!-- Mobile Menu -->
       <div id="mobileMenu" class="hidden md:hidden pb-3 pt-1 border-t border-val-border/60">
         <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" data-tab="feed" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
+          <button type="button" data-tab="feed" class="nav-tab-mobile px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="arrow-left-right" class="w-4 h-4"></i>이적 피드
           </button>
-          <button type="button" data-tab="players" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
+          <button type="button" data-tab="players" class="nav-tab-mobile px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="users" class="w-4 h-4"></i>선수 도감
           </button>
-          <button type="button" data-tab="teams" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
+          <button type="button" data-tab="teams" class="nav-tab-mobile px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="shield" class="w-4 h-4"></i>팀 로스터
           </button>
-          <button type="button" data-tab="tournaments" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
+          <button type="button" data-tab="tournaments" class="nav-tab-mobile px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="trophy" class="w-4 h-4"></i>국제 대회
           </button>
-          <button type="button" data-tab="stats" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
+          <button type="button" data-tab="stats" class="nav-tab-mobile px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="activity" class="w-4 h-4"></i>선수 스탯
           </button>
-          <button type="button" data-tab="analytics" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
+          <button type="button" data-tab="analytics" class="nav-tab-mobile px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="bar-chart-3" class="w-4 h-4"></i>분석 · 비교
           </button>
-          <button type="button" data-tab="manage" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-semibold text-left flex items-center gap-2">
+          <button type="button" data-tab="manage" data-admin-only="1" class="nav-tab-mobile hidden px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left items-center gap-2">
             <i data-lucide="plus-circle" class="w-4 h-4"></i>기록 추가 · 관리
           </button>
         </div>
       </div>
     </div>
   </header>
+
+  <!-- Admin Mode Indicator Banner (Hidden on public view) -->
+  <div id="adminModeBanner" class="hidden bg-amber-500/15 border-b border-amber-400/40 text-amber-200 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 font-semibold">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-amber-300 shrink-0"></i>
+        <span>관리자 모드 활성 · 기록 추가 및 행 삭제 기능이 표시됩니다 (정적 호스팅 편의 기능)</span>
+      </div>
+      <button id="exitAdminModeBtn" type="button" class="px-2.5 py-1 rounded-md bg-val-bg border border-amber-400/40 text-amber-200 hover:bg-amber-500/20 font-bold shrink-0">관리자 종료</button>
+    </div>
+  </div>
+
+  <!-- Mobile Horizontal Scroll Tab Strip (visible < md with scroll affordance) -->
+  <div class="md:hidden border-b border-val-border/80 bg-val-surface/85 backdrop-blur sticky top-16 z-30">
+    <div class="flex items-center gap-1.5 px-3 py-1.5 overflow-x-auto scrollbar-thin mobile-scroll-fade" aria-label="모바일 빠른 탐색">
+      <button type="button" data-tab="feed" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">이적 피드</button>
+      <button type="button" data-tab="players" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">선수 도감</button>
+      <button type="button" data-tab="teams" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">팀 로스터</button>
+      <button type="button" data-tab="tournaments" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">국제 대회</button>
+      <button type="button" data-tab="stats" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">선수 스탯</button>
+      <button type="button" data-tab="analytics" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">분석 · 비교</button>
+      <button type="button" data-tab="manage" data-admin-only="1" class="nav-tab-mobile hidden shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">기록 추가</button>
+    </div>
+  </div>
 
   <!-- Compact Tactical Hero Section -->
   <section class="relative overflow-hidden border-b border-val-border/80">
@@ -172,7 +295,7 @@
             <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               발로란트 선수 이적 현황
             </h1>
-            <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            <p class="mt-1.5 text-sm sm:text-base text-slate-200 font-medium leading-relaxed">
               2020년 초기부터 2026년 12월 스토브리그까지, 4대 국제 리그 이적·로스터·국제대회 기록
             </p>
           </div>
@@ -193,7 +316,7 @@
             </div>
             <div class="px-4 text-center hidden sm:block">
               <p class="text-[11px] font-medium text-slate-400">최신 기록</p>
-              <p id="kpiLatestDate" class="font-display text-lg font-bold text-slate-200 leading-tight mt-1">26.12.04</p>
+              <p id="kpiLatestDate" class="font-display text-lg font-bold text-slate-200 leading-tight mt-1">2026-12-12</p>
             </div>
           </div>
         </div>
@@ -214,58 +337,89 @@
 
     <!-- TAB 1: TRANSFER FEED -->
     <section id="tab-feed" class="tab-panel space-y-5">
-      <!-- Filter Toolbar -->
-      <div class="bg-val-surface/80 border border-val-border/80 rounded-xl p-3.5 space-y-3">
-        <div class="flex flex-col lg:flex-row gap-3">
+      <!-- Filter Toolbar (Core Search + League Chips + Collapsible Advanced Filters) -->
+      <div class="bg-val-surface/85 border border-val-border/80 rounded-xl p-3.5 sm:p-4 space-y-3">
+        <!-- Row 1: Primary Search + Advanced Toggle + Sort -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
           <div class="relative flex-1">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="feedSearchInput" type="text" placeholder="선수 닉네임, 본명, 팀명, 메모 검색 (예: TenZ, T1, DRX, aspas, NRG)..." class="w-full bg-val-bg border border-val-border rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-val-red transition-colors" />
+            <input id="feedSearchInput" type="text" placeholder="선수 닉네임, 본명, 팀명, 메모 검색 (예: TenZ, T1, DRX, aspas)..." class="w-full bg-val-bg border border-val-border rounded-xl pl-10 pr-4 py-2.5 min-h-[44px] text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-val-red transition-colors" />
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <select id="feedYearFilter" class="bg-val-bg border border-val-border rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-val-red">
-              <option value="all">전체 연도 (2020–2026)</option>
-              <option value="2026">2026년</option>
-              <option value="2025">2025년</option>
-              <option value="2024">2024년</option>
-              <option value="2023">2023년</option>
-              <option value="2022">2022년</option>
-              <option value="2021">2021년</option>
-              <option value="2020">2020년</option>
-            </select>
-            <select id="feedLeagueFilter" class="bg-val-bg border border-val-border rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-val-red">
-              <option value="all">전체 리그</option>
-              <option value="Pacific">VCT Pacific</option>
-              <option value="Americas">VCT Americas</option>
-              <option value="EMEA">VCT EMEA</option>
-              <option value="CN">VCT CN</option>
-            </select>
-            <select id="feedTypeFilter" class="bg-val-bg border border-val-border rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-val-red">
-              <option value="all">전체 유형</option>
-              <option value="이적">정규 이적</option>
-              <option value="복귀">현역 복귀</option>
-              <option value="임대">임대/서브</option>
-              <option value="재계약">재계약</option>
-              <option value="비활성화">비활성/은퇴</option>
-            </select>
-            <select id="feedReliabilityFilter" class="bg-val-bg border border-val-border rounded-xl px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-val-red">
-              <option value="all">전체 신뢰도</option>
-              <option value="확정">오피셜 (확정)</option>
-              <option value="유력">유력 (Likely)</option>
-              <option value="루머">루머 (Rumor)</option>
-            </select>
-            <button id="feedSortBtn" type="button" class="bg-val-card hover:bg-val-border border border-val-border rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition-colors">
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="toggleAdvancedFiltersBtn" type="button" aria-expanded="false" class="touch-target flex-1 sm:flex-none bg-val-bg hover:bg-val-card border border-val-border rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-300"></i>
+              <span>상세 필터</span>
+              <span id="advancedFilterBadge" class="hidden px-1.5 py-0.5 rounded-full bg-val-red text-white text-[10px] font-bold leading-none">0</span>
+            </button>
+            <button id="feedSortBtn" type="button" class="touch-target flex-1 sm:flex-none bg-val-card hover:bg-val-border border border-val-border rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-1.5 transition-colors">
               <i data-lucide="arrow-down-wide-narrow" class="w-4 h-4 text-val-red"></i>
               <span id="feedSortLabel">최신순</span>
             </button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-val-border/60 text-xs text-slate-400">
-          <div id="feedResultCount">표시 중: 0건</div>
-          <div class="flex items-center gap-2">
-            <button id="resetFeedFiltersBtn" type="button" class="text-slate-300 hover:text-val-red font-medium transition-colors flex items-center gap-1">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>필터 초기화
+        <!-- Row 2: Core League Quick Chips (Unified Tokens) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-thin pb-0.5">
+          <button type="button" data-feed-league-chip="all" class="feed-league-chip touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">전체 리그</button>
+          <button type="button" data-feed-league-chip="Pacific" class="feed-league-chip touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">Pacific</button>
+          <button type="button" data-feed-league-chip="Americas" class="feed-league-chip touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">Americas</button>
+          <button type="button" data-feed-league-chip="EMEA" class="feed-league-chip touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">EMEA</button>
+          <button type="button" data-feed-league-chip="CN" class="feed-league-chip touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">CN</button>
+        </div>
+
+        <!-- Collapsible Advanced Filters Drawer -->
+        <div id="feedAdvancedFilters" class="hidden pt-2.5 border-t border-val-border/60 grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <select id="feedYearFilter" aria-label="연도 필터" class="bg-val-bg border border-val-border rounded-xl px-3 py-2.5 min-h-[44px] text-base sm:text-sm text-slate-200 focus:outline-none focus:border-val-red">
+            <option value="all">전체 연도 (2020–2026)</option>
+            <option value="2026">2026년</option>
+            <option value="2025">2025년</option>
+            <option value="2024">2024년</option>
+            <option value="2023">2023년</option>
+            <option value="2022">2022년</option>
+            <option value="2021">2021년</option>
+            <option value="2020">2020년</option>
+          </select>
+          <select id="feedLeagueFilter" aria-label="리그 필터" class="bg-val-bg border border-val-border rounded-xl px-3 py-2.5 min-h-[44px] text-base sm:text-sm text-slate-200 focus:outline-none focus:border-val-red">
+            <option value="all">전체 리그</option>
+            <option value="Pacific">VCT Pacific</option>
+            <option value="Americas">VCT Americas</option>
+            <option value="EMEA">VCT EMEA</option>
+            <option value="CN">VCT CN</option>
+          </select>
+          <select id="feedTypeFilter" aria-label="이적 유형 필터" class="bg-val-bg border border-val-border rounded-xl px-3 py-2.5 min-h-[44px] text-base sm:text-sm text-slate-200 focus:outline-none focus:border-val-red">
+            <option value="all">전체 유형</option>
+            <option value="이적">정규 이적</option>
+            <option value="복귀">현역 복귀</option>
+            <option value="임대">임대/서브</option>
+            <option value="재계약">재계약</option>
+            <option value="비활성화">비활성/은퇴</option>
+          </select>
+          <select id="feedReliabilityFilter" aria-label="신뢰도 필터" class="bg-val-bg border border-val-border rounded-xl px-3 py-2.5 min-h-[44px] text-base sm:text-sm text-slate-200 focus:outline-none focus:border-val-red">
+            <option value="all">전체 신뢰도</option>
+            <option value="확정">오피셜 (확정)</option>
+            <option value="유력">유력 (Likely)</option>
+            <option value="루머">루머 (Rumor)</option>
+          </select>
+        </div>
+
+        <!-- Active Filter Chips Bar -->
+        <div id="feedActiveChipsBar" class="hidden flex-wrap items-center gap-1.5 pt-2 border-t border-val-border/60"></div>
+
+        <!-- Result Count + Status Badge Legend -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-val-border/60 text-xs text-slate-300">
+          <div class="flex items-center gap-3">
+            <span id="feedResultCount" class="font-semibold text-slate-200">표시 중: 0건</span>
+            <button id="resetFeedFiltersBtn" type="button" class="text-slate-300 hover:text-val-red font-medium transition-colors inline-flex items-center gap-1">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>전체 초기화
             </button>
+          </div>
+          <!-- Status Meaning Legend (Color + Text) -->
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400" aria-label="상태 배지 범례">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--status-transfer)"></span>이적</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--status-return)"></span>복귀</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--status-loan)"></span>임대</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--status-extend)"></span>재계약</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--status-inactive)"></span>비활성화</span>
           </div>
         </div>
       </div>
@@ -280,6 +434,8 @@
           <div class="col-span-2 text-right">유형 / 상세</div>
         </div>
         <div id="transferFeedList" class="divide-y divide-val-border/70"></div>
+        <!-- Pagination Bar -->
+        <div id="feedPaginationBar" class="hidden px-4 py-3 bg-val-card/60 border-t border-val-border flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-300"></div>
       </div>
     </section>
 
@@ -295,11 +451,11 @@
         </div>
         <div class="relative w-full sm:w-64">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="playerSearchInput" type="text" placeholder="선수 또는 현재 팀 검색..." class="w-full bg-val-bg border border-val-border rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-val-red" />
+          <input id="playerSearchInput" type="text" placeholder="선수 또는 현재 팀 검색..." class="w-full bg-val-bg border border-val-border rounded-xl pl-9 pr-3 py-2 min-h-[44px] text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-val-red" />
         </div>
       </div>
 
-      <div id="playersGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3.5"></div>
+      <div id="playersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
     <!-- TAB: PARTNERED TEAMS ROSTER -->
@@ -311,17 +467,17 @@
           <button type="button" data-team-league="Americas" class="team-league-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">Americas</button>
           <button type="button" data-team-league="EMEA" class="team-league-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">EMEA</button>
           <button type="button" data-team-league="CN" class="team-league-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">CN</button>
-          <button type="button" data-team-league="Qualifier" class="team-league-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors">🏆 킥오프 퀄리파이어 우승팀</button>
+          <button type="button" data-team-league="Qualifier" class="team-league-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors"><svg class="vct-ico w-3.5 h-3.5 mr-1 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>킥오프 퀄리파이어 우승팀</button>
         </div>
         <div class="relative w-full sm:w-64">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="teamSearchInput" type="text" placeholder="팀명, 선수명, IGL 검색..." class="w-full bg-val-bg border border-val-border rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-val-red" />
+          <input id="teamSearchInput" type="text" placeholder="팀명, 선수명, IGL 검색..." class="w-full bg-val-bg border border-val-border rounded-xl pl-9 pr-3 py-2 min-h-[44px] text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-val-red" />
         </div>
       </div>
 
       <div class="flex items-center justify-between text-xs text-slate-400 px-1">
         <span id="teamResultCount">VCT 2027–2028 파트너십 주요 팀 로스터</span>
-        <span class="hidden sm:inline">👑 IGL 배지 · 포지션별 분류 · 등록 선수 클릭 시 이적 타임라인 확인</span>
+        <span class="hidden sm:inline">IGL 배지 · 포지션별 분류 · 등록 선수 클릭 시 이적 타임라인 확인</span>
       </div>
 
       <div id="teamsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
@@ -364,9 +520,9 @@
       <div class="bg-val-surface border border-val-border rounded-2xl overflow-hidden">
         <div class="hidden md:grid grid-cols-12 gap-3 px-5 py-3 bg-val-card/80 border-b border-val-border text-xs font-bold uppercase tracking-wider text-slate-400">
           <div class="col-span-4">대회명 · 개최지 · 상금</div>
-          <div class="col-span-3">🏆 우승팀 (Winner)</div>
+          <div class="col-span-3">우승팀 (Winner)</div>
           <div class="col-span-1 text-center">결승</div>
-          <div class="col-span-3">🥈 준우승팀 (Runner-up)</div>
+          <div class="col-span-3">준우승팀 (Runner-up)</div>
           <div class="col-span-1 text-right">연도</div>
         </div>
         <div id="tournamentsList" class="divide-y divide-val-border/70"></div>
@@ -411,7 +567,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
           <div class="lg:col-span-4 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="statsSearchInput" type="text" placeholder="선수명 또는 팀명 검색 (예: lukxo, trent, Chronicle)..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-val-bg border border-val-border text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-val-red" />
+            <input id="statsSearchInput" type="text" placeholder="선수명 또는 팀명 검색 (예: lukxo, trent, Chronicle)..." class="w-full pl-9 pr-3 py-2 min-h-[44px] rounded-xl bg-val-bg border border-val-border text-base sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-val-red" />
           </div>
           <div class="lg:col-span-3">
             <select id="statsLeagueFilter" class="w-full px-3 py-2 rounded-xl bg-val-bg border border-val-border text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-val-red">
@@ -439,32 +595,49 @@
 
       <!-- Heatmap Sortable Stats Table -->
       <div class="bg-val-surface border border-val-border rounded-2xl overflow-hidden">
+        <div class="px-4 py-2 bg-val-card/50 border-b border-val-border/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+          <span class="md:hidden text-slate-300 font-medium">← 선수 열 고정 · 좌우 스크롤하여 전체 12개 지표 확인 →</span>
+          <span class="hidden md:inline text-slate-400">각 약어 헤더에 마우스를 올리거나 탭하면 지표 설명을 확인할 수 있습니다.</span>
+          <button id="toggleStatsGlossaryBtn" type="button" class="px-2.5 py-1 rounded-lg bg-val-bg border border-val-border hover:border-val-red text-[11px] font-semibold text-slate-200 transition-colors">약어 사전 열기</button>
+        </div>
+        <div id="statsGlossaryDrawer" class="hidden px-4 py-3 bg-val-bg/80 border-b border-val-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]"></div>
         <div class="overflow-x-auto scrollbar-thin">
           <table class="w-full text-left border-collapse min-w-[920px]">
             <thead>
-              <tr class="bg-val-card/80 border-b border-val-border text-[11px] font-extrabold uppercase tracking-wider text-slate-400 select-none">
-                <th class="py-3 px-4 sticky left-0 bg-val-card/95 z-10">선수 / 팀</th>
+              <tr class="bg-val-card/80 border-b border-val-border text-[11px] font-extrabold uppercase tracking-wider text-slate-300 select-none">
+                <th class="py-3 px-4 sticky left-0 bg-val-card/95 z-10 border-r border-val-border/40">선수 / 팀</th>
                 <th class="py-3 px-3">대회</th>
-                <th data-sort-col="maps" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">Maps</th>
-                <th data-sort-col="rounds" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">Rnd</th>
-                <th data-sort-col="rating" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">R</th>
-                <th data-sort-col="acs" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">ACS</th>
-                <th data-sort-col="kd" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">K:D</th>
-                <th data-sort-col="kast" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">KAST</th>
-                <th data-sort-col="adr" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">ADR</th>
-                <th data-sort-col="kpr" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">KPR</th>
-                <th data-sort-col="apr" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">APR</th>
-                <th data-sort-col="fkfd" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">FK:FD</th>
-                <th data-sort-col="hs" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">HS%</th>
-                <th data-sort-col="kmax" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">KMAX</th>
+                <th data-sort-col="maps" data-stat-key="maps" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">Maps</th>
+                <th data-sort-col="rounds" data-stat-key="rounds" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">Rnd</th>
+                <th data-sort-col="rating" data-stat-key="rating" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">R</th>
+                <th data-sort-col="acs" data-stat-key="acs" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">ACS</th>
+                <th data-sort-col="kd" data-stat-key="kd" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">K:D</th>
+                <th data-sort-col="kast" data-stat-key="kast" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">KAST</th>
+                <th data-sort-col="adr" data-stat-key="adr" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">ADR</th>
+                <th data-sort-col="kpr" data-stat-key="kpr" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">KPR</th>
+                <th data-sort-col="apr" data-stat-key="apr" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">APR</th>
+                <th data-sort-col="fkfd" data-stat-key="fkfd" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">FK:FD</th>
+                <th data-sort-col="hs" data-stat-key="hs" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">HS%</th>
+                <th data-sort-col="kmax" data-stat-key="kmax" class="stats-sort-th py-3 px-2.5 text-center cursor-pointer hover:text-white transition-colors">KMAX</th>
               </tr>
             </thead>
             <tbody id="statsTableBody" class="divide-y divide-val-border/60 text-xs"></tbody>
           </table>
         </div>
-        <div class="px-4 py-2.5 bg-val-bg/60 border-t border-val-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-          <span>💡 히트맵 색상: <span class="text-emerald-300 font-bold">최상위</span> · <span class="text-teal-300 font-bold">상위</span> · <span class="text-amber-300 font-bold">평균</span> · <span class="text-rose-300 font-bold">하위</span></span>
-          <span>출처: VLR.gg Event Stats & Liquipedia Statistics (미집계 항목은 - 표기)</span>
+        <!-- Exact Numeric Heatmap Legend matching getStatHeatClass() -->
+        <div class="px-4 py-3 bg-val-bg/70 border-t border-val-border space-y-1.5 text-[11px] text-slate-300">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span class="font-bold text-slate-200">히트맵 구간 기준:</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-400/50"></span><strong class="text-emerald-300">최상위</strong> (R ≥1.20 · ACS ≥240 · K:D ≥1.30 · KAST ≥78% · ADR ≥160 · HS ≥32%)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-teal-500/35 border border-teal-400/50"></span><strong class="text-teal-300">상위</strong> (R 1.10–1.19 · ACS 220–239 · K:D 1.15–1.29 · KAST 73–77%)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/30 border border-amber-400/45"></span><strong class="text-amber-200">평균</strong> (R 1.00–1.09 · ACS 195–219 · K:D 1.00–1.14 · KAST 68–72%)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/30 border border-rose-400/45"></span><strong class="text-rose-300">하위</strong> (평균 미만)</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400">
+            <span>출처: <a href="https://www.vlr.gg/stats" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">VLR.gg Event Stats</a> · <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Liquipedia VALORANT</a> (미집계 항목은 - 표기)</span>
+          </div>
         </div>
       </div>
     </section>
@@ -841,7 +1014,7 @@
   <!-- Footer -->
   <footer class="border-t border-val-border bg-val-surface/50 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-      <div>VCT Transfer Archive (2020–2026) · 2026년 12월 업데이트</div>
+      <div>VCT Transfer Archive (2020–2026) · 최종 기준일 2026-12-13</div>
       <div class="flex items-center gap-4">
         <a href="https://liquipedia.net/valorant/Portal:Transfers" target="_blank" rel="noopener noreferrer" class="hover:text-val-red transition-colors">Liquipedia Transfers</a>
         <a href="https://www.vlr.gg/transfers" target="_blank" rel="noopener noreferrer" class="hover:text-val-red transition-colors">VLR.gg Transfers</a>
@@ -2680,7 +2853,7 @@
       { player: 'lucas', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 180, kd: 0.81, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' }
     ];
 
-    const DATA_VERSION = '2026.12.13-v28';
+    const DATA_VERSION = '2026.12.13-v29';
     let state = {
       players: [],
       transfers: [],
@@ -2690,6 +2863,10 @@
       feedLeague: 'all',
       feedType: 'all',
       feedSort: 'desc',
+      feedPage: 1,
+      feedPageSize: 20,
+      feedAdvancedOpen: false,
+      loadError: null,
       playerLeague: 'all',
       playerSearch: '',
       teamLeague: 'all',
@@ -2930,7 +3107,7 @@
       container.innerHTML = checks.map(c => `
         <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-val-bg border ${c.ok ? 'border-val-border/80' : 'border-amber-500/40'}">
           <span class="flex items-center gap-1.5 font-medium ${c.ok ? 'text-slate-200' : 'text-amber-300'}">
-            <span>${c.ok ? '✅' : '⚠️'}</span>${escapeHtml(c.label)}
+            ${c.ok ? vctIco('check', 'text-emerald-300') : vctIco('alert', 'text-amber-300')}${escapeHtml(c.label)}
           </span>
           <span class="font-mono text-[10px] ${c.ok ? 'text-val-teal' : 'text-amber-300'}">${escapeHtml(c.detail)}</span>
         </div>
@@ -2949,14 +3126,112 @@
         .replace(/'/g, '&#39;');
     }
 
-    function getLeagueBadgeClass(league) {
-      const map = {
-        Pacific: 'bg-teal-500/15 text-teal-300 border-teal-500/40',
-        Americas: 'bg-orange-500/15 text-orange-300 border-orange-500/40',
-        EMEA: 'bg-lime-500/15 text-lime-300 border-lime-500/40',
-        CN: 'bg-rose-500/15 text-rose-300 border-rose-500/40'
+    // Admin Mode (Static-hosting UI separation only, no hardcoded passwords)
+    function isAdminMode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('admin') === '1') {
+          sessionStorage.setItem('vct_admin_mode', '1');
+          return true;
+        }
+        if (params.get('admin') === '0') {
+          sessionStorage.removeItem('vct_admin_mode');
+          return false;
+        }
+        return sessionStorage.getItem('vct_admin_mode') === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function applyAdminModeUI() {
+      const active = isAdminMode();
+      document.querySelectorAll('[data-admin-only="1"]').forEach(el => {
+        if (active) {
+          el.classList.remove('hidden');
+          if (el.classList.contains('nav-tab') || el.classList.contains('nav-tab-mobile')) {
+            el.classList.add('flex');
+          }
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      const banner = document.getElementById('adminModeBanner');
+      if (banner) banner.classList.toggle('hidden', !active);
+      if (!active && state.activeTab === 'manage') {
+        switchTab('feed');
+      }
+    }
+
+    // Unified Inline SVG Icon Helper (replaces decorative emojis)
+    function vctIco(name, extraClass = '') {
+      const paths = {
+        trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+        medal: '<circle cx="12" cy="14" r="6"/><path d="M8.5 8.5 7 2h10l-1.5 6.5"/>',
+        crown: '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>',
+        star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+        clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+        calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
+        tv: '<rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/>',
+        check: '<polyline points="20 6 9 17 4 12"/>',
+        alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>',
+        globe: '<circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+        // Role icons (neutral monochrome differentiation)
+        duelist: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+        initiator: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" x2="12" y1="2" y2="6"/><line x1="12" x2="12" y1="18" y2="22"/>',
+        controller: '<circle cx="12" cy="12" r="9"/><path d="M8 12a4 4 0 0 1 8 0"/>',
+        sentinel: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        flex: '<path d="M12 3v18"/><path d="M3 12h18"/><circle cx="12" cy="12" r="4"/>'
       };
-      return map[league] || 'bg-slate-700/50 text-slate-300 border-slate-600';
+      const p = paths[name] || paths.globe;
+      return `<svg class="vct-ico ${extraClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+    }
+
+    function roleIconHtml(role) {
+      const map = { Duelist: 'duelist', Initiator: 'initiator', Controller: 'controller', Sentinel: 'sentinel', Flex: 'flex' };
+      return vctIco(map[role] || 'flex', 'w-3 h-3 text-slate-400');
+    }
+
+    // Uniform Date Formatter (YYYY-MM-DD across entire app)
+    function formatDateUniform(raw) {
+      const s = String(raw || '').trim();
+      const m = s.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+      if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+      return s || '-';
+    }
+
+    // Single Source of Truth: Stats Glossary
+    const STAT_GLOSSARY = {
+      maps:   { abbr: 'Maps',  full: 'Played Maps',             desc: '해당 대회에서 선수가 출전한 총 맵 수' },
+      rounds: { abbr: 'Rnd',   full: 'Played Rounds',           desc: '출전한 전체 라운드 수 (표본 크기 기준)' },
+      rating: { abbr: 'R',     full: 'VLR Rating 2.0',          desc: '킬·생존·기여도를 종합한 퍼포먼스 평점 (1.00 평균, 1.20+ 최상위)' },
+      acs:    { abbr: 'ACS',   full: 'Average Combat Score',    desc: '라운드당 평균 전투 점수 (피해량·킬·선킬 반영)' },
+      kd:     { abbr: 'K:D',   full: 'Kill / Death Ratio',      desc: '총 킬 수를 총 데스 수로 나눈 비율 (1.00 이상 우세)' },
+      kast:   { abbr: 'KAST',  full: 'Kill, Assist, Survive, Trade %', desc: '라운드에서 킬·어시스트·생존·트레이드 중 하나 이상 기여한 비율' },
+      adr:    { abbr: 'ADR',   full: 'Average Damage per Round', desc: '라운드당 평균 입힌 피해량' },
+      kpr:    { abbr: 'KPR',   full: 'Kills per Round',         desc: '라운드당 평균 킬 수' },
+      apr:    { abbr: 'APR',   full: 'Assists per Round',       desc: '라운드당 평균 어시스트 수' },
+      fkfd:   { abbr: 'FK:FD', full: 'First Kill / First Death', desc: '선킬(FK)과 선데스(FD)의 비율 (교전 오프닝 우위 지표)' },
+      hs:     { abbr: 'HS%',   full: 'Headshot Percentage',     desc: '전체 명중 탄환 중 헤드샷 비율' },
+      kmax:   { abbr: 'KMAX',  full: 'Max Kills in a Single Map', desc: '단일 맵에서 기록한 최고 킬 수' }
+    };
+
+    function getLeagueTokenColor(league) {
+      const root = getComputedStyle(document.documentElement);
+      const map = {
+        Pacific: root.getPropertyValue('--league-pacific').trim() || '#14B8A6',
+        Americas: root.getPropertyValue('--league-americas').trim() || '#F97316',
+        EMEA: root.getPropertyValue('--league-emea').trim() || '#6366F1',
+        CN: root.getPropertyValue('--league-cn').trim() || '#F43F5E'
+      };
+      return map[league] || '#94A3B8';
+    }
+
+    function getLeagueBadgeClass(league) {
+      const valid = ['Pacific', 'Americas', 'EMEA', 'CN'];
+      if (valid.includes(league)) return `league-badge-${league}`;
+      return 'bg-slate-700/50 text-slate-300 border-slate-600';
     }
 
     function getTypeBadgeClass(type) {
@@ -2970,28 +3245,92 @@
       return map[type] || 'bg-slate-700 text-slate-300 border-slate-600';
     }
 
+    // Unified Tactical Silhouette Fallback Avatar (consistent tone for missing & failed photos)
     function createFallbackAvatarDataUri(handle, league) {
-      const colors = {
-        Pacific: ['#0F766E', '#0F1923'],
-        Americas: ['#C2410C', '#0F1923'],
-        EMEA: ['#4D7C0F', '#0F1923'],
-        CN: ['#BE123C', '#0F1923']
-      };
-      const [c1, c2] = colors[league] || ['#FF4655', '#0F1923'];
-      const initials = String(handle || 'V').slice(0, 2).toUpperCase();
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+      const accent = getLeagueTokenColor(league);
+      const initials = String(handle || 'V').replace(/[^A-Za-z0-9가-힣]/g, '').slice(0, 2).toUpperCase() || 'V';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
         <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${c1}"/>
-            <stop offset="100%" stop-color="${c2}"/>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1A2938"/>
+            <stop offset="100%" stop-color="#0F1923"/>
           </linearGradient>
         </defs>
-        <rect width="160" height="160" fill="url(#g)"/>
-        <circle cx="80" cy="60" r="28" fill="rgba(255,255,255,0.16)"/>
-        <path d="M32 146 C36 112 60 100 80 100 C100 100 124 112 128 146 Z" fill="rgba(255,255,255,0.14)"/>
-        <text x="80" y="92" font-family="Inter, sans-serif" font-weight="900" font-size="42" fill="#ECE8E1" text-anchor="middle">${initials}</text>
+        <rect width="240" height="300" fill="url(#g)"/>
+        <rect width="240" height="4" fill="${accent}"/>
+        <circle cx="120" cy="108" r="36" fill="rgba(148,163,184,0.16)" stroke="rgba(148,163,184,0.28)" stroke-width="2"/>
+        <path d="M52 248 C58 192 86 168 120 168 C154 168 182 192 188 248 Z" fill="rgba(148,163,184,0.14)" stroke="rgba(148,163,184,0.22)" stroke-width="2"/>
+        <text x="120" y="120" font-family="Inter, sans-serif" font-weight="800" font-size="30" fill="#E2E8F0" text-anchor="middle">${initials}</text>
+        <text x="120" y="278" font-family="Inter, sans-serif" font-weight="600" font-size="11" letter-spacing="1.5" fill="#94A3B8" text-anchor="middle">NO PORTRAIT</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Unified Skeleton, Empty & Error State Renderers
+    function renderFeedSkeleton() {
+      const container = document.getElementById('transferFeedList');
+      if (!container) return;
+      container.innerHTML = Array.from({ length: 5 }).map(() => `
+        <div class="p-4 sm:px-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-2"><div class="h-4 w-24 rounded vct-skeleton"></div></div>
+          <div class="md:col-span-3 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl vct-skeleton shrink-0"></div>
+            <div class="space-y-1.5 flex-1"><div class="h-3.5 w-24 rounded vct-skeleton"></div><div class="h-3 w-16 rounded vct-skeleton"></div></div>
+          </div>
+          <div class="md:col-span-4 space-y-1.5"><div class="h-6 w-48 rounded-lg vct-skeleton"></div><div class="h-3 w-36 rounded vct-skeleton"></div></div>
+          <div class="hidden md:flex md:col-span-1 justify-center"><div class="h-5 w-14 rounded vct-skeleton"></div></div>
+          <div class="md:col-span-2 flex justify-end gap-2"><div class="h-6 w-14 rounded-lg vct-skeleton"></div><div class="h-6 w-14 rounded-lg vct-skeleton"></div></div>
+        </div>
+      `).join('');
+    }
+
+    function renderPlayersSkeleton() {
+      const grid = document.getElementById('playersGrid');
+      if (!grid) return;
+      grid.innerHTML = Array.from({ length: 8 }).map(() => `
+        <div class="bg-val-surface border border-val-border rounded-2xl overflow-hidden">
+          <div class="aspect-[4/5] vct-skeleton"></div>
+          <div class="p-3.5 space-y-2">
+            <div class="h-4 w-24 rounded vct-skeleton"></div>
+            <div class="h-3 w-32 rounded vct-skeleton"></div>
+            <div class="h-8 w-full rounded-lg vct-skeleton mt-2"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderEmptyStateHtml(message, activeFilterLabels, resetActionAttr) {
+      const chips = (activeFilterLabels || []).length
+        ? `<div class="flex flex-wrap items-center justify-center gap-1.5 mt-3">${activeFilterLabels.map(lbl => `<span class="px-2.5 py-1 rounded-full bg-val-bg border border-val-border text-[11px] text-slate-300">${escapeHtml(lbl)}</span>`).join('')}</div>`
+        : '';
+      return `
+        <div class="p-10 text-center flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-2xl bg-val-card border border-val-border flex items-center justify-center text-slate-400 mb-3">
+            ${vctIco('alert', 'w-5 h-5')}
+          </div>
+          <p class="text-sm font-bold text-white">${escapeHtml(message || '조건에 맞는 기록이 없습니다.')}</p>
+          <p class="text-xs text-slate-400 mt-1">적용된 검색어 또는 필터 조건을 해제하면 전체 목록을 확인할 수 있습니다.</p>
+          ${chips}
+          <button type="button" ${resetActionAttr} class="mt-4 px-4 py-2.5 min-h-[44px] rounded-xl bg-val-red hover:bg-val-redDark text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5">
+            필터 초기화하고 전체 보기
+          </button>
+        </div>
+      `;
+    }
+
+    function renderErrorStateHtml(message, retryAttr) {
+      return `
+        <div class="p-10 text-center flex flex-col items-center justify-center">
+          <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center text-rose-300 mb-3">
+            ${vctIco('alert', 'w-5 h-5')}
+          </div>
+          <p class="text-sm font-bold text-white">${escapeHtml(message || '데이터를 불러오는 중 문제가 발생했습니다.')}</p>
+          <p class="text-xs text-slate-400 mt-1">일시적인 오류일 수 있습니다. 아래 버튼으로 다시 시도해 주세요.</p>
+          <button type="button" ${retryAttr} class="mt-4 px-4 py-2.5 min-h-[44px] rounded-xl bg-val-card hover:bg-val-border border border-val-border text-white text-xs font-bold transition-colors">
+            다시 시도
+          </button>
+        </div>
+      `;
     }
 
     window.handleImgError = function(imgEl, handle, league, playerId) {
@@ -3044,7 +3383,7 @@
         id: playerId,
         handle: playerId,
         realName: '',
-        flag: '🌐',
+        flag: '',
         league: 'Pacific',
         currentTeam: 'Unknown',
         status: 'Active',
@@ -3078,8 +3417,9 @@
       const latestDateStr = sortedByDate[0] ? sortedByDate[0].date : '2026-12-04';
       const headerDateEl = document.getElementById('headerLatestDate');
       const kpiDateEl = document.getElementById('kpiLatestDate');
-      if (headerDateEl) headerDateEl.textContent = '최신 기록 ' + latestDateStr.replace(/-/g, '.');
-      if (kpiDateEl) kpiDateEl.textContent = latestDateStr.slice(2).replace(/-/g, '.');
+      const uniformLatest = formatDateUniform(latestDateStr);
+      if (headerDateEl) headerDateEl.textContent = '최신 기록 ' + uniformLatest;
+      if (kpiDateEl) kpiDateEl.textContent = uniformLatest;
 
       const latest = sortedByDate.slice(0, 4);
 
@@ -3087,7 +3427,7 @@
       tickerEl.innerHTML = latest.map(tr => {
         const p = getPlayerById(tr.playerId);
         return `<button type="button" data-open-player="${escapeHtml(p.id)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-val-surface/80 hover:bg-val-card border border-val-border/70 hover:border-val-red/60 text-xs transition-colors">
-          <span class="text-slate-400 font-mono">${escapeHtml(tr.date.slice(5))}</span>
+          <span class="text-slate-400 font-mono">${escapeHtml(formatDateUniform(tr.date))}</span>
           <span class="font-bold text-white">${escapeHtml(p.handle)}</span>
           <span class="text-slate-500">→</span>
           <span class="font-bold text-val-teal">${escapeHtml(tr.to)}</span>
@@ -3099,7 +3439,83 @@
       datalist.innerHTML = state.players.map(p => `<option value="${escapeHtml(p.handle)}">${escapeHtml(p.realName)} (${escapeHtml(p.currentTeam)})</option>`).join('');
     }
 
+    function resetAllFeedFilters() {
+      state.feedSearch = '';
+      state.feedYear = 'all';
+      state.feedLeague = 'all';
+      state.feedType = 'all';
+      state.feedReliability = 'all';
+      state.feedPage = 1;
+      const sEl = document.getElementById('feedSearchInput');
+      const yEl = document.getElementById('feedYearFilter');
+      const lEl = document.getElementById('feedLeagueFilter');
+      const tEl = document.getElementById('feedTypeFilter');
+      const rEl = document.getElementById('feedReliabilityFilter');
+      if (sEl) sEl.value = '';
+      if (yEl) yEl.value = 'all';
+      if (lEl) lEl.value = 'all';
+      if (tEl) tEl.value = 'all';
+      if (rEl) rEl.value = 'all';
+      renderTransferFeed();
+    }
+
     function renderTransferFeed() {
+      const container = document.getElementById('transferFeedList');
+      const pagBar = document.getElementById('feedPaginationBar');
+      if (!container) return;
+
+      if (state.loadError) {
+        container.innerHTML = renderErrorStateHtml(state.loadError, 'data-retry-load="1"');
+        if (pagBar) pagBar.classList.add('hidden');
+        return;
+      }
+
+      // Sync quick league chips
+      document.querySelectorAll('.feed-league-chip').forEach(btn => {
+        const lg = btn.dataset.feedLeagueChip;
+        const active = lg === state.feedLeague;
+        if (active) {
+          btn.className = `feed-league-chip touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${lg === 'all' ? 'bg-val-red text-white border-val-red' : getLeagueBadgeClass(lg) + ' ring-1 ring-white/40'}`;
+        } else {
+          btn.className = 'feed-league-chip touch-target shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border bg-val-bg text-slate-300 border-val-border hover:border-slate-500 transition-colors';
+        }
+      });
+
+      // Advanced filter count badge
+      const advCount = [state.feedYear !== 'all', state.feedType !== 'all', state.feedReliability !== 'all'].filter(Boolean).length;
+      const advBadge = document.getElementById('advancedFilterBadge');
+      if (advBadge) {
+        advBadge.textContent = String(advCount);
+        advBadge.classList.toggle('hidden', advCount === 0);
+      }
+
+      // Active filter chips bar
+      const activeChips = [];
+      if (state.feedSearch.trim()) activeChips.push({ key: 'search', label: `검색: "${state.feedSearch.trim()}"` });
+      if (state.feedLeague !== 'all') activeChips.push({ key: 'league', label: `리그: ${state.feedLeague}` });
+      if (state.feedYear !== 'all') activeChips.push({ key: 'year', label: `연도: ${state.feedYear}년` });
+      if (state.feedType !== 'all') activeChips.push({ key: 'type', label: `유형: ${state.feedType}` });
+      if (state.feedReliability !== 'all') activeChips.push({ key: 'reliability', label: `신뢰도: ${state.feedReliability}` });
+
+      const chipsBar = document.getElementById('feedActiveChipsBar');
+      if (chipsBar) {
+        if (activeChips.length > 0) {
+          chipsBar.classList.remove('hidden');
+          chipsBar.classList.add('flex');
+          chipsBar.innerHTML = `<span class="text-[11px] font-semibold text-slate-400 mr-1">적용 중:</span>` +
+            activeChips.map(c => `
+              <button type="button" data-remove-feed-chip="${c.key}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-val-bg border border-val-border hover:border-val-red text-[11px] font-semibold text-slate-200 transition-colors">
+                <span>${escapeHtml(c.label)}</span>
+                <span class="text-slate-400 hover:text-white" aria-hidden="true">×</span>
+              </button>
+            `).join('');
+        } else {
+          chipsBar.classList.add('hidden');
+          chipsBar.classList.remove('flex');
+          chipsBar.innerHTML = '';
+        }
+      }
+
       const q = state.feedSearch.trim().toLowerCase();
       let list = state.transfers.filter(tr => {
         const p = getPlayerById(tr.playerId);
@@ -3117,57 +3533,77 @@
 
       list.sort((a, b) => state.feedSort === 'desc' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
 
-      document.getElementById('feedResultCount').textContent = `표시 중: ${list.length}건 (전체 ${state.transfers.length}건)`;
+      const totalFiltered = list.length;
+      const pageSize = state.feedPageSize || 20;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
+      if (state.feedPage > totalPages) state.feedPage = totalPages;
+      if (state.feedPage < 1) state.feedPage = 1;
+
+      const startIdx = (state.feedPage - 1) * pageSize;
+      const pageItems = list.slice(startIdx, startIdx + pageSize);
+
+      document.getElementById('feedResultCount').textContent = totalFiltered === 0
+        ? `검색 결과 0건 (전체 ${state.transfers.length}건)`
+        : `표시 중: ${startIdx + 1}–${startIdx + pageItems.length}건 / 검색 ${totalFiltered}건 (전체 ${state.transfers.length}건)`;
       document.getElementById('feedSortLabel').textContent = state.feedSort === 'desc' ? '최신순' : '오래된순';
 
-      const container = document.getElementById('transferFeedList');
-      if (list.length === 0) {
-        container.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm">조건에 맞는 이적 기록이 없습니다. 필터를 조정해보세요.</div>`;
+      if (totalFiltered === 0) {
+        container.innerHTML = renderEmptyStateHtml(
+          '조건에 맞는 이적 기록이 없습니다.',
+          activeChips.map(c => c.label),
+          'data-reset-feed-empty="1"'
+        );
+        if (pagBar) pagBar.classList.add('hidden');
         return;
       }
 
-      container.innerHTML = list.map(tr => {
+      const adminActive = isAdminMode();
+
+      container.innerHTML = pageItems.map(tr => {
         const p = getPlayerById(tr.playerId);
         const photoSrc = p.photo || createFallbackAvatarDataUri(p.handle, p.league);
+        const sourceHref = tr.sourceUrl || p.sourceUrl || 'https://liquipedia.net/valorant/Portal:Transfers';
+        const sourceHost = sourceHref.includes('vlr.gg') ? 'VLR.gg' : 'Liquipedia';
         return `
           <div class="p-4 sm:px-5 hover:bg-val-card/50 transition-colors grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
             <!-- Date -->
             <div class="md:col-span-2 flex items-center justify-between md:block">
-              <span class="font-mono text-xs sm:text-sm font-bold text-slate-300">${escapeHtml(tr.date)}</span>
+              <span class="font-mono text-xs sm:text-sm font-bold text-slate-200">${escapeHtml(formatDateUniform(tr.date))}</span>
               <span class="md:hidden inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold border ${getLeagueBadgeClass(tr.league)}">${escapeHtml(tr.league)}</span>
             </div>
 
             <!-- Player -->
-            <div class="md:col-span-3 flex items-center gap-3">
-              <button type="button" data-open-player="${escapeHtml(p.id)}" class="flex items-center gap-3 text-left group focus:outline-none">
+            <div class="md:col-span-3 flex items-center gap-3 min-w-0">
+              <button type="button" data-open-player="${escapeHtml(p.id)}" class="flex items-center gap-3 text-left group focus:outline-none min-w-0">
                 <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(p.handle)}" referrerpolicy="no-referrer"
                   data-photo-idx="0" onerror="handleImgError(this, '${escapeHtml(p.handle)}', '${escapeHtml(p.league)}', '${escapeHtml(p.id)}')"
-                  class="w-11 h-11 rounded-xl object-cover object-top border border-val-border bg-val-bg shrink-0 group-hover:border-val-red transition-colors" />
-                <div>
+                  style="object-position:${escapeHtml(p.photoPosition || 'center 15%')}"
+                  class="w-11 h-11 rounded-xl object-cover border border-val-border bg-val-bg shrink-0 group-hover:border-val-red transition-colors" />
+                <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
-                    <span class="text-sm font-extrabold text-white group-hover:text-val-red transition-colors">${escapeHtml(p.handle)}</span>
-                    <span class="text-xs">${escapeHtml(p.flag || '')}</span>
+                    <span class="text-sm font-extrabold text-white group-hover:text-val-red transition-colors truncate">${escapeHtml(p.handle)}</span>
+                    <span class="flag-ico">${escapeHtml(p.flag || '')}</span>
                   </div>
-                  <p class="text-xs text-slate-400">${escapeHtml(p.realName)}</p>
+                  <p class="text-xs text-slate-400 truncate">${escapeHtml(p.realName)}</p>
                 </div>
               </button>
             </div>
 
-            <!-- Transfer Path -->
-            <div class="md:col-span-4">
+            <!-- Transfer Path & Source -->
+            <div class="md:col-span-4 min-w-0">
               <div class="flex flex-wrap items-center gap-2 text-sm">
                 <span class="px-2.5 py-1 rounded-lg bg-val-bg border border-val-border text-slate-300 font-medium text-xs">${escapeHtml(tr.from)}</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-val-red shrink-0"></i>
                 <span class="px-2.5 py-1 rounded-lg bg-val-bg border border-val-teal/40 text-white font-bold text-xs">${escapeHtml(tr.to)}</span>
               </div>
               <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1.5 text-[11px] text-slate-400">
-                <span class="inline-flex items-center gap-1"><span class="text-slate-500">계약기간</span> <span class="text-slate-200 font-medium">${escapeHtml(tr.contractTerm || '비공개')}</span></span>
+                <span class="inline-flex items-center gap-1"><span class="text-slate-500">계약</span> <span class="text-slate-200 font-medium">${escapeHtml(tr.contractTerm || '비공개')}</span></span>
                 <span class="text-val-border">·</span>
-                <span class="inline-flex items-center gap-1"><span class="text-slate-500">이적료/계약금</span> <span class="${tr.buyout && tr.buyout.includes('$') ? 'text-amber-300 font-bold' : (tr.buyout && tr.buyout !== '비공개' && tr.buyout !== '-' ? 'text-val-teal font-medium' : 'text-slate-400')}">${escapeHtml(tr.buyout || '비공개')}</span></span>
+                <span class="inline-flex items-center gap-1"><span class="text-slate-500">이적료</span> <span class="${tr.buyout && tr.buyout.includes('$') ? 'text-amber-300 font-bold' : (tr.buyout && tr.buyout !== '비공개' && tr.buyout !== '-' ? 'text-val-teal font-medium' : 'text-slate-400')}">${escapeHtml(tr.buyout || '비공개')}</span></span>
                 <span class="text-val-border">·</span>
-                <span class="inline-flex items-center gap-1"><span class="text-slate-500">연봉</span> <span class="${tr.salary && tr.salary !== '비공개' ? 'text-amber-300 font-bold' : 'text-slate-400'}">${escapeHtml(tr.salary || '비공개')}</span></span>
+                <a href="${escapeHtml(sourceHref)}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white underline decoration-slate-600 transition-colors">출처: ${sourceHost}</a>
               </div>
-              ${tr.note ? `<p class="text-[11px] text-slate-400/90 mt-1">${escapeHtml(tr.note)}</p>` : ''}
+              ${tr.note ? `<p class="text-[11px] text-slate-300/85 mt-1">${escapeHtml(tr.note)}</p>` : ''}
             </div>
 
             <!-- League -->
@@ -3177,18 +3613,45 @@
 
             <!-- Type & Action -->
             <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-2">
-              ${tr.reliability && tr.reliability !== '확정' ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold border ${tr.reliability === '유력' ? 'bg-amber-500/15 text-amber-300 border-amber-400/40' : 'bg-purple-500/15 text-purple-300 border-purple-400/40'}">${escapeHtml(tr.reliability)}</span>` : ''}
-              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold border ${getTypeBadgeClass(tr.type)}">${escapeHtml(tr.type)}</span>
-              <button type="button" data-open-player="${escapeHtml(p.id)}" class="px-2.5 py-1 rounded-lg bg-val-card hover:bg-val-border border border-val-border text-xs font-semibold text-slate-200 transition-colors">
-                커리어
-              </button>
-              <button type="button" data-delete-transfer="${escapeHtml(tr.id)}" title="이 기록 삭제" aria-label="${escapeHtml(p.handle)} 이적 기록 삭제" class="p-1.5 rounded-lg bg-val-bg hover:bg-red-950/60 border border-val-border hover:border-red-500/50 text-slate-400 hover:text-red-400 transition-colors">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
+              <div class="flex items-center gap-1.5">
+                ${tr.reliability && tr.reliability !== '확정' ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold border bg-slate-700/60 text-slate-200 border-slate-500/50">${escapeHtml(tr.reliability)}</span>` : ''}
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold border ${getTypeBadgeClass(tr.type)}">${escapeHtml(tr.type)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-open-player="${escapeHtml(p.id)}" class="touch-target px-2.5 py-1 rounded-lg bg-val-card hover:bg-val-border border border-val-border text-xs font-semibold text-slate-200 transition-colors">
+                  상세
+                </button>
+                ${adminActive ? `
+                  <button type="button" data-delete-transfer="${escapeHtml(tr.id)}" title="이 기록 삭제" aria-label="${escapeHtml(p.handle)} 이적 기록 삭제" class="touch-target p-2 rounded-lg bg-val-bg hover:bg-red-950/60 border border-val-border hover:border-red-500/50 text-slate-400 hover:text-red-400 transition-colors">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                ` : ''}
+              </div>
             </div>
           </div>
         `;
       }).join('');
+
+      // Render Pagination Controls
+      if (pagBar) {
+        if (totalPages > 1) {
+          pagBar.classList.remove('hidden');
+          const pages = [];
+          for (let i = 1; i <= totalPages; i++) {
+            pages.push(`<button type="button" data-feed-page="${i}" class="min-w-[36px] min-h-[36px] sm:min-h-[32px] px-2.5 rounded-lg text-xs font-bold border transition-colors ${i === state.feedPage ? 'bg-val-red text-white border-val-red' : 'bg-val-bg text-slate-300 border-val-border hover:border-slate-500'}">${i}</button>`);
+          }
+          pagBar.innerHTML = `
+            <span class="text-slate-400">페이지 <strong class="text-white">${state.feedPage}</strong> / ${totalPages} (총 ${totalFiltered}건)</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-feed-page="${state.feedPage - 1}" ${state.feedPage <= 1 ? 'disabled' : ''} class="px-3 min-h-[36px] sm:min-h-[32px] rounded-lg bg-val-bg border border-val-border text-xs font-semibold text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed hover:border-slate-500">이전</button>
+              ${pages.join('')}
+              <button type="button" data-feed-page="${state.feedPage + 1}" ${state.feedPage >= totalPages ? 'disabled' : ''} class="px-3 min-h-[36px] sm:min-h-[32px] rounded-lg bg-val-bg border border-val-border text-xs font-semibold text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed hover:border-slate-500">다음</button>
+            </div>
+          `;
+        } else {
+          pagBar.classList.add('hidden');
+        }
+      }
 
       if (window.lucide) lucide.createIcons();
     }
@@ -3216,7 +3679,10 @@
 
       const grid = document.getElementById('playersGrid');
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-val-surface border border-val-border rounded-2xl p-10 text-center text-slate-400 text-sm">검색된 선수가 없습니다.</div>`;
+        const pActive = [];
+        if (state.playerLeague !== 'all') pActive.push('리그: ' + state.playerLeague);
+        if (state.playerSearch.trim()) pActive.push('검색: "' + state.playerSearch.trim() + '"');
+        grid.innerHTML = `<div class="col-span-full bg-val-surface border border-val-border rounded-2xl">${renderEmptyStateHtml('조건에 맞는 선수가 없습니다.', pActive, 'data-reset-players-empty="1"')}</div>`;
         return;
       }
 
@@ -3229,10 +3695,11 @@
 
         return `
           <article class="bg-val-surface border border-val-border hover:border-val-red/70 rounded-2xl overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 shadow-lg">
-            <div class="relative aspect-[4/3] bg-gradient-to-b from-[#1e2f42] via-[#152230] to-val-surface overflow-hidden">
-              <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(p.handle)} 정면 프로필 사진" referrerpolicy="no-referrer"
+            <div class="relative aspect-[4/5] bg-val-card overflow-hidden">
+              <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(p.handle)} 정면 프로필 사진" referrerpolicy="no-referrer" loading="lazy"
                 data-photo-idx="0" onerror="handleImgError(this, '${escapeHtml(p.handle)}', '${escapeHtml(p.league)}', '${escapeHtml(p.id)}')"
-                class="w-full h-full object-cover object-[center_12%] transition-transform duration-300 hover:scale-105" />
+                style="object-position:${escapeHtml(p.photoPosition || 'center 15%')}"
+                class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
               <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-val-surface via-val-surface/75 to-transparent pointer-events-none"></div>
               <div class="absolute top-2.5 left-2.5 flex items-center gap-1">
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border backdrop-blur-sm ${getLeagueBadgeClass(p.league)}">${escapeHtml(p.league)}</span>
@@ -3265,9 +3732,12 @@
                   ${escapeHtml(p.highlight || '')}
                 </p>
               </div>
-              <button type="button" data-open-player="${escapeHtml(p.id)}" class="w-full py-2 rounded-xl bg-val-card hover:bg-val-red text-white text-xs font-bold border border-val-border hover:border-val-red transition-colors flex items-center justify-center gap-1.5">
-                <i data-lucide="history" class="w-3.5 h-3.5"></i>전체 이적 타임라인 보기
-              </button>
+              <div class="mt-3 pt-2 border-t border-val-border/50 flex items-center justify-between gap-2">
+                <button type="button" data-open-player="${escapeHtml(p.id)}" class="touch-target flex-1 py-2 rounded-xl bg-val-card hover:bg-val-red border border-val-border hover:border-val-red text-xs font-bold text-slate-200 hover:text-white transition-colors flex items-center justify-center gap-1.5">
+                  <i data-lucide="history" class="w-3.5 h-3.5"></i>이적 타임라인
+                </button>
+                ${p.sourceUrl ? `<a href="${escapeHtml(p.sourceUrl)}" target="_blank" rel="noopener noreferrer" title="선수 공식 프로필 출처" class="touch-target px-2.5 py-2 rounded-xl bg-val-bg hover:bg-val-card border border-val-border text-[11px] font-semibold text-slate-400 hover:text-white transition-colors shrink-0">출처</a>` : ''}
+              </div>
             </div>
           </article>
         `;
@@ -3276,15 +3746,8 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function getRoleBadgeClass(role) {
-      const map = {
-        Duelist: 'bg-val-red/15 text-val-red border-val-red/40',
-        Initiator: 'bg-sky-500/15 text-sky-300 border-sky-500/40',
-        Controller: 'bg-purple-500/15 text-purple-300 border-purple-500/40',
-        Sentinel: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
-        Flex: 'bg-amber-500/15 text-amber-300 border-amber-500/40'
-      };
-      return map[role] || 'bg-slate-700/60 text-slate-300 border-slate-600';
+    function getRoleBadgeClass() {
+      return 'role-badge-neutral';
     }
 
     function renderTeamsGrid() {
@@ -3313,7 +3776,10 @@
       const grid = document.getElementById('teamsGrid');
       if (!grid) return;
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-val-surface border border-val-border rounded-2xl p-10 text-center text-slate-400 text-sm">검색된 팀이나 선수가 없습니다.</div>`;
+        const tActive = [];
+        if (state.teamLeague !== 'all') tActive.push('리그: ' + state.teamLeague);
+        if (state.teamSearch.trim()) tActive.push('검색: "' + state.teamSearch.trim() + '"');
+        grid.innerHTML = `<div class="col-span-full bg-val-surface border border-val-border rounded-2xl">${renderEmptyStateHtml('조건에 맞는 팀이나 선수가 없습니다.', tActive, 'data-reset-teams-empty="1"')}</div>`;
         return;
       }
 
@@ -3342,7 +3808,7 @@
               <div class="shrink-0 flex flex-col items-end gap-1.5">
                 ${iglMember ? `
                   <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
-                    👑 IGL · ${escapeHtml(iglMember.handle)}
+                    ${vctIco('crown', 'text-amber-300')} IGL · ${escapeHtml(iglMember.handle)}
                   </span>
                 ` : ''}
                 ${team.website ? `
@@ -3356,7 +3822,7 @@
             <div class="divide-y divide-val-border/60 flex-1 flex flex-col justify-center">
               ${team.roster.length === 0 ? `
                 <div class="p-6 text-center space-y-1.5">
-                  <p class="text-xs font-bold text-slate-300">⏳ 2027 시즌 공식 로스터 발표 대기 중</p>
+                  <p class="text-xs font-bold text-slate-300">${vctIco('clock', 'text-slate-400 mr-1')}2027 시즌 공식 로스터 발표 대기 중</p>
                   <p class="text-[11px] text-slate-500">구단 공식 발표가 확정되면 선수 및 포지션이 업데이트됩니다.</p>
                 </div>
               ` : team.roster.map(member => {
@@ -3379,7 +3845,7 @@
                     </div>
 
                     <div class="flex items-center gap-2 shrink-0">
-                      <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getRoleBadgeClass(member.role)}">${escapeHtml(member.roleKo)}</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getRoleBadgeClass(member.role)}">${roleIconHtml(member.role)}${escapeHtml(member.roleKo)}</span>
                       ${dbPlayer ? `
                         <button type="button" data-open-player="${escapeHtml(dbPlayer.id)}" class="px-2 py-1 rounded-lg bg-val-bg hover:bg-val-red border border-val-border hover:border-val-red text-[11px] font-semibold text-slate-200 hover:text-white transition-colors">
                           커리어
@@ -3391,7 +3857,7 @@
               }).join('')}
               ${team.roster.length > 0 && team.roster.length < 5 ? `
                 <div class="px-4 py-2.5 bg-val-bg/40 text-center text-[11px] text-slate-400">
-                  ⏳ 잔여 ${5 - team.roster.length}인 로스터 발표 대기 중 · 업데이트 예정
+                  ${vctIco('clock', 'text-slate-400 mr-1')}잔여 ${5 - team.roster.length}인 로스터 발표 대기 중 · 업데이트 예정
                 </div>
               ` : ''}
             </div>
@@ -3451,7 +3917,7 @@
         const countdown = hrs > 0 ? `${hrs}시간 ${mins}분 후 시작` : `${mins}분 후 시작`;
         statusBadge = `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">⏱ ${escapeHtml(liveSchedule.label)} · ${countdown}</span>`;
       } else {
-        statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-val-card text-slate-300 border border-val-border">📺 공식 중계 · 다시보기</span>`;
+        statusBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-val-card text-slate-300 border border-val-border">${vctIco('tv', 'mr-1')}공식 중계 · 다시보기</span>`;
       }
 
       const btnClass = (style) => {
@@ -3519,11 +3985,11 @@
             <p class="text-[11px] text-slate-400 mt-0.5">Ch ${tierCounts.Champions} · Mas ${tierCounts.Masters} · LOCK ${tierCounts['LOCK//IN']} · EWC ${tierCounts.EWC} · 이벤트 ${tierCounts.Event}</p>
           </div>
           <div class="bg-val-surface border border-amber-500/30 rounded-2xl p-4">
-            <p class="text-[11px] font-bold text-amber-300 uppercase">🏆 최다 우승 팀 (${maxWin}회)</p>
+            <p class="text-[11px] font-bold text-amber-300 uppercase">${vctIco('trophy', 'text-amber-300 mr-1')}최다 우승 팀 (${maxWin}회)</p>
             <p class="text-sm sm:text-base font-black text-white mt-1.5 leading-snug">${escapeHtml(topWinnerNames)}</p>
           </div>
           <div class="bg-val-surface border border-val-border rounded-2xl p-4">
-            <p class="text-[11px] font-bold text-slate-400 uppercase">🥈 최다 준우승 팀 (${maxRunner}회)</p>
+            <p class="text-[11px] font-bold text-slate-400 uppercase">${vctIco('medal', 'text-slate-300 mr-1')}최다 준우승 팀 (${maxRunner}회)</p>
             <p class="text-sm sm:text-base font-black text-slate-200 mt-1.5 leading-snug">${escapeHtml(topRunnerNames)}</p>
           </div>
           <div class="bg-val-surface border border-val-border rounded-2xl p-4">
@@ -3583,7 +4049,7 @@
                       ? 'bg-val-red/20 text-val-red'
                       : 'bg-sky-500/20 text-sky-300'
                   }">
-                    ${ev.status === 'ongoing' ? '<span class="w-1.5 h-1.5 rounded-full bg-val-red animate-pulse"></span>진행 중' : '📅 개최 예정'}
+                    ${ev.status === 'ongoing' ? '<span class="w-1.5 h-1.5 rounded-full bg-val-red animate-pulse"></span>진행 중' : `${vctIco('calendar', 'mr-1')}개최 예정`}
                   </span>
                   <span class="text-xs font-semibold text-slate-200">
                     ${ev.status === 'ongoing' ? '현재 대회 진행 중 · 결승 종료 후 우승팀 반영' : '개막 예정 · 경기 결과 확정 시 업데이트'}
@@ -3599,7 +4065,7 @@
             <div class="md:col-span-3">
               <div class="flex items-center justify-between md:justify-start gap-2 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-base">🏆</span>
+                  ${vctIco('trophy', 'w-4 h-4 text-amber-300')}
                   <span class="text-sm font-black text-amber-300 truncate">${escapeHtml(ev.winner)}</span>
                 </div>
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.winnerLeague)}">${escapeHtml(ev.winnerLeague)}</span>
@@ -3615,7 +4081,7 @@
             <div class="md:col-span-3">
               <div class="flex items-center justify-between md:justify-start gap-2 bg-val-bg border border-val-border rounded-xl px-3 py-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-base">🥈</span>
+                  ${vctIco('medal', 'w-4 h-4 text-slate-300')}
                   <span class="text-sm font-bold text-slate-200 truncate">${escapeHtml(ev.runnerUp)}</span>
                 </div>
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.runnerUpLeague)}">${escapeHtml(ev.runnerUpLeague)}</span>
@@ -3767,7 +4233,12 @@
       const tbody = document.getElementById('statsTableBody');
       if (!tbody) return;
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="14" class="py-10 text-center text-slate-400 text-sm">조건에 맞는 선수 스탯 기록이 없습니다.</td></tr>`;
+        const sActive = [];
+        if (state.statsEvent !== 'all') sActive.push('대회 필터 적용');
+        if (state.statsLeague !== 'all') sActive.push('리그: ' + state.statsLeague);
+        if (state.statsMinRounds > 0) sActive.push('최소 라운드: ' + state.statsMinRounds + '+');
+        if (state.statsSearch.trim()) sActive.push('검색: "' + state.statsSearch.trim() + '"');
+        tbody.innerHTML = `<tr><td colspan="14" class="p-0">${renderEmptyStateHtml('조건에 맞는 선수 스탯 기록이 없습니다.', sActive, 'data-reset-stats-empty="1"')}</td></tr>`;
         return;
       }
 
@@ -3884,7 +4355,7 @@
           labels: ['VCT Pacific', 'VCT Americas', 'VCT EMEA', 'VCT CN'],
           datasets: [{
             data: leagueCounts,
-            backgroundColor: ['#00D4B6', '#F97316', '#84CC16', '#FF4655'],
+            backgroundColor: leagues.map(l => getLeagueTokenColor(l)),
             borderColor: '#16222F',
             borderWidth: 3
           }]
@@ -3924,7 +4395,7 @@
             team.roster.push({
               handle: player.handle,
               playerId: player.id,
-              flag: player.flag || '🌐',
+              flag: player.flag || '',
               role: 'Flex',
               roleKo: player.role || '플렉스',
               isIGL: false
@@ -4032,10 +4503,10 @@
                 </div>
               </div>
               <div class="space-y-1.5">
-                <p class="text-xs font-bold text-slate-300">🏆 주요 커리어 경력</p>
+                <p class="text-xs font-bold text-slate-300">${vctIco('trophy', 'text-amber-300 mr-1')}주요 커리어 경력</p>
                 ${achs.length ? achs.map(a => `
                   <div class="px-2.5 py-1.5 rounded-lg bg-val-bg border border-val-border/80 text-xs flex items-center justify-between gap-2">
-                    <span class="text-slate-200 font-medium truncate">${a.tier === 'gold' ? '🏆 ' : a.tier === 'mvp' ? '⭐ ' : '🏅 '}${escapeHtml(a.title)}</span>
+                    <span class="text-slate-200 font-medium truncate">${a.tier === 'gold' ? vctIco('trophy', 'text-amber-300 mr-1') : a.tier === 'mvp' ? vctIco('star', 'text-sky-300 mr-1') : vctIco('medal', 'text-slate-300 mr-1')}${escapeHtml(a.title)}</span>
                     <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(a.year)}</span>
                   </div>
                 `).join('') : '<p class="text-xs text-slate-500">등록된 수상 경력이 없습니다.</p>'}
@@ -4082,7 +4553,7 @@
         </div>
         <div class="p-2.5 rounded-xl bg-val-bg border border-val-border text-center">
           <span class="block text-[10px] text-slate-400">IGL 지정</span>
-          <span class="text-xs font-bold ${hasIGL ? 'text-val-teal' : 'text-val-red'} block mt-1">${hasIGL ? '👑 완료' : '미지정'}</span>
+          <span class="text-xs font-bold ${hasIGL ? 'text-val-teal' : 'text-val-red'} block mt-1">${hasIGL ? vctIco('crown', 'text-val-teal mr-1') + '완료' : '미지정'}</span>
         </div>
       `;
 
@@ -4108,7 +4579,7 @@
                 ${roles.map(r => `<option value="${r}" ${r === slot.role ? 'selected' : ''}>${roleKoMap[r]} (${r})</option>`).join('')}
               </select>
               <button type="button" data-dream-igl="${idx}" class="w-full py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${slot.isIGL ? 'bg-amber-500/20 text-amber-300 border-amber-400/50' : 'bg-val-surface text-slate-400 border-val-border hover:text-white'}">
-                ${slot.isIGL ? '👑 팀 IGL (선택됨)' : 'IGL로 지정'}
+                ${slot.isIGL ? vctIco('crown', 'text-amber-300 mr-1') + '팀 IGL (선택됨)' : 'IGL로 지정'}
               </button>
             </div>
           </div>
@@ -4188,7 +4659,7 @@
         if (slot.isIGL) {
           ctx.fillStyle = '#FBBF24';
           ctx.font = '800 15px Inter, sans-serif';
-          ctx.fillText('★ TEAM IGL', x + cardW / 2, y + 312);
+          ctx.fillText('TEAM IGL', x + cardW / 2, y + 312);
         }
         ctx.textAlign = 'left';
       });
@@ -4271,7 +4742,7 @@
                 : a.tier === 'mvp'
                   ? 'bg-val-red/12 border-val-red/40 text-rose-200'
                   : 'bg-val-bg border-val-border text-slate-200';
-              const icon = a.tier === 'gold' ? '🏆' : a.tier === 'mvp' ? '⭐' : '🏅';
+              const icon = a.tier === 'gold' ? vctIco('trophy', 'text-amber-300') : a.tier === 'mvp' ? vctIco('star', 'text-sky-300') : vctIco('medal', 'text-slate-300');
               return `
                 <div class="p-2.5 rounded-xl border ${badgeCls} flex items-start gap-2.5">
                   <span class="text-base leading-none mt-0.5 shrink-0">${icon}</span>
@@ -4392,7 +4863,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-11 gap-2.5 items-center bg-val-bg border border-val-border rounded-xl p-4">
             <div class="sm:col-span-5 flex items-center justify-between gap-2 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3.5 py-2.5">
               <div class="min-w-0">
-                <p class="text-[10px] font-bold text-amber-300 uppercase">🏆 우승 (Champion)</p>
+                <p class="text-[10px] font-bold text-amber-300 uppercase">${vctIco('trophy', 'text-amber-300 mr-1')}우승 (Champion)</p>
                 <p class="text-base font-black text-white truncate">${escapeHtml(ev.winner)}</p>
               </div>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.winnerLeague)}">${escapeHtml(ev.winnerLeague)}</span>
@@ -4402,7 +4873,7 @@
             </div>
             <div class="sm:col-span-5 flex items-center justify-between gap-2 bg-val-surface border border-val-border rounded-xl px-3.5 py-2.5">
               <div class="min-w-0">
-                <p class="text-[10px] font-bold text-slate-400 uppercase">🥈 준우승 (Runner-up)</p>
+                <p class="text-[10px] font-bold text-slate-400 uppercase">${vctIco('medal', 'text-slate-300 mr-1')}준우승 (Runner-up)</p>
                 <p class="text-base font-bold text-slate-100 truncate">${escapeHtml(ev.runnerUp)}</p>
               </div>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold border shrink-0 ${getLeagueBadgeClass(ev.runnerUpLeague)}">${escapeHtml(ev.runnerUpLeague)}</span>
@@ -4514,6 +4985,9 @@
     }
 
     function switchTab(tabName) {
+      if (tabName === 'manage' && !isAdminMode()) {
+        tabName = 'feed';
+      }
       state.activeTab = tabName;
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(`tab-${tabName}`);
@@ -4570,9 +5044,165 @@
     // 5. EVENT LISTENERS
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      loadState();
+      renderFeedSkeleton();
+      renderPlayersSkeleton();
+      try {
+        loadState();
+        state.loadError = null;
+      } catch (err) {
+        console.error('VCT state load failed:', err);
+        state.loadError = '저장된 데이터를 불러오지 못했습니다.';
+      }
+      applyAdminModeUI();
       switchTab('feed');
       renderAll();
+
+      // Keyboard shortcut for hidden admin mode (Ctrl+Shift+A / Cmd+Shift+A)
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          try {
+            if (isAdminMode()) {
+              sessionStorage.removeItem('vct_admin_mode');
+              showToast('관리자 모드가 종료되었습니다.');
+            } else {
+              sessionStorage.setItem('vct_admin_mode', '1');
+              showToast('관리자 모드가 활성화되었습니다.');
+            }
+          } catch (err) {}
+          applyAdminModeUI();
+          renderTransferFeed();
+        }
+      });
+
+      const exitAdminBtn = document.getElementById('exitAdminModeBtn');
+      if (exitAdminBtn) {
+        exitAdminBtn.addEventListener('click', () => {
+          try { sessionStorage.removeItem('vct_admin_mode'); } catch (err) {}
+          applyAdminModeUI();
+          renderTransferFeed();
+          showToast('공개 화면 모드로 전환되었습니다.');
+        });
+      }
+
+      // Collapsible Advanced Filters Toggle
+      const advBtn = document.getElementById('toggleAdvancedFiltersBtn');
+      const advPanel = document.getElementById('feedAdvancedFilters');
+      if (advBtn && advPanel) {
+        advBtn.addEventListener('click', () => {
+          state.feedAdvancedOpen = !state.feedAdvancedOpen;
+          advPanel.classList.toggle('hidden', !state.feedAdvancedOpen);
+          advBtn.setAttribute('aria-expanded', String(state.feedAdvancedOpen));
+        });
+      }
+
+      // Quick League Chips in Feed
+      document.querySelectorAll('.feed-league-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.feedLeague = btn.dataset.feedLeagueChip;
+          state.feedPage = 1;
+          const lEl = document.getElementById('feedLeagueFilter');
+          if (lEl) lEl.value = state.feedLeague;
+          renderTransferFeed();
+        });
+      });
+
+      // Delegated clicks for active chips, pagination, empty-state resets & retry
+      document.body.addEventListener('click', (e) => {
+        const rmChip = e.target.closest('[data-remove-feed-chip]');
+        if (rmChip) {
+          const k = rmChip.dataset.removeFeedChip;
+          if (k === 'search') { state.feedSearch = ''; const el = document.getElementById('feedSearchInput'); if (el) el.value = ''; }
+          if (k === 'league') { state.feedLeague = 'all'; const el = document.getElementById('feedLeagueFilter'); if (el) el.value = 'all'; }
+          if (k === 'year') { state.feedYear = 'all'; const el = document.getElementById('feedYearFilter'); if (el) el.value = 'all'; }
+          if (k === 'type') { state.feedType = 'all'; const el = document.getElementById('feedTypeFilter'); if (el) el.value = 'all'; }
+          if (k === 'reliability') { state.feedReliability = 'all'; const el = document.getElementById('feedReliabilityFilter'); if (el) el.value = 'all'; }
+          state.feedPage = 1;
+          renderTransferFeed();
+          return;
+        }
+        const pgBtn = e.target.closest('[data-feed-page]');
+        if (pgBtn && !pgBtn.disabled) {
+          state.feedPage = Number(pgBtn.dataset.feedPage) || 1;
+          renderTransferFeed();
+          const feedEl = document.getElementById('tab-feed');
+          if (feedEl) feedEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        if (e.target.closest('[data-reset-feed-empty]')) {
+          resetAllFeedFilters();
+          return;
+        }
+        if (e.target.closest('[data-reset-players-empty]')) {
+          state.playerLeague = 'all';
+          state.playerSearch = '';
+          const el = document.getElementById('playerSearchInput'); if (el) el.value = '';
+          renderPlayersGrid();
+          return;
+        }
+        if (e.target.closest('[data-reset-teams-empty]')) {
+          state.teamLeague = 'all';
+          state.teamSearch = '';
+          const el = document.getElementById('teamSearchInput'); if (el) el.value = '';
+          renderTeamsGrid();
+          return;
+        }
+        if (e.target.closest('[data-reset-stats-empty]')) {
+          const rBtn = document.getElementById('resetStatsFiltersBtn');
+          if (rBtn) rBtn.click();
+          return;
+        }
+        if (e.target.closest('[data-retry-load]')) {
+          state.loadError = null;
+          loadState();
+          renderAll();
+          showToast('데이터를 다시 불러왔습니다.');
+          return;
+        }
+      });
+
+      // Populate Stats Glossary Drawer & Hover/Tap Tooltips
+      const glossaryDrawer = document.getElementById('statsGlossaryDrawer');
+      const glossaryBtn = document.getElementById('toggleStatsGlossaryBtn');
+      if (glossaryDrawer) {
+        glossaryDrawer.innerHTML = Object.values(STAT_GLOSSARY).map(g => `
+          <div class="p-2 rounded-lg bg-val-surface/80 border border-val-border/60">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono font-extrabold text-val-red">${escapeHtml(g.abbr)}</span>
+              <span class="text-slate-300 font-semibold">${escapeHtml(g.full)}</span>
+            </div>
+            <p class="text-slate-400 mt-0.5">${escapeHtml(g.desc)}</p>
+          </div>
+        `).join('');
+      }
+      if (glossaryBtn && glossaryDrawer) {
+        glossaryBtn.addEventListener('click', () => {
+          const hidden = glossaryDrawer.classList.toggle('hidden');
+          glossaryBtn.textContent = hidden ? '약어 사전 열기' : '약어 사전 닫기';
+        });
+      }
+
+      let activeTooltipEl = null;
+      function removeStatTooltip() {
+        if (activeTooltipEl) { activeTooltipEl.remove(); activeTooltipEl = null; }
+      }
+      document.querySelectorAll('[data-stat-key]').forEach(th => {
+        const info = STAT_GLOSSARY[th.dataset.statKey];
+        if (!info) return;
+        th.setAttribute('title', `${info.full}: ${info.desc}`);
+        th.addEventListener('mouseenter', (ev) => {
+          removeStatTooltip();
+          const tip = document.createElement('div');
+          tip.className = 'stat-tooltip-box';
+          tip.innerHTML = `<div class="font-bold text-white">${escapeHtml(info.abbr)} · ${escapeHtml(info.full)}</div><div class="text-slate-300 mt-0.5">${escapeHtml(info.desc)}</div>`;
+          document.body.appendChild(tip);
+          const rect = th.getBoundingClientRect();
+          tip.style.left = Math.max(8, Math.min(window.innerWidth - 252, rect.left)) + 'px';
+          tip.style.top = (rect.bottom + 6) + 'px';
+          activeTooltipEl = tip;
+        });
+        th.addEventListener('mouseleave', removeStatTooltip);
+      });
 
       // Navigation tabs
       document.querySelectorAll('[data-tab]').forEach(btn => {
@@ -4661,18 +5291,22 @@
       // Feed Filters
       document.getElementById('feedSearchInput').addEventListener('input', (e) => {
         state.feedSearch = e.target.value;
+        state.feedPage = 1;
         renderTransferFeed();
       });
       document.getElementById('feedYearFilter').addEventListener('change', (e) => {
         state.feedYear = e.target.value;
+        state.feedPage = 1;
         renderTransferFeed();
       });
       document.getElementById('feedLeagueFilter').addEventListener('change', (e) => {
         state.feedLeague = e.target.value;
+        state.feedPage = 1;
         renderTransferFeed();
       });
       document.getElementById('feedTypeFilter').addEventListener('change', (e) => {
         state.feedType = e.target.value;
+        state.feedPage = 1;
         renderTransferFeed();
       });
       document.getElementById('feedSortBtn').addEventListener('click', () => {
@@ -4776,7 +5410,7 @@
             handle,
             realName: realName || handle,
             country: 'KR',
-            flag: '🌐',
+            flag: '',
             league,
             currentTeam: to,
             status: type === '비활성화' ? 'Inactive' : 'Active',
@@ -4875,6 +5509,7 @@
       // Feed reliability filter
       document.getElementById('feedReliabilityFilter').addEventListener('change', (e) => {
         state.feedReliability = e.target.value;
+        state.feedPage = 1;
         renderTransferFeed();
       });
 
