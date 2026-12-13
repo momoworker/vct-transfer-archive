@@ -1504,8 +1504,8 @@
         role: 'Sentinel',
         winnings: '한국 퀄리파이어 우승',
         highlight: 'Gen.G 아카데미 출신 유망주, 2026년 11월 27일 VARREL 임대 직후 킥오프 한국 퀄리파이어 우승',
-        photo: '',
-        photos: [],
+        photo: 'https://owcdn.net/img/688488102c9bb.png',
+        photos: ['https://owcdn.net/img/688488102c9bb.png'],
         sourceUrl: 'https://liquipedia.net/valorant/RaxcaL',
         achievements: [{"year": "2026", "title": "VCT 2027 Pacific Kickoff 한국 퀄리파이어 우승", "team": "VARREL", "tier": "gold"}, {"year": "2026", "title": "VCT Pacific Stage 2 5–6위", "team": "Gen.G Esports", "tier": "silver"}]
       },
@@ -1538,8 +1538,8 @@
         role: 'Duelist',
         winnings: 'EMEA 퀄리파이어 우승',
         highlight: 'Team Heretics·Team Liquid 출신 듀얼리스트, 2026년 10월 Mandatory 합류 후 유럽 퀄리파이어 통과',
-        photo: '',
-        photos: [],
+        photo: 'https://liquipedia.net/commons/images/thumb/b/b8/Liquid_MiniBoo_at_VCT_EMEA_2026_Kickoff.jpg/600px-Liquid_MiniBoo_at_VCT_EMEA_2026_Kickoff.jpg',
+        photos: ['https://liquipedia.net/commons/images/thumb/b/b8/Liquid_MiniBoo_at_VCT_EMEA_2026_Kickoff.jpg/600px-Liquid_MiniBoo_at_VCT_EMEA_2026_Kickoff.jpg'],
         sourceUrl: 'https://liquipedia.net/valorant/MiniBoo',
         achievements: [{"year": "2026", "title": "VCT 2027 EMEA Kickoff 유럽 퀄리파이어 통과", "team": "Mandatory", "tier": "gold"}, {"year": "2024", "title": "Champions 2024 · Masters Shanghai 준우승", "team": "Team Heretics", "tier": "silver"}]
       },
@@ -1555,8 +1555,8 @@
         role: 'Initiator / IGL',
         winnings: 'Champions 2021 우승',
         highlight: '초대 챔피언스 2021 우승자(Acend), Mandatory IGL로 2027 EMEA 킥오프 본선 진출 견인',
-        photo: '',
-        photos: [],
+        photo: 'https://owcdn.net/img/697767895bac5.png',
+        photos: ['https://owcdn.net/img/697767895bac5.png'],
         sourceUrl: 'https://liquipedia.net/valorant/Starxo',
         achievements: [{"year": "2021", "title": "VALORANT Champions 2021 우승", "team": "Acend", "tier": "gold"}, {"year": "2026", "title": "VCT 2027 EMEA Kickoff 유럽 퀄리파이어 통과", "team": "Mandatory", "tier": "gold"}]
       },
@@ -1589,8 +1589,8 @@
         role: 'Controller',
         winnings: 'NA 퀄리파이어 우승',
         highlight: '100 Thieves·M80 출신 베테랑 전략가, 2026년 11월 SRB 합류 후 북미 킥오프 퀄리파이어 우승',
-        photo: '',
-        photos: [],
+        photo: 'https://owcdn.net/img/65a1dde2ae314.png',
+        photos: ['https://owcdn.net/img/65a1dde2ae314.png'],
         sourceUrl: 'https://liquipedia.net/valorant/Zander',
         achievements: [{"year": "2026", "title": "VCT 2027 Americas Kickoff 북미 퀄리파이어 우승", "team": "Shopify Rebellion Black", "tier": "gold"}]
       },
@@ -1606,8 +1606,8 @@
         role: 'Initiator',
         winnings: 'VCT Pacific IGL',
         highlight: 'Global Esports 출신 필리핀 IGL·척후대, 2026년 12월 RRQ 합류로 2027 5인 로스터 완성',
-        photo: '',
-        photos: [],
+        photo: 'https://owcdn.net/img/6a1960983a0b5.png',
+        photos: ['https://owcdn.net/img/6a1960983a0b5.png', 'https://liquipedia.net/commons/images/thumb/9/96/NAOS_xavi8k_at_VCT_Ascension_Pacific_2025.jpg/600px-NAOS_xavi8k_at_VCT_Ascension_Pacific_2025.jpg'],
         sourceUrl: 'https://www.vlr.gg/player/7754/xavi8k',
         achievements: []
       }
@@ -2680,7 +2680,7 @@
       { player: 'lucas', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 180, kd: 0.81, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' }
     ];
 
-    const DATA_VERSION = '2026.12.13-v26';
+    const DATA_VERSION = '2026.12.13-v27';
     let state = {
       players: [],
       transfers: [],
@@ -3008,6 +3008,37 @@
       imgEl.src = createFallbackAvatarDataUri(handle, league);
     };
 
+
+    const PLAYER_AVATAR_MAP = {
+      'valyn': 'https://owcdn.net/img/65e4660ee20e5.png',
+      'trent': 'https://owcdn.net/img/65e466071ca19.png',
+      'dambi': 'https://owcdn.net/img/69d5f88fbaaa2.png',
+      'marteen': 'https://owcdn.net/img/6977651551705.png',
+      'n4rrate': 'https://owcdn.net/img/6974146682328.png',
+      'sayonara': 'https://owcdn.net/img/6ab508c3c22c0.png',
+      'hyunmin': 'https://owcdn.net/img/676b9d1f6a2cd.png',
+      'lukxo': 'https://owcdn.net/img/6b153e7e6eca4.png',
+      'erde': 'https://owcdn.net/img/6b153e84de62e.png',
+      'kamo': 'https://owcdn.net/img/697355a36ffa7.png',
+      'brawk': 'https://owcdn.net/img/697426e1f3308.png',
+      'leaf': 'https://owcdn.net/img/6613103dd51a4.png',
+      'johnqt': 'https://owcdn.net/img/69741441b9923.png',
+      'kaajak': 'https://owcdn.net/img/687e2c5192fe5.png',
+      'whzy': 'https://owcdn.net/img/677fdfcb36dac.png',
+      'asuna': 'https://liquipedia.net/commons/images/thumb/8/84/100T_Asuna_at_VCT_Masters_Shanghai_2024.jpg/600px-100T_Asuna_at_VCT_Masters_Shanghai_2024.jpg',
+      'kingg': 'https://liquipedia.net/commons/images/thumb/8/83/LEV_kiNgg_at_VALORANT_Masters_London_2026.jpg/600px-LEV_kiNgg_at_VALORANT_Masters_London_2026.jpg',
+      'minny': 'https://liquipedia.net/commons/images/thumb/7/7b/Gentle_mates_Minny_at_VCT_EMEA_2026_Kickoff.jpg/600px-Gentle_mates_Minny_at_VCT_EMEA_2026_Kickoff.jpg'
+    };
+
+    function getPlayerPhotoUrl(handle, playerId, league) {
+      const key = String(handle || '').trim().toLowerCase();
+      const dbPlayer = (playerId ? state.players.find(p => p.id === playerId) : null)
+        || (key ? state.players.find(p => p.handle.toLowerCase() === key) : null);
+      if (dbPlayer && dbPlayer.photo) return dbPlayer.photo;
+      if (key && PLAYER_AVATAR_MAP[key]) return PLAYER_AVATAR_MAP[key];
+      return createFallbackAvatarDataUri(handle || '?', league || 'Pacific');
+    }
+
     function getPlayerById(playerId) {
       return state.players.find(p => p.id === playerId) || {
         id: playerId,
@@ -3329,8 +3360,8 @@
                   <p class="text-[11px] text-slate-500">구단 공식 발표가 확정되면 선수 및 포지션이 업데이트됩니다.</p>
                 </div>
               ` : team.roster.map(member => {
-                const dbPlayer = member.playerId ? state.players.find(p => p.id === member.playerId) : null;
-                const photoSrc = dbPlayer ? (dbPlayer.photo || createFallbackAvatarDataUri(dbPlayer.handle, team.league)) : createFallbackAvatarDataUri(member.handle, team.league);
+                const dbPlayer = (member.playerId ? state.players.find(p => p.id === member.playerId) : null) || state.players.find(p => p.handle.toLowerCase() === member.handle.toLowerCase());
+                const photoSrc = getPlayerPhotoUrl(member.handle, dbPlayer ? dbPlayer.id : member.playerId, team.league);
                 return `
                   <div class="px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-val-card/40 transition-colors">
                     <div class="flex items-center gap-3 min-w-0">
@@ -3710,16 +3741,22 @@
         const topKd = topBy('kd');
         const topHs = topBy('hs');
 
-        const card = (title, row, valStr, accent) => `
-          <div class="bg-val-surface border border-val-border rounded-2xl p-3.5">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${title}</p>
-            ${row
-              ? `<p class="text-xl font-black ${accent} mt-1 font-mono">${valStr}</p>
-                 <p class="text-xs font-bold text-white mt-0.5 truncate">${escapeHtml(row.flag)} ${escapeHtml(row.player)} <span class="text-slate-400 font-normal">· ${escapeHtml(row.team)}</span></p>`
-              : `<p class="text-sm font-bold text-slate-500 mt-1.5">-</p>`
-            }
+        const card = (title, row, valStr, accent) => {
+          const avatarSrc = row ? getPlayerPhotoUrl(row.player, row.playerId, row.league) : '';
+          return `
+          <div class="bg-val-surface border border-val-border rounded-2xl p-3.5 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${title}</p>
+              ${row
+                ? `<p class="text-xl font-black ${accent} mt-1 font-mono">${valStr}</p>
+                   <p class="text-xs font-bold text-white mt-0.5 truncate">${escapeHtml(row.flag)} ${escapeHtml(row.player)} <span class="text-slate-400 font-normal">· ${escapeHtml(row.team)}</span></p>`
+                : `<p class="text-sm font-bold text-slate-500 mt-1.5">-</p>`
+              }
+            </div>
+            ${row ? `<img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(row.player)}" referrerpolicy="no-referrer" data-photo-idx="0" onerror="handleImgError(this, '${escapeHtml(row.player)}', '${escapeHtml(row.league)}', '${escapeHtml(row.playerId || '')}')" class="w-11 h-11 rounded-xl object-cover object-top border border-val-border bg-val-bg shrink-0" />` : ''}
           </div>
         `;
+        };
         leadersEl.innerHTML =
           card('최고 Rating', topR, topR ? topR.rating.toFixed(2) : '-', 'text-emerald-300') +
           card('최고 ACS', topAcs, topAcs ? String(topAcs.acs) : '-', 'text-val-red') +
@@ -3738,6 +3775,7 @@
 
       tbody.innerHTML = filtered.map(row => {
         const matchedPlayer = state.players.find(p => p.id === row.playerId || p.handle.toLowerCase() === row.player.toLowerCase());
+        const statsPhotoSrc = getPlayerPhotoUrl(row.player, matchedPlayer ? matchedPlayer.id : row.playerId, row.league);
         const playerBtn = matchedPlayer
           ? `<button type="button" data-open-player="${escapeHtml(matchedPlayer.id)}" class="stats-player-link font-extrabold text-white hover:text-val-red transition-colors text-left">${escapeHtml(row.flag)} ${escapeHtml(row.player)}</button>`
           : `<span class="font-extrabold text-white">${escapeHtml(row.flag)} ${escapeHtml(row.player)}</span>`;
@@ -3746,9 +3784,14 @@
           <tr class="hover:bg-val-card/55 transition-colors">
             <td class="py-2.5 px-4 sticky left-0 bg-val-surface/95 z-10 border-r border-val-border/40">
               <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="truncate">${playerBtn}</div>
-                  <div class="text-[11px] text-slate-400 truncate">${escapeHtml(row.team)}</div>
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="${escapeHtml(statsPhotoSrc)}" alt="${escapeHtml(row.player)}" referrerpolicy="no-referrer"
+                    data-photo-idx="0" onerror="handleImgError(this, '${escapeHtml(row.player)}', '${escapeHtml(row.league)}', '${escapeHtml(matchedPlayer ? matchedPlayer.id : (row.playerId || ''))}')"
+                    class="w-8 h-8 rounded-lg object-cover object-top border border-val-border bg-val-bg shrink-0" />
+                  <div class="min-w-0">
+                    <div class="truncate">${playerBtn}</div>
+                    <div class="text-[11px] text-slate-400 truncate">${escapeHtml(row.team)}</div>
+                  </div>
                 </div>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border shrink-0 ${getLeagueBadgeClass(row.league)}">${escapeHtml(row.league)}</span>
               </div>
