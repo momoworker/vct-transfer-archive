@@ -2853,7 +2853,7 @@
       { player: 'lucas', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 180, kd: 0.81, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' }
     ];
 
-    const DATA_VERSION = '2026.12.13-v29';
+    const DATA_VERSION = '2026.12.13-v30';
     let state = {
       players: [],
       transfers: [],
@@ -3349,32 +3349,71 @@
 
 
     const PLAYER_AVATAR_MAP = {
-      'valyn': 'https://owcdn.net/img/65e4660ee20e5.png',
-      'trent': 'https://owcdn.net/img/65e466071ca19.png',
-      'dambi': 'https://owcdn.net/img/69d5f88fbaaa2.png',
-      'marteen': 'https://owcdn.net/img/6977651551705.png',
+      // Replaced owcdn.net with official Liquipedia portraits (no hotlink blocking)
+      'valyn': 'https://liquipedia.net/commons/images/thumb/c/ce/G2_valyn_at_Valorant_Champions_2026.jpg/600px-G2_valyn_at_Valorant_Champions_2026.jpg',
+      'trent': 'https://liquipedia.net/commons/images/thumb/9/98/G2_trent_at_Valorant_Champions_2026.jpg/600px-G2_trent_at_Valorant_Champions_2026.jpg',
+      'leaf': 'https://liquipedia.net/commons/images/thumb/4/49/G2_leaf_at_Valorant_Champions_2026.jpg/600px-G2_leaf_at_Valorant_Champions_2026.jpg',
+      'brawk': 'https://liquipedia.net/commons/images/thumb/f/f2/NRG_brawk_with_the_Valorant_Champions_trophy.jpg/600px-NRG_brawk_with_the_Valorant_Champions_trophy.jpg',
+      'dambi': 'https://liquipedia.net/commons/images/thumb/6/65/NS_Dambi_at_Valorant_Champions_2026.jpg/600px-NS_Dambi_at_Valorant_Champions_2026.jpg',
+      'marteen': 'https://liquipedia.net/commons/images/thumb/f/fd/GentleMates_marteen_at_VCT_EMEA_2026_Kickoff.jpg/600px-GentleMates_marteen_at_VCT_EMEA_2026_Kickoff.jpg',
+      'kamo': 'https://liquipedia.net/commons/images/thumb/d/d5/TL_kamo_at_VCT_EMEA_2025_Stage_2.jpg/600px-TL_kamo_at_VCT_EMEA_2025_Stage_2.jpg',
+      'whzy': 'https://liquipedia.net/commons/images/thumb/9/92/Whzy_at_VALORANT_Masters_Toronto_2025.jpg/600px-Whzy_at_VALORANT_Masters_Toronto_2025.jpg',
+      'lukxo': 'https://liquipedia.net/commons/images/thumb/f/f9/LOUD_lukxo_the_Valorant_Champions_trophy.jpg/600px-LOUD_lukxo_the_Valorant_Champions_trophy.jpg',
+      'luk xo': 'https://liquipedia.net/commons/images/thumb/f/f9/LOUD_lukxo_the_Valorant_Champions_trophy.jpg/600px-LOUD_lukxo_the_Valorant_Champions_trophy.jpg',
+      'erde': 'https://liquipedia.net/commons/images/thumb/2/2f/LOUD_erde_the_Valorant_Champions_trophy.jpg/600px-LOUD_erde_the_Valorant_Champions_trophy.jpg',
+      'johnqt': 'https://liquipedia.net/commons/images/thumb/b/ba/Sentinels_JohnQT_at_Masters_Madrid.jpg/600px-Sentinels_JohnQT_at_Masters_Madrid.jpg',
+      'kaajak': 'https://liquipedia.net/commons/images/thumb/1/1d/FNC_kaajak_at_Valorant_Champions_2025_against_RRQ_-_Day_3.jpg/600px-FNC_kaajak_at_Valorant_Champions_2025_against_RRQ_-_Day_3.jpg',
       'n4rrate': 'https://owcdn.net/img/6974146682328.png',
       'sayonara': 'https://owcdn.net/img/6ab508c3c22c0.png',
       'hyunmin': 'https://owcdn.net/img/676b9d1f6a2cd.png',
-      'lukxo': 'https://owcdn.net/img/6b153e7e6eca4.png',
-      'erde': 'https://owcdn.net/img/6b153e84de62e.png',
-      'kamo': 'https://owcdn.net/img/697355a36ffa7.png',
-      'brawk': 'https://owcdn.net/img/697426e1f3308.png',
-      'leaf': 'https://owcdn.net/img/6613103dd51a4.png',
-      'johnqt': 'https://owcdn.net/img/69741441b9923.png',
-      'kaajak': 'https://owcdn.net/img/687e2c5192fe5.png',
-      'whzy': 'https://owcdn.net/img/677fdfcb36dac.png',
+      // Existing verified Liquipedia portraits
       'asuna': 'https://liquipedia.net/commons/images/thumb/8/84/100T_Asuna_at_VCT_Masters_Shanghai_2024.jpg/600px-100T_Asuna_at_VCT_Masters_Shanghai_2024.jpg',
       'kingg': 'https://liquipedia.net/commons/images/thumb/8/83/LEV_kiNgg_at_VALORANT_Masters_London_2026.jpg/600px-LEV_kiNgg_at_VALORANT_Masters_London_2026.jpg',
-      'minny': 'https://liquipedia.net/commons/images/thumb/7/7b/Gentle_mates_Minny_at_VCT_EMEA_2026_Kickoff.jpg/600px-Gentle_mates_Minny_at_VCT_EMEA_2026_Kickoff.jpg'
+      'minny': 'https://liquipedia.net/commons/images/thumb/7/7b/Gentle_mates_Minny_at_VCT_EMEA_2026_Kickoff.jpg/600px-Gentle_mates_Minny_at_VCT_EMEA_2026_Kickoff.jpg',
+      // Newly added verified Liquipedia VCT roster portraits (v30)
+      'bang': 'https://liquipedia.net/commons/images/thumb/0/02/100T_bang_at_VCT_2026_Americas_Stage_2.jpg/600px-100T_bang_at_VCT_2026_Americas_Stage_2.jpg',
+      'oxy': 'https://liquipedia.net/commons/images/thumb/b/b6/C9_OXY_at_VCT_2026_Americas_Stage_2.jpg/600px-C9_OXY_at_VCT_2026_Americas_Stage_2.jpg',
+      'mada': 'https://liquipedia.net/commons/images/thumb/3/35/NRG_mada_at_VALORANT_Champions_2025.jpg/600px-NRG_mada_at_VALORANT_Champions_2025.jpg',
+      'wo0t': 'https://liquipedia.net/commons/images/thumb/2/27/Team_Heretics_Wo0t_at_VCT_2024_EMEA_Stage_1.jpg/600px-Team_Heretics_Wo0t_at_VCT_2024_EMEA_Stage_1.jpg',
+      'riens': 'https://liquipedia.net/commons/images/thumb/a/ae/Team_Heretics_RieNs_at_Masters_Madrid.jpg/600px-Team_Heretics_RieNs_at_Masters_Madrid.jpg',
+      'invy': 'https://liquipedia.net/commons/images/thumb/2/2c/PRX_invy_at_Valorant_Champions_2026.jpg/600px-PRX_invy_at_Valorant_Champions_2026.jpg',
+      'xffero': 'https://liquipedia.net/commons/images/thumb/4/40/RRQ_xffero_at_Valorant_Champions_2025.jpg/600px-RRQ_xffero_at_Valorant_Champions_2025.jpg',
+      'monyet': 'https://liquipedia.net/commons/images/thumb/7/77/Monyet_at_Valorant_Champions_2025.jpg/600px-Monyet_at_Valorant_Champions_2025.jpg',
+      'jemkin': 'https://liquipedia.net/commons/images/thumb/a/aa/RRQ_Jemkin_at_Valorant_Champions_2025.jpg/600px-RRQ_Jemkin_at_Valorant_Champions_2025.jpg',
+      'clz': 'https://liquipedia.net/commons/images/thumb/c/c4/FL_CLZ_at_VALORANT_Challengers_Japan_2026_Season_Finals.jpg/600px-FL_CLZ_at_VALORANT_Challengers_Japan_2026_Season_Finals.jpg',
+      'syouta': 'https://liquipedia.net/commons/images/thumb/b/b0/ZETA_SyouTa_at_VCT_Pacific_2025_Stage_1.jpg/600px-ZETA_SyouTa_at_VCT_Pacific_2025_Stage_1.jpg',
+      'siufatbb': 'https://liquipedia.net/commons/images/thumb/8/8e/Wolves_SiuFatBB_at_Masters_Toronto.jpg/600px-Wolves_SiuFatBB_at_Masters_Toronto.jpg',
+      'fit1nho': 'https://liquipedia.net/commons/images/thumb/1/1f/GIANTX_Fit1nho_at_VCT_2024_EMEA_Kickoff.jpg/600px-GIANTX_Fit1nho_at_VCT_2024_EMEA_Kickoff.jpg',
+      'artzin': 'https://liquipedia.net/commons/images/thumb/b/b6/FURIA_artzin_at_VCT_Americas_2026_Kickoff.jpg/600px-FURIA_artzin_at_VCT_Americas_2026_Kickoff.jpg',
+      'patmen': 'https://liquipedia.net/commons/images/thumb/7/79/PRX_PatMen_at_Valorant_Champions_2025.jpg/600px-PRX_PatMen_at_Valorant_Champions_2025.jpg',
+      'sato': 'https://liquipedia.net/commons/images/thumb/0/05/LEV_Sato_at_VALORANT_Masters_London_2026.jpg/600px-LEV_Sato_at_VALORANT_Masters_London_2026.jpg',
+      'spikezin': 'https://liquipedia.net/commons/images/thumb/d/d6/LEV_spikeziN_at_VALORANT_Masters_London_2026.jpg/600px-LEV_spikeziN_at_VALORANT_Masters_London_2026.jpg',
+      'spike': 'https://liquipedia.net/commons/images/thumb/d/d6/LEV_spikeziN_at_VALORANT_Masters_London_2026.jpg/600px-LEV_spikeziN_at_VALORANT_Masters_London_2026.jpg',
+      'eko': 'https://liquipedia.net/commons/images/thumb/6/62/ZETA_eKo_at_VCT_Pacific_2026_Kickoff.jpg/600px-ZETA_eKo_at_VCT_Pacific_2026_Kickoff.jpg',
+      'avez': 'https://liquipedia.net/commons/images/thumb/9/93/KC_avez_at_VCT_EMEA_2026_Stage_2.jpeg/600px-KC_avez_at_VCT_EMEA_2026_Stage_2.jpeg',
+      'dos9': 'https://liquipedia.net/commons/images/thumb/9/90/KC_dos9_at_VCT_EMEA_2026_Stage_2.jpeg/600px-KC_dos9_at_VCT_EMEA_2026_Stage_2.jpeg',
+      'lewn': 'https://liquipedia.net/commons/images/thumb/5/5a/Karmine_Corp_L%C3%AAwN_at_VCT_2026_EMEA_Stage_2.jpg/600px-Karmine_Corp_L%C3%AAwN_at_VCT_2026_EMEA_Stage_2.jpg',
+      'monsteerr': 'https://liquipedia.net/commons/images/thumb/9/9f/SGE_MONSTEERR_at_VCT_2026_EMEA_Stage_2.jpg/600px-SGE_MONSTEERR_at_VCT_2026_EMEA_Stage_2.jpg',
+      'frz': 'https://liquipedia.net/commons/images/thumb/f/fd/2G_frz_at_VCT_2026_Americas_Stage_2.jpg/600px-2G_frz_at_VCT_2026_Americas_Stage_2.jpg'
     };
+
+    function normalizeAvatarKey(str) {
+      return String(str || '')
+        .trim()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\s+/g, '');
+    }
 
     function getPlayerPhotoUrl(handle, playerId, league) {
       const key = String(handle || '').trim().toLowerCase();
+      const compact = normalizeAvatarKey(handle);
       const dbPlayer = (playerId ? state.players.find(p => p.id === playerId) : null)
-        || (key ? state.players.find(p => p.handle.toLowerCase() === key) : null);
+        || (key ? state.players.find(p => p.handle.toLowerCase() === key || normalizeAvatarKey(p.handle) === compact) : null);
       if (dbPlayer && dbPlayer.photo) return dbPlayer.photo;
       if (key && PLAYER_AVATAR_MAP[key]) return PLAYER_AVATAR_MAP[key];
+      if (compact && PLAYER_AVATAR_MAP[compact]) return PLAYER_AVATAR_MAP[compact];
       return createFallbackAvatarDataUri(handle || '?', league || 'Pacific');
     }
 
