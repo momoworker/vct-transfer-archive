@@ -2599,7 +2599,7 @@
     // Verified VCT Global International Tournaments (2021–2026, Liquipedia & Wikipedia)
     const INTERNATIONAL_EVENTS = [
       // 2026
-      { id: 'ev-2026-rbhg', year: '2026', tier: 'Event', status: 'ongoing', name: 'Red Bull Home Ground 2026', date: '2026.12.10 – 12.13', location: '🇺🇸 로스앤젤레스', prize: '$100,000', winner: 'TBD', winnerLeague: '', runnerUp: 'TBD', runnerUpLeague: '', score: '진행 중', note: '10팀 LA 오프시즌 초청전 · 결승 대진 확정: FNATIC vs G2 Esports (준결승 FNC 2:0 LOUD, G2 2:1 SEN)' },
+      { id: 'ev-2026-rbhg', year: '2026', tier: 'Event', name: 'Red Bull Home Ground 2026', date: '2026.12.10 – 12.13', location: '🇺🇸 로스앤젤레스', prize: '$100,000', winner: 'Fnatic', winnerLeague: 'EMEA', runnerUp: 'G2 Esports', runnerUpLeague: 'Americas', score: '3:0', note: '10팀 LA 오프시즌 초청전 · Fnatic 3:0 완승 우승 (Abyss 13–11 · Lotus 13–7 · Bind 14–12, marteen +21 · Minny +17)' },
       { id: 'ev-2026-radiant', year: '2026', tier: 'Event', status: 'completed', name: 'VALORANT Radiant International Invitational 2026', date: '2026.12.06 – 12.12', location: '🇨🇳 샤먼', prize: '초청전', winner: 'Leviatán', winnerLeague: 'Americas', runnerUp: 'All Gamers', runnerUpLeague: 'CN', score: '3 : 2', note: 'LEVIATÁN, 0:2 열세 뒤집고 리버스 스윕 우승 (11-13, 9-13, 13-7, 13-2, 13-7)' },
       { id: 'ev-2026-sem', year: '2026', tier: 'Event', name: 'Shanghai Esports Masters 2026', date: '2026.12.05 – 12.06', location: '🇨🇳 상하이', prize: '초청전', winner: 'Fnatic', winnerLeague: 'EMEA', runnerUp: 'Bilibili Gaming', runnerUpLeague: 'CN', score: '3 : 2', note: 'Fnatic 2027 신로스터(valyn·marteen·Minny·kaajak·Cloud) 데뷔전 우승 (3-4위: DRG·EDG)' },
       { id: 'ev-2026-ch', year: '2026', tier: 'Champions', name: 'VALORANT Champions 2026', date: '2026.09.24 – 10.18', location: '🇨🇳 상하이', prize: '$2,250,000', winner: 'LOUD', winnerLeague: 'Americas', runnerUp: 'Team Vitality', runnerUpLeague: 'EMEA', score: '3 : 1', note: 'LOUD, 사상 최초 Champions 2회 우승 달성 (MVP: erde)' },
@@ -2642,28 +2642,45 @@
     // Verified Match Results, Playoff Brackets & Official Links per Tournament
     const TOURNAMENT_RESULTS = {
       'ev-2026-rbhg': {
-        vlrUrl: 'https://www.vlr.gg/event/3121/red-bull-home-ground-2026',
+        vlrUrl: 'https://www.vlr.gg/799379/fnatic-vs-g2-esports-red-bull-home-ground-2026-gf',
         liquipediaUrl: 'https://liquipedia.net/valorant/Red_Bull/Home_Ground/2026',
-        liveSchedule: {
-          label: '결승전 (Bo5)',
-          startIso: '2026-12-14T10:00:00+09:00',
-          endIso: '2026-12-14T15:00:00+09:00',
-          streams: [
-            { name: 'YouTube 생중계', url: 'https://www.youtube.com/@redbullesports/streams', style: 'youtube' },
-            { name: 'Twitch 생중계', url: 'https://www.twitch.tv/redbull', style: 'twitch' },
-            { name: 'VLR.gg 실시간', url: 'https://www.vlr.gg/event/3121/red-bull-home-ground-2026', style: 'vlr' }
-          ]
-        },
-        standings: ['5–6위: ENVY · ZETA DIVISION', '7–8위: T1 · 100 Thieves', '9–10위: YFP · SR Black'],
+        standings: ['1위: Fnatic', '2위: G2 Esports', '3–4위: LOUD · Sentinels', '5–6위: ENVY · ZETA DIVISION', '7–8위: T1 · 100 Thieves', '9–10위: YFP · SR Black'],
         matches: [
-          { stage: '결승 (Bo5)', teamA: '4강 1경기 승자', scoreA: '-', scoreB: '-', teamB: '4강 2경기 승자', detail: '12/14(월) 10:00 KST 예정', status: 'upcoming' },
-          { stage: '4강 2경기 (Bo3)', teamA: 'Sentinels', scoreA: '-', scoreB: '-', teamB: 'G2 Esports', detail: '12/13(일) 12:00 KST 진행', status: 'ongoing' },
-          { stage: '4강 1경기 (Bo3)', teamA: 'Fnatic', scoreA: '1', scoreB: '0', teamB: 'LOUD', detail: 'Sunset 13–8 · 2세트 진행 중 (12/13 기준)', status: 'ongoing' },
+          { stage: '결승 (Bo5)', teamA: 'Fnatic', scoreA: '3', scoreB: '0', teamB: 'G2 Esports', detail: 'Abyss 13–11 · Lotus 13–7 · Bind 14–12 (연장) · Fnatic 3:0 셧아웃 우승 (marteen 60/39 +21 · Minny 59/42 +17)', status: 'completed' },
+          { stage: '4강 2경기 (Bo3)', teamA: 'G2 Esports', scoreA: '2', scoreB: '1', teamB: 'Sentinels', detail: 'G2 Esports 2:1 승리로 결승 진출', status: 'completed' },
+          { stage: '4강 1경기 (Bo3)', teamA: 'Fnatic', scoreA: '2', scoreB: '0', teamB: 'LOUD', detail: 'Fnatic 2:0 완승으로 결승 선착', status: 'completed' },
           { stage: '8강 2경기 (Bo1)', teamA: 'G2 Esports', scoreA: '13', scoreB: '4', teamB: 'ZETA DIVISION', detail: 'Haven · trent 20킬 332 ACS (G2 4강 진출)', status: 'completed' },
           { stage: '8강 1경기 (Bo1)', teamA: 'LOUD', scoreA: '13', scoreB: '9', teamB: 'ENVY', detail: 'Summit · tkzin 26킬 318 ACS (LOUD 4강 진출)', status: 'completed' },
           { stage: '조별리그 (Brimstone)', teamA: 'Fnatic', scoreA: '2', scoreB: '0', teamB: 'T1', detail: 'Abyss 13–5 · Bind 13–4 (Fnatic 조 1위 4강 직행)', status: 'completed' },
           { stage: '조별리그 (Sage)', teamA: 'Sentinels', scoreA: '2', scoreB: '0', teamB: 'SR Black', detail: 'Sentinels 조 1위 4강 직행', status: 'completed' }
-        ]
+        ],
+        finalStats: {
+          title: '결승전 3세트 통합 선수 스탯 (Abyss · Lotus · Bind / 총 70라운드)',
+          teams: [
+            {
+              name: 'Fnatic (3–0 우승)',
+              isWinner: true,
+              players: [
+                { player: 'Minny', rating: '1.30', acs: 240, k: 59, d: 42, a: 24, diff: 17, kast: '90%', adr: 157, fkFd: '10/6' },
+                { player: 'marteen', rating: '1.29', acs: 227, k: 60, d: 39, a: 13, diff: 21, kast: '83%', adr: 149, fkFd: '12/2' },
+                { player: 'valyn', rating: '1.20', acs: 225, k: 58, d: 47, a: 40, diff: 11, kast: '80%', adr: 147, fkFd: '6/8' },
+                { player: 'Cloud', rating: '0.92', acs: 169, k: 43, d: 46, a: 19, diff: -3, kast: '76%', adr: 105, fkFd: '2/3' },
+                { player: 'kaajak', rating: '0.81', acs: 191, k: 47, d: 51, a: 14, diff: -4, kast: '63%', adr: 126, fkFd: '11/10' }
+              ]
+            },
+            {
+              name: 'G2 Esports (0–3 준우승)',
+              isWinner: false,
+              players: [
+                { player: 'trent', rating: '1.18', acs: 244, k: 59, d: 49, a: 15, diff: 10, kast: '69%', adr: 165, fkFd: '4/5' },
+                { player: 'kiNgg', rating: '1.00', acs: 206, k: 50, d: 53, a: 17, diff: -3, kast: '69%', adr: 133, fkFd: '7/9' },
+                { player: 'HYUNMIN', rating: '0.88', acs: 194, k: 49, d: 57, a: 15, diff: -8, kast: '77%', adr: 127, fkFd: '8/4' },
+                { player: 'leaf', rating: '0.68', acs: 139, k: 31, d: 51, a: 20, diff: -20, kast: '59%', adr: 101, fkFd: '4/12' },
+                { player: 'Sato', rating: '0.64', acs: 145, k: 36, d: 57, a: 18, diff: -21, kast: '63%', adr: 89, fkFd: '6/11' }
+              ]
+            }
+          ]
+        }
       },
       'ev-2026-radiant': {
         vlrUrl: 'https://www.vlr.gg/event/3251/radiant-international-invitational-2026',
@@ -2858,7 +2875,7 @@
       { player: 'lucas', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 180, kd: 0.81, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' }
     ];
 
-    const DATA_VERSION = '2026.12.14-v36';
+    const DATA_VERSION = '2026.12.14-v37';
     let state = {
       players: [],
       transfers: [],
@@ -5032,11 +5049,64 @@
 
       const liveBarHtml = renderLiveStreamBar(info.liveSchedule, false);
 
+      const finalStatsHtml = info.finalStats && Array.isArray(info.finalStats.teams)
+        ? `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${escapeHtml(info.finalStats.title || '결승전 통합 선수 스탯')}</h4>
+              <span class="text-[11px] text-slate-500">VLR.gg 공식 집계</span>
+            </div>
+            ${info.finalStats.teams.map(team => `
+              <div class="rounded-xl bg-val-bg border ${team.isWinner ? 'border-amber-400/35' : 'border-val-border'} overflow-hidden">
+                <div class="px-3.5 py-2 ${team.isWinner ? 'bg-amber-500/10 text-amber-300' : 'bg-val-card/80 text-slate-200'} border-b border-val-border text-xs font-black">
+                  ${escapeHtml(team.name)}
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-xs text-left">
+                    <thead class="text-[10px] uppercase tracking-wider text-slate-400 border-b border-val-border/70">
+                      <tr>
+                        <th class="px-3 py-2">선수</th>
+                        <th class="px-2 py-2 text-right">R2.0</th>
+                        <th class="px-2 py-2 text-right">ACS</th>
+                        <th class="px-2 py-2 text-right">K / D / A</th>
+                        <th class="px-2 py-2 text-right">+/-</th>
+                        <th class="px-2 py-2 text-right">KAST</th>
+                        <th class="px-2 py-2 text-right">ADR</th>
+                        <th class="px-3 py-2 text-right">FK/FD</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-val-border/50 font-mono">
+                      ${team.players.map(p => {
+                        const diffStr = p.diff > 0 ? '+' + p.diff : String(p.diff);
+                        const diffCls = p.diff > 0 ? 'text-emerald-400 font-bold' : (p.diff < 0 ? 'text-rose-400 font-bold' : 'text-slate-300');
+                        return `
+                          <tr class="hover:bg-val-card/40">
+                            <td class="px-3 py-2 font-sans font-bold text-white whitespace-nowrap">${escapeHtml(p.player)}</td>
+                            <td class="px-2 py-2 text-right text-slate-200">${escapeHtml(p.rating)}</td>
+                            <td class="px-2 py-2 text-right text-slate-200">${p.acs}</td>
+                            <td class="px-2 py-2 text-right text-slate-200 whitespace-nowrap">${p.k} / ${p.d} / ${p.a}</td>
+                            <td class="px-2 py-2 text-right ${diffCls}">${diffStr}</td>
+                            <td class="px-2 py-2 text-right text-slate-300">${escapeHtml(p.kast)}</td>
+                            <td class="px-2 py-2 text-right text-slate-300">${p.adr}</td>
+                            <td class="px-3 py-2 text-right text-slate-400">${escapeHtml(p.fkFd)}</td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `
+        : '';
+
       document.getElementById('tournamentModalBody').innerHTML = `
         ${summaryBanner}
         ${liveBarHtml}
         ${standingsHtml}
         ${matchesHtml}
+        ${finalStatsHtml}
         ${linksHtml}
       `;
 
