@@ -211,6 +211,9 @@
           <button type="button" data-tab="stats" class="nav-tab px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="activity" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>선수 스탯
           </button>
+          <button type="button" data-tab="maps" class="nav-tab px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="map" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>맵별 메타
+          </button>
           <button type="button" data-tab="analytics" class="nav-tab px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>분석 · 비교
           </button>
@@ -249,6 +252,9 @@
           <button type="button" data-tab="stats" class="nav-tab-mobile px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="activity" class="w-4 h-4"></i>선수 스탯
           </button>
+          <button type="button" data-tab="maps" class="nav-tab-mobile px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left flex items-center gap-2">
+            <i data-lucide="map" class="w-4 h-4"></i>맵별 메타
+          </button>
           <button type="button" data-tab="analytics" class="nav-tab-mobile px-3 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-left flex items-center gap-2">
             <i data-lucide="bar-chart-3" class="w-4 h-4"></i>분석 · 비교
           </button>
@@ -279,6 +285,7 @@
       <button type="button" data-tab="teams" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">팀 로스터</button>
       <button type="button" data-tab="tournaments" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">국제 대회</button>
       <button type="button" data-tab="stats" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">선수 스탯</button>
+      <button type="button" data-tab="maps" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">맵별 메타</button>
       <button type="button" data-tab="analytics" class="nav-tab-mobile shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">분석 · 비교</button>
       <button type="button" data-tab="manage" data-admin-only="1" class="nav-tab-mobile hidden shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold whitespace-nowrap">기록 추가</button>
     </div>
@@ -638,6 +645,83 @@
           <div class="flex flex-wrap items-center justify-between gap-2 text-slate-400">
             <span>출처: <a href="https://www.vlr.gg/stats" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">VLR.gg Event Stats</a> · <a href="https://liquipedia.net/valorant/Main_Page" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Liquipedia VALORANT</a> (미집계 항목은 - 표기)</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: MAP META TOP 10 AGENTS (V26 Act 6 · Patch 13.11) -->
+    <section id="tab-maps" class="tab-panel hidden space-y-5">
+      <!-- Header Banner -->
+      <div class="glass-card rounded-2xl p-5 border border-val-border/80">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-val-red/15 text-val-red border border-val-red/30">V26 Act 6 · Patch 13.11</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-val-teal/15 text-val-teal border border-val-teal/30">현역 7맵 로테이션</span>
+              <span class="text-xs text-slate-400">MetaBot.GG 경쟁전 106,198경기 집계 (2026-12-15 기준)</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white">시즌 현역 맵별 TOP 10 요원 메타</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">승률(55%) · 픽률 로그보정(35%) · KDA(10%)를 조합한 종합 메타 점수로 맵별 상위 10개 요원과 공격/수비 승률을 비교합니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="mapMetaSourceLink" href="https://metabot.gg/en/valorant/map/Abyss/agents" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-val-bg border border-val-border hover:border-val-teal text-xs font-semibold text-slate-200 transition-colors">
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-val-teal"></i>MetaBot 원본 지표
+            </a>
+          </div>
+        </div>
+
+        <!-- 7 Map Selector Grid -->
+        <div id="mapSelectorGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mt-4"></div>
+      </div>
+
+      <!-- Selected Map Summary Card -->
+      <div id="mapMetaSummaryCard" class="glass-card rounded-2xl p-4 sm:p-5 border border-val-border/80"></div>
+
+      <!-- Filters & Sort Bar -->
+      <div class="glass-card rounded-2xl p-3.5 sm:p-4 border border-val-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="mapRoleFilterBar" role="group" aria-label="역할군 필터">
+          <button type="button" data-map-role="ALL" class="map-role-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-val-red text-white">전체 (TOP 10)</button>
+          <button type="button" data-map-role="Duelist" class="map-role-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-val-bg border border-val-border text-slate-300 hover:border-val-red">타격대</button>
+          <button type="button" data-map-role="Initiator" class="map-role-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-val-bg border border-val-border text-slate-300 hover:border-val-red">척후대</button>
+          <button type="button" data-map-role="Controller" class="map-role-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-val-bg border border-val-border text-slate-300 hover:border-val-red">전략가</button>
+          <button type="button" data-map-role="Sentinel" class="map-role-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-val-bg border border-val-border text-slate-300 hover:border-val-red">감시자</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="mapSortSelect" class="text-xs font-semibold text-slate-400 whitespace-nowrap">정렬 기준</label>
+          <select id="mapSortSelect" class="bg-val-bg border border-val-border rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-100 focus:outline-none focus:border-val-teal">
+            <option value="score">종합 메타 점수순</option>
+            <option value="wr">전체 승률순</option>
+            <option value="pr">픽률순</option>
+            <option value="atkWr">공격 승률순</option>
+            <option value="defWr">수비 승률순</option>
+            <option value="kda">KDA순</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Top 10 Table -->
+      <div class="glass-card rounded-2xl border border-val-border/80 overflow-hidden">
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="border-b border-val-border/80 bg-val-bg/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-4 w-14 text-center">순위</th>
+                <th class="py-3 px-4">요원 / 역할군</th>
+                <th class="py-3 px-4">종합 메타 점수</th>
+                <th class="py-3 px-4">픽률 (PR)</th>
+                <th class="py-3 px-4">전체 승률 (WR)</th>
+                <th class="py-3 px-4 text-center">공격 WR</th>
+                <th class="py-3 px-4 text-center">수비 WR</th>
+                <th class="py-3 px-4 text-center">KDA</th>
+                <th class="py-3 px-4 text-right">표본 경기</th>
+              </tr>
+            </thead>
+            <tbody id="mapMetaTableBody" class="divide-y divide-val-border/50 text-sm"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 bg-val-bg/50 border-t border-val-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>산출식: 종합 점수(0~100) = 승률 정규화(44~58%) × 55% + 픽률 로그 보정(0~16%) × 35% + KDA 정규화(1.25~1.90) × 10% · 최소 표본 픽률 1.0% 이상 요원 대상</span>
+          <span class="text-slate-500">티어 기준: S+ (70+) · S (62+) · A (54+) · B (46+) · C (&lt;46)</span>
         </div>
       </div>
     </section>
@@ -2875,7 +2959,7 @@
       { player: 'lucas', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 180, kd: 0.81, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' }
     ];
 
-    const DATA_VERSION = '2026.12.15-v38';
+    const DATA_VERSION = '2026.12.15-v39';
     let state = {
       players: [],
       transfers: [],
@@ -5125,6 +5209,202 @@
       modal.classList.remove('flex');
     }
 
+    // =========================================================================
+    // 4.5 MAP META TOP 10 AGENTS (V26 Act 6 · Patch 13.11)
+    // =========================================================================
+    const MAP_META_DATA = [{"id": "abyss", "name": "Abyss", "nameKo": "어비스", "sites": "2 사이트 · 외곽 낙사 지형", "atkWr": 51.5, "defWr": 48.7, "matches": 14961, "playRate": 14.1, "sourceUrl": "https://metabot.gg/en/valorant/map/Abyss/agents", "top10": [{"name": "Sova", "nameKo": "소바", "role": "Initiator", "roleKo": "척후대", "wr": 52.0, "pr": 15.3, "atkWr": 52.0, "defWr": 49.0, "kda": 1.53, "matches": 2289, "score": 70.2, "tier": "S+", "rank": 1}, {"name": "Clove", "nameKo": "클로브", "role": "Controller", "roleKo": "전략가", "wr": 51.5, "pr": 12.9, "atkWr": 51.6, "defWr": 49.5, "kda": 1.44, "matches": 1930, "score": 64.9, "tier": "S", "rank": 2}, {"name": "Jett", "nameKo": "제트", "role": "Duelist", "roleKo": "타격대", "wr": 51.6, "pr": 13.2, "atkWr": 51.5, "defWr": 49.1, "kda": 1.35, "matches": 1981, "score": 64.2, "tier": "S", "rank": 3}, {"name": "Vyse", "nameKo": "바이스", "role": "Sentinel", "roleKo": "감시자", "wr": 56.8, "pr": 1.2, "atkWr": 52.6, "defWr": 51.1, "kda": 1.51, "matches": 183, "score": 64.0, "tier": "S", "rank": 4}, {"name": "Chamber", "nameKo": "체임버", "role": "Sentinel", "roleKo": "감시자", "wr": 51.1, "pr": 13.9, "atkWr": 51.7, "defWr": 48.8, "kda": 1.4, "matches": 2086, "score": 63.6, "tier": "S", "rank": 5}, {"name": "Astra", "nameKo": "아스트라", "role": "Controller", "roleKo": "전략가", "wr": 49.9, "pr": 2.9, "atkWr": 51.7, "defWr": 48.5, "kda": 1.74, "matches": 433, "score": 47.5, "tier": "B", "rank": 6}, {"name": "Waylay", "nameKo": "웨이레이", "role": "Duelist", "roleKo": "타격대", "wr": 49.4, "pr": 4.8, "atkWr": 51.6, "defWr": 48.6, "kda": 1.37, "matches": 720, "score": 44.8, "tier": "C", "rank": 7}, {"name": "Hush", "nameKo": "허쉬", "role": "Duelist", "roleKo": "타격대", "wr": 47.8, "pr": 9.0, "atkWr": 51.6, "defWr": 47.7, "kda": 1.33, "matches": 1348, "score": 44.6, "tier": "C", "rank": 8}, {"name": "Reyna", "nameKo": "레이나", "role": "Duelist", "roleKo": "타격대", "wr": 48.2, "pr": 5.7, "atkWr": 50.8, "defWr": 48.3, "kda": 1.42, "matches": 851, "score": 42.6, "tier": "C", "rank": 9}, {"name": "Omen", "nameKo": "오멘", "role": "Controller", "roleKo": "전략가", "wr": 49.1, "pr": 2.2, "atkWr": 51.8, "defWr": 47.1, "kda": 1.59, "matches": 336, "score": 39.6, "tier": "C", "rank": 10}]}, {"id": "bind", "name": "Bind", "nameKo": "바인드", "sites": "2 사이트 · 양방향 텔레포터 2개", "atkWr": 47.3, "defWr": 53.3, "matches": 15210, "playRate": 14.4, "sourceUrl": "https://metabot.gg/en/valorant/map/Bind/agents", "top10": [{"name": "Brimstone", "nameKo": "브림스톤", "role": "Controller", "roleKo": "전략가", "wr": 54.7, "pr": 3.4, "atkWr": 48.4, "defWr": 54.1, "kda": 1.88, "matches": 517, "score": 70.0, "tier": "S+", "rank": 1}, {"name": "Clove", "nameKo": "클로브", "role": "Controller", "roleKo": "전략가", "wr": 51.6, "pr": 14.5, "atkWr": 47.3, "defWr": 54.0, "kda": 1.5, "matches": 2206, "score": 67.6, "tier": "S", "rank": 2}, {"name": "Fade", "nameKo": "페이드", "role": "Initiator", "roleKo": "척후대", "wr": 53.2, "pr": 6.4, "atkWr": 46.9, "defWr": 55.0, "kda": 1.48, "matches": 971, "score": 64.4, "tier": "S", "rank": 3}, {"name": "Yoru", "nameKo": "요루", "role": "Duelist", "roleKo": "타격대", "wr": 53.6, "pr": 3.8, "atkWr": 47.4, "defWr": 53.9, "kda": 1.44, "matches": 575, "score": 60.0, "tier": "A", "rank": 4}, {"name": "Neon", "nameKo": "네온", "role": "Duelist", "roleKo": "타격대", "wr": 53.3, "pr": 4.0, "atkWr": 49.2, "defWr": 54.0, "kda": 1.39, "matches": 606, "score": 58.6, "tier": "A", "rank": 5}, {"name": "Raze", "nameKo": "레이즈", "role": "Duelist", "roleKo": "타격대", "wr": 51.3, "pr": 7.9, "atkWr": 47.3, "defWr": 53.7, "kda": 1.44, "matches": 1196, "score": 58.6, "tier": "A", "rank": 6}, {"name": "Cypher", "nameKo": "사이퍼", "role": "Sentinel", "roleKo": "감시자", "wr": 52.8, "pr": 3.2, "atkWr": 48.4, "defWr": 53.3, "kda": 1.44, "matches": 485, "score": 55.2, "tier": "A", "rank": 7}, {"name": "Chamber", "nameKo": "체임버", "role": "Sentinel", "roleKo": "감시자", "wr": 49.0, "pr": 12.5, "atkWr": 47.1, "defWr": 52.6, "kda": 1.37, "matches": 1901, "score": 53.6, "tier": "B", "rank": 8}, {"name": "Reyna", "nameKo": "레이나", "role": "Duelist", "roleKo": "타격대", "wr": 50.7, "pr": 5.5, "atkWr": 48.1, "defWr": 52.7, "kda": 1.48, "matches": 830, "score": 53.0, "tier": "B", "rank": 9}, {"name": "Skye", "nameKo": "스카이", "role": "Initiator", "roleKo": "척후대", "wr": 49.3, "pr": 8.4, "atkWr": 47.3, "defWr": 53.1, "kda": 1.47, "matches": 1279, "score": 51.9, "tier": "B", "rank": 10}]}, {"id": "corrode", "name": "Corrode", "nameKo": "코로드", "sites": "2 사이트 · 리워크 공수 밸런스형", "atkWr": 50.0, "defWr": 50.3, "matches": 15295, "playRate": 14.4, "sourceUrl": "https://metabot.gg/en/valorant/map/Corrode/agents", "top10": [{"name": "Clove", "nameKo": "클로브", "role": "Controller", "roleKo": "전략가", "wr": 52.3, "pr": 15.2, "atkWr": 50.8, "defWr": 51.3, "kda": 1.52, "matches": 2330, "score": 71.2, "tier": "S+", "rank": 1}, {"name": "Neon", "nameKo": "네온", "role": "Duelist", "roleKo": "타격대", "wr": 54.8, "pr": 6.5, "atkWr": 51.6, "defWr": 51.0, "kda": 1.4, "matches": 993, "score": 69.6, "tier": "S", "rank": 2}, {"name": "Fade", "nameKo": "페이드", "role": "Initiator", "roleKo": "척후대", "wr": 51.4, "pr": 14.3, "atkWr": 50.2, "defWr": 50.9, "kda": 1.54, "matches": 2193, "score": 67.2, "tier": "S", "rank": 3}, {"name": "Vyse", "nameKo": "바이스", "role": "Sentinel", "roleKo": "감시자", "wr": 52.4, "pr": 3.7, "atkWr": 50.4, "defWr": 51.3, "kda": 1.46, "matches": 563, "score": 55.3, "tier": "A", "rank": 4}, {"name": "Hush", "nameKo": "허쉬", "role": "Duelist", "roleKo": "타격대", "wr": 49.3, "pr": 9.6, "atkWr": 49.4, "defWr": 50.8, "kda": 1.37, "matches": 1467, "score": 51.8, "tier": "B", "rank": 5}, {"name": "Waylay", "nameKo": "웨이레이", "role": "Duelist", "roleKo": "타격대", "wr": 50.7, "pr": 5.6, "atkWr": 50.3, "defWr": 50.0, "kda": 1.36, "matches": 852, "score": 51.3, "tier": "B", "rank": 6}, {"name": "Chamber", "nameKo": "체임버", "role": "Sentinel", "roleKo": "감시자", "wr": 47.7, "pr": 11.4, "atkWr": 49.9, "defWr": 49.0, "kda": 1.41, "matches": 1740, "score": 48.1, "tier": "B", "rank": 7}, {"name": "Yoru", "nameKo": "요루", "role": "Duelist", "roleKo": "타격대", "wr": 51.0, "pr": 2.8, "atkWr": 49.8, "defWr": 49.9, "kda": 1.4, "matches": 429, "score": 46.3, "tier": "B", "rank": 8}, {"name": "Reyna", "nameKo": "레이나", "role": "Duelist", "roleKo": "타격대", "wr": 48.9, "pr": 5.8, "atkWr": 49.2, "defWr": 50.2, "kda": 1.46, "matches": 893, "score": 46.2, "tier": "B", "rank": 9}, {"name": "Sage", "nameKo": "세이지", "role": "Sentinel", "roleKo": "감시자", "wr": 50.4, "pr": 1.7, "atkWr": 50.8, "defWr": 49.6, "kda": 1.5, "matches": 260, "score": 41.3, "tier": "C", "rank": 10}]}, {"id": "haven", "name": "Haven", "nameKo": "헤이븐", "sites": "3 사이트 · 빠른 로테이션 구조", "atkWr": 49.4, "defWr": 51.3, "matches": 15035, "playRate": 14.2, "sourceUrl": "https://metabot.gg/en/valorant/map/Haven/agents", "top10": [{"name": "Sova", "nameKo": "소바", "role": "Initiator", "roleKo": "척후대", "wr": 51.1, "pr": 15.7, "atkWr": 49.9, "defWr": 51.3, "kda": 1.53, "matches": 2368, "score": 67.0, "tier": "S", "rank": 1}, {"name": "Cypher", "nameKo": "사이퍼", "role": "Sentinel", "roleKo": "감시자", "wr": 54.1, "pr": 5.9, "atkWr": 50.3, "defWr": 52.0, "kda": 1.45, "matches": 882, "score": 66.6, "tier": "S", "rank": 2}, {"name": "Clove", "nameKo": "클로브", "role": "Controller", "roleKo": "전략가", "wr": 50.7, "pr": 15.7, "atkWr": 49.4, "defWr": 51.5, "kda": 1.51, "matches": 2355, "score": 65.1, "tier": "S", "rank": 3}, {"name": "Jett", "nameKo": "제트", "role": "Duelist", "roleKo": "타격대", "wr": 51.4, "pr": 12.3, "atkWr": 49.2, "defWr": 51.7, "kda": 1.38, "matches": 1846, "score": 63.0, "tier": "S", "rank": 4}, {"name": "Phoenix", "nameKo": "피닉스", "role": "Duelist", "roleKo": "타격대", "wr": 51.1, "pr": 6.5, "atkWr": 49.3, "defWr": 51.4, "kda": 1.56, "matches": 971, "score": 57.6, "tier": "A", "rank": 5}, {"name": "Waylay", "nameKo": "웨이레이", "role": "Duelist", "roleKo": "타격대", "wr": 55.9, "pr": 1.1, "atkWr": 50.7, "defWr": 53.5, "kda": 1.31, "matches": 161, "score": 56.8, "tier": "A", "rank": 6}, {"name": "Neon", "nameKo": "네온", "role": "Duelist", "roleKo": "타격대", "wr": 51.1, "pr": 7.4, "atkWr": 49.5, "defWr": 51.6, "kda": 1.41, "matches": 1117, "score": 56.6, "tier": "A", "rank": 7}, {"name": "Chamber", "nameKo": "체임버", "role": "Sentinel", "roleKo": "감시자", "wr": 50.4, "pr": 9.0, "atkWr": 49.2, "defWr": 51.8, "kda": 1.39, "matches": 1356, "score": 55.7, "tier": "A", "rank": 8}, {"name": "Yoru", "nameKo": "요루", "role": "Duelist", "roleKo": "타격대", "wr": 53.4, "pr": 2.0, "atkWr": 49.6, "defWr": 51.6, "kda": 1.43, "matches": 307, "score": 53.3, "tier": "B", "rank": 9}, {"name": "Hush", "nameKo": "허쉬", "role": "Duelist", "roleKo": "타격대", "wr": 50.0, "pr": 7.5, "atkWr": 48.5, "defWr": 51.2, "kda": 1.36, "matches": 1134, "score": 51.7, "tier": "B", "rank": 10}]}, {"id": "lotus", "name": "Lotus", "nameKo": "로터스", "sites": "3 사이트 · 회전형 돌문 & 파괴 벽", "atkWr": 50.6, "defWr": 49.9, "matches": 15238, "playRate": 14.2, "sourceUrl": "https://metabot.gg/en/valorant/map/Lotus/agents", "top10": [{"name": "Clove", "nameKo": "클로브", "role": "Controller", "roleKo": "전략가", "wr": 52.7, "pr": 14.7, "atkWr": 50.9, "defWr": 51.2, "kda": 1.53, "matches": 2247, "score": 72.5, "tier": "S+", "rank": 1}, {"name": "Fade", "nameKo": "페이드", "role": "Initiator", "roleKo": "척후대", "wr": 51.5, "pr": 14.3, "atkWr": 50.9, "defWr": 49.8, "kda": 1.56, "matches": 2179, "score": 67.9, "tier": "S", "rank": 2}, {"name": "Chamber", "nameKo": "체임버", "role": "Sentinel", "roleKo": "감시자", "wr": 50.5, "pr": 13.6, "atkWr": 50.9, "defWr": 49.6, "kda": 1.39, "matches": 2070, "score": 60.8, "tier": "A", "rank": 3}, {"name": "Neon", "nameKo": "네온", "role": "Duelist", "roleKo": "타격대", "wr": 51.8, "pr": 8.5, "atkWr": 51.0, "defWr": 50.0, "kda": 1.38, "matches": 1298, "score": 60.5, "tier": "A", "rank": 4}, {"name": "Raze", "nameKo": "레이즈", "role": "Duelist", "roleKo": "타격대", "wr": 52.1, "pr": 5.3, "atkWr": 51.0, "defWr": 50.4, "kda": 1.45, "matches": 808, "score": 57.6, "tier": "A", "rank": 5}, {"name": "Waylay", "nameKo": "웨이레이", "role": "Duelist", "roleKo": "타격대", "wr": 53.8, "pr": 1.9, "atkWr": 50.7, "defWr": 50.9, "kda": 1.38, "matches": 292, "score": 53.7, "tier": "B", "rank": 6}, {"name": "Hush", "nameKo": "허쉬", "role": "Duelist", "roleKo": "타격대", "wr": 49.2, "pr": 9.5, "atkWr": 50.2, "defWr": 49.1, "kda": 1.36, "matches": 1449, "score": 51.2, "tier": "B", "rank": 7}, {"name": "Cypher", "nameKo": "사이퍼", "role": "Sentinel", "roleKo": "감시자", "wr": 53.6, "pr": 1.2, "atkWr": 52.1, "defWr": 49.3, "kda": 1.45, "matches": 183, "score": 50.5, "tier": "B", "rank": 8}, {"name": "Reyna", "nameKo": "레이나", "role": "Duelist", "roleKo": "타격대", "wr": 49.8, "pr": 5.0, "atkWr": 49.8, "defWr": 50.6, "kda": 1.46, "matches": 769, "score": 48.2, "tier": "B", "rank": 9}, {"name": "Skye", "nameKo": "스카이", "role": "Initiator", "roleKo": "척후대", "wr": 51.9, "pr": 1.1, "atkWr": 52.5, "defWr": 47.2, "kda": 1.51, "matches": 162, "score": 44.2, "tier": "C", "rank": 10}]}, {"id": "summit", "name": "Summit", "nameKo": "서밋", "sites": "2 사이트 · 시즌 최신 맵 (수비 우세)", "atkWr": 48.0, "defWr": 52.5, "matches": 15356, "playRate": 14.5, "sourceUrl": "https://metabot.gg/en/valorant/map/Summit/agents", "top10": [{"name": "Cypher", "nameKo": "사이퍼", "role": "Sentinel", "roleKo": "감시자", "wr": 58.5, "pr": 3.9, "atkWr": 49.2, "defWr": 55.4, "kda": 1.49, "matches": 597, "score": 78.3, "tier": "S+", "rank": 1}, {"name": "Clove", "nameKo": "클로브", "role": "Controller", "roleKo": "전략가", "wr": 51.9, "pr": 15.2, "atkWr": 48.8, "defWr": 53.0, "kda": 1.5, "matches": 2337, "score": 69.3, "tier": "S", "rank": 2}, {"name": "Neon", "nameKo": "네온", "role": "Duelist", "roleKo": "타격대", "wr": 52.0, "pr": 8.0, "atkWr": 48.8, "defWr": 53.0, "kda": 1.39, "matches": 1225, "score": 60.7, "tier": "A", "rank": 3}, {"name": "Jett", "nameKo": "제트", "role": "Duelist", "roleKo": "타격대", "wr": 51.4, "pr": 8.6, "atkWr": 48.8, "defWr": 51.8, "kda": 1.34, "matches": 1319, "score": 58.4, "tier": "A", "rank": 4}, {"name": "Phoenix", "nameKo": "피닉스", "role": "Duelist", "roleKo": "타격대", "wr": 52.2, "pr": 4.2, "atkWr": 48.5, "defWr": 53.1, "kda": 1.52, "matches": 645, "score": 56.7, "tier": "A", "rank": 5}, {"name": "Fade", "nameKo": "페이드", "role": "Initiator", "roleKo": "척후대", "wr": 48.9, "pr": 13.4, "atkWr": 48.0, "defWr": 52.4, "kda": 1.51, "matches": 2051, "score": 56.2, "tier": "A", "rank": 6}, {"name": "Chamber", "nameKo": "체임버", "role": "Sentinel", "roleKo": "감시자", "wr": 48.7, "pr": 12.3, "atkWr": 47.6, "defWr": 52.5, "kda": 1.39, "matches": 1885, "score": 52.6, "tier": "B", "rank": 7}, {"name": "Hush", "nameKo": "허쉬", "role": "Duelist", "roleKo": "타격대", "wr": 49.2, "pr": 9.2, "atkWr": 47.1, "defWr": 52.7, "kda": 1.34, "matches": 1419, "score": 50.5, "tier": "B", "rank": 8}, {"name": "Waylay", "nameKo": "웨이레이", "role": "Duelist", "roleKo": "타격대", "wr": 51.7, "pr": 2.5, "atkWr": 47.7, "defWr": 53.4, "kda": 1.36, "matches": 389, "score": 47.4, "tier": "B", "rank": 9}, {"name": "Sova", "nameKo": "소바", "role": "Initiator", "roleKo": "척후대", "wr": 51.5, "pr": 1.9, "atkWr": 48.1, "defWr": 53.2, "kda": 1.53, "matches": 297, "score": 46.9, "tier": "B", "rank": 10}]}, {"id": "sunset", "name": "Sunset", "nameKo": "선셋", "sites": "2 사이트 · 미드 주도권 중심", "atkWr": 48.9, "defWr": 51.9, "matches": 15103, "playRate": 14.2, "sourceUrl": "https://metabot.gg/en/valorant/map/Sunset/agents", "top10": [{"name": "Cypher", "nameKo": "사이퍼", "role": "Sentinel", "roleKo": "감시자", "wr": 56.0, "pr": 4.6, "atkWr": 50.7, "defWr": 53.6, "kda": 1.47, "matches": 693, "score": 71.8, "tier": "S+", "rank": 1}, {"name": "Clove", "nameKo": "클로브", "role": "Controller", "roleKo": "전략가", "wr": 51.9, "pr": 15.2, "atkWr": 48.8, "defWr": 52.3, "kda": 1.46, "matches": 2293, "score": 68.7, "tier": "S", "rank": 2}, {"name": "Sova", "nameKo": "소바", "role": "Initiator", "roleKo": "척후대", "wr": 51.8, "pr": 12.9, "atkWr": 49.7, "defWr": 52.4, "kda": 1.53, "matches": 1941, "score": 67.5, "tier": "S", "rank": 3}, {"name": "Neon", "nameKo": "네온", "role": "Duelist", "roleKo": "타격대", "wr": 53.0, "pr": 9.7, "atkWr": 49.4, "defWr": 52.3, "kda": 1.36, "matches": 1458, "score": 66.3, "tier": "S", "rank": 4}, {"name": "Jett", "nameKo": "제트", "role": "Duelist", "roleKo": "타격대", "wr": 52.0, "pr": 7.7, "atkWr": 48.5, "defWr": 52.1, "kda": 1.37, "matches": 1170, "score": 60.0, "tier": "A", "rank": 5}, {"name": "Phoenix", "nameKo": "피닉스", "role": "Duelist", "roleKo": "타격대", "wr": 52.0, "pr": 4.4, "atkWr": 50.3, "defWr": 51.3, "kda": 1.5, "matches": 671, "score": 56.1, "tier": "A", "rank": 6}, {"name": "Hush", "nameKo": "허쉬", "role": "Duelist", "roleKo": "타격대", "wr": 50.3, "pr": 8.5, "atkWr": 48.0, "defWr": 51.7, "kda": 1.37, "matches": 1277, "score": 54.4, "tier": "A", "rank": 7}, {"name": "Chamber", "nameKo": "체임버", "role": "Sentinel", "roleKo": "감시자", "wr": 48.5, "pr": 12.1, "atkWr": 48.4, "defWr": 51.2, "kda": 1.4, "matches": 1820, "score": 51.8, "tier": "B", "rank": 8}, {"name": "Fade", "nameKo": "페이드", "role": "Initiator", "roleKo": "척후대", "wr": 50.7, "pr": 2.9, "atkWr": 50.8, "defWr": 51.0, "kda": 1.48, "matches": 434, "score": 46.7, "tier": "B", "rank": 9}, {"name": "Yoru", "nameKo": "요루", "role": "Duelist", "roleKo": "타격대", "wr": 51.1, "pr": 1.9, "atkWr": 47.7, "defWr": 53.0, "kda": 1.42, "matches": 284, "score": 43.7, "tier": "C", "rank": 10}]}];
+
+    const mapMetaState = {
+      selectedMapId: 'abyss',
+      roleFilter: 'ALL',
+      sortBy: 'score'
+    };
+
+    function getMapRoleBadgeClass(role) {
+      switch (role) {
+        case 'Duelist': return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+        case 'Initiator': return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+        case 'Controller': return 'bg-violet-500/15 text-violet-300 border-violet-500/30';
+        case 'Sentinel': return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        default: return 'bg-slate-700/40 text-slate-300 border-slate-600/40';
+      }
+    }
+
+    function getMetaTierBadgeClass(tier) {
+      switch (tier) {
+        case 'S+': return 'bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-sm';
+        case 'S': return 'bg-val-red/20 text-val-red border border-val-red/40';
+        case 'A': return 'bg-val-teal/20 text-val-teal border border-val-teal/40';
+        case 'B': return 'bg-sky-500/20 text-sky-300 border border-sky-500/40';
+        default: return 'bg-slate-700/50 text-slate-300 border border-slate-600/50';
+      }
+    }
+
+    function renderMapsMeta() {
+      const selectorEl = document.getElementById('mapSelectorGrid');
+      const summaryEl = document.getElementById('mapMetaSummaryCard');
+      const tbodyEl = document.getElementById('mapMetaTableBody');
+      const srcLinkEl = document.getElementById('mapMetaSourceLink');
+      if (!selectorEl || !summaryEl || !tbodyEl) return;
+
+      const currentMap = MAP_META_DATA.find(m => m.id === mapMetaState.selectedMapId) || MAP_META_DATA[0];
+      if (srcLinkEl) srcLinkEl.href = currentMap.sourceUrl;
+
+      // Render 7 map selector pills
+      selectorEl.innerHTML = MAP_META_DATA.map(m => {
+        const active = m.id === currentMap.id;
+        const sideTag = m.atkWr > m.defWr + 0.5 ? '공격 우세' : (m.defWr > m.atkWr + 0.5 ? '수비 우세' : '공수 균형');
+        const sideColor = m.atkWr > m.defWr + 0.5 ? 'text-rose-300' : (m.defWr > m.atkWr + 0.5 ? 'text-val-teal' : 'text-amber-300');
+        return `
+          <button type="button" data-map-select="${m.id}" class="text-left p-2.5 rounded-xl border transition-all ${active ? 'bg-val-red/15 border-val-red shadow-lg shadow-val-red/10' : 'bg-val-bg/70 border-val-border/80 hover:border-slate-500'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-black text-sm ${active ? 'text-white' : 'text-slate-200'}">${m.nameKo}</span>
+              <span class="text-[10px] font-bold ${sideColor}">${sideTag}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 font-semibold">${m.name}</div>
+            <div class="mt-1.5 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+              <span>공 ${m.atkWr.toFixed(1)}%</span>
+              <span>수 ${m.defWr.toFixed(1)}%</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      selectorEl.querySelectorAll('[data-map-select]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mapMetaState.selectedMapId = btn.dataset.mapSelect;
+          renderMapsMeta();
+        });
+      });
+
+      // Render summary banner
+      const top1 = currentMap.top10[0];
+      const topWr = [...currentMap.top10].sort((a, b) => b.wr - a.wr)[0];
+      const topPr = [...currentMap.top10].sort((a, b) => b.pr - a.pr)[0];
+      const totalSplit = currentMap.atkWr + currentMap.defWr;
+      const atkPct = ((currentMap.atkWr / totalSplit) * 100).toFixed(1);
+      const defPct = (100 - parseFloat(atkPct)).toFixed(1);
+
+      summaryEl.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-5">
+            <div class="flex items-center gap-2.5">
+              <h3 class="text-2xl font-black text-white">${currentMap.nameKo}</h3>
+              <span class="text-sm font-bold text-slate-400 uppercase tracking-wider">${currentMap.name}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-val-bg border border-val-border text-slate-300">${currentMap.matches.toLocaleString()}경기</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">${currentMap.sites} · 플레이 비율 ${currentMap.playRate.toFixed(1)}%</p>
+            <div class="mt-3">
+              <div class="flex justify-between text-[11px] font-bold mb-1">
+                <span class="text-rose-300">공격 라운드 승률 ${currentMap.atkWr.toFixed(1)}%</span>
+                <span class="text-val-teal">수비 라운드 승률 ${currentMap.defWr.toFixed(1)}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-val-bg border border-val-border/60">
+                <div class="bg-gradient-to-r from-rose-500 to-rose-400 h-full" style="width:${atkPct}%"></div>
+                <div class="bg-gradient-to-r from-teal-400 to-val-teal h-full" style="width:${defPct}%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-val-bg/80 border border-val-border/80">
+              <div class="text-[11px] font-semibold text-slate-400">종합 메타 1위</div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-base font-black text-white">${top1.nameKo}</span>
+                <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${getMetaTierBadgeClass(top1.tier)}">${top1.tier}</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 font-mono">점수 ${top1.score.toFixed(1)} · WR ${top1.wr.toFixed(1)}% · PR ${top1.pr.toFixed(1)}%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-val-bg/80 border border-val-border/80">
+              <div class="text-[11px] font-semibold text-slate-400">최고 승률 요원</div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-base font-black text-emerald-300">${topWr.nameKo}</span>
+                <span class="text-[11px] text-slate-400">${topWr.roleKo}</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 font-mono">승률 ${topWr.wr.toFixed(1)}% · 픽률 ${topWr.pr.toFixed(1)}%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-val-bg/80 border border-val-border/80">
+              <div class="text-[11px] font-semibold text-slate-400">최다 픽률 요원</div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-base font-black text-val-teal">${topPr.nameKo}</span>
+                <span class="text-[11px] text-slate-400">${topPr.roleKo}</span>
+              </div>
+              <div class="text-[11px] text-slate-300 mt-0.5 font-mono">픽률 ${topPr.pr.toFixed(1)}% · 승률 ${topPr.wr.toFixed(1)}%</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Filter & sort Top 10 rows
+      let rows = [...currentMap.top10];
+      if (mapMetaState.roleFilter !== 'ALL') {
+        rows = rows.filter(a => a.role === mapMetaState.roleFilter);
+      }
+      const sortKey = mapMetaState.sortBy;
+      rows.sort((a, b) => (b[sortKey] - a[sortKey]) || (b.score - a.score));
+
+      if (rows.length === 0) {
+        tbodyEl.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-400 text-sm">선택한 역할군에 해당하는 TOP 10 요원이 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbodyEl.innerHTML = rows.map((a, idx) => {
+        const displayRank = mapMetaState.roleFilter === 'ALL' && sortKey === 'score' ? a.rank : (idx + 1);
+        const rankBadge = displayRank === 1
+          ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
+          : displayRank === 2
+            ? 'bg-slate-300/20 text-slate-200 border border-slate-300/40'
+            : displayRank === 3
+              ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40'
+              : 'bg-val-bg text-slate-400 border border-val-border/60';
+        const wrColor = a.wr >= 53 ? 'text-emerald-300' : (a.wr >= 50.5 ? 'text-val-teal' : (a.wr >= 49.5 ? 'text-slate-200' : 'text-rose-300'));
+        const prPct = Math.min(100, (a.pr / 16) * 100).toFixed(0);
+        const wrPct = Math.max(8, Math.min(100, ((a.wr - 44) / 15) * 100)).toFixed(0);
+        return `
+          <tr class="hover:bg-val-surface/60 transition-colors">
+            <td class="py-3 px-4 text-center">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-black ${rankBadge}">${displayRank}</span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2.5">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-white">${a.nameKo}</span>
+                    <span class="text-xs text-slate-400">${a.name}</span>
+                  </div>
+                  <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold border ${getMapRoleBadgeClass(a.role)}">${a.roleKo}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-black ${getMetaTierBadgeClass(a.tier)}">${a.tier}</span>
+                <span class="font-mono font-black text-white">${a.score.toFixed(1)}</span>
+              </div>
+              <div class="w-24 h-1.5 bg-val-bg rounded-full overflow-hidden mt-1.5 border border-val-border/50">
+                <div class="h-full bg-gradient-to-r from-val-red to-amber-400" style="width:${Math.min(100, a.score)}%"></div>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-mono font-bold text-sky-300">${a.pr.toFixed(1)}%</div>
+              <div class="w-20 h-1.5 bg-val-bg rounded-full overflow-hidden mt-1.5 border border-val-border/50">
+                <div class="h-full bg-sky-400" style="width:${prPct}%"></div>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-mono font-bold ${wrColor}">${a.wr.toFixed(1)}%</div>
+              <div class="w-20 h-1.5 bg-val-bg rounded-full overflow-hidden mt-1.5 border border-val-border/50">
+                <div class="h-full bg-val-teal" style="width:${wrPct}%"></div>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-center font-mono text-xs ${a.atkWr >= 50 ? 'text-rose-300 font-bold' : 'text-slate-300'}">${a.atkWr.toFixed(1)}%</td>
+            <td class="py-3 px-4 text-center font-mono text-xs ${a.defWr >= 51 ? 'text-val-teal font-bold' : 'text-slate-300'}">${a.defWr.toFixed(1)}%</td>
+            <td class="py-3 px-4 text-center font-mono text-xs font-bold text-slate-200">${a.kda.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right font-mono text-xs text-slate-400">${a.matches.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function switchTab(tabName) {
       if (tabName === 'manage' && !isAdminMode()) {
         tabName = 'feed';
@@ -5164,6 +5444,8 @@
         renderTournaments();
       } else if (tabName === 'stats') {
         renderStatsTable();
+      } else if (tabName === 'maps') {
+        renderMapsMeta();
       } else if (tabName === 'feed') {
         renderTransferFeed();
       }
@@ -5176,6 +5458,7 @@
       renderPlayersGrid();
       renderTeamsGrid();
       renderTournaments();
+      renderMapsMeta();
       runDataIntegrityAudit();
       if (state.activeTab === 'analytics') renderAnalyticsCharts();
       if (window.lucide) lucide.createIcons();
@@ -5802,7 +6085,27 @@
 
       // URL Hash initial routing (#feed, #players, #teams, #tournaments, #analytics, #manage)
       const initialHash = (window.location.hash || '').replace('#', '');
-      if (['feed', 'players', 'teams', 'tournaments', 'stats', 'analytics', 'manage'].includes(initialHash)) {
+      document.querySelectorAll('.map-role-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mapMetaState.roleFilter = btn.dataset.mapRole;
+          document.querySelectorAll('.map-role-pill').forEach(b => {
+            const on = b.dataset.mapRole === mapMetaState.roleFilter;
+            b.className = on
+              ? 'map-role-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-val-red text-white'
+              : 'map-role-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-val-bg border border-val-border text-slate-300 hover:border-val-red';
+          });
+          renderMapsMeta();
+        });
+      });
+      const mapSortEl = document.getElementById('mapSortSelect');
+      if (mapSortEl) {
+        mapSortEl.addEventListener('change', () => {
+          mapMetaState.sortBy = mapSortEl.value;
+          renderMapsMeta();
+        });
+      }
+
+      if (['feed', 'players', 'teams', 'tournaments', 'stats', 'maps', 'analytics', 'manage'].includes(initialHash)) {
         switchTab(initialHash);
       }
 
