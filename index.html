@@ -1382,11 +1382,11 @@
         country: 'RU',
         flag: '🇷🇺',
         league: 'EMEA',
-        currentTeam: 'Team Liquid (Inactive)',
-        status: 'Inactive',
+        currentTeam: 'Team Liquid',
+        status: 'Active',
         role: 'Sentinel / IGL',
         winnings: '$198,004',
-        highlight: '마스터스 베를린 2021 우승, Team Liquid 4년 활약 후 2026년 10월 비활성 전환',
+        highlight: '마스터스 베를린 2021 우승 · 2026년 12월 16일 Team Liquid 2027 주전 IGL 복귀 확정',
         photo: 'https://cdn.oneesports.gg/wp-content/uploads/2021/12/Valorant_ValorantChamipions2021_GambitEsports_nAts_Viper_agent.jpg',
         photos: ['https://cdn.oneesports.gg/wp-content/uploads/2021/12/Valorant_ValorantChamipions2021_GambitEsports_nAts_Viper_agent.jpg', 'https://owcdn.net/img/69735612b9b30.png', 'https://liquipedia.net/commons/images/thumb/f/f1/TL_nAts_at_Valorant_Champions_2026.jpg/600px-TL_nAts_at_Valorant_Champions_2026.jpg'],
         sourceUrl: 'https://liquipedia.net/valorant/NAts',
@@ -1867,11 +1867,53 @@
         photos: ['https://liquipedia.net/commons/images/thumb/9/96/NAOS_xavi8k_at_VCT_Ascension_Pacific_2025.jpg/600px-NAOS_xavi8k_at_VCT_Ascension_Pacific_2025.jpg', 'https://owcdn.net/img/6a1960983a0b5.png'],
         sourceUrl: 'https://www.vlr.gg/player/7754/xavi8k',
         achievements: []
+      },
+      {
+        id: 'kicks',
+        handle: 'Kicks',
+        realName: 'Kimmie Laasner',
+        country: 'EE',
+        flag: '🇪🇪',
+        league: 'EMEA',
+        currentTeam: 'Team Liquid',
+        status: 'Active',
+        role: 'Controller / Flex',
+        winnings: 'VCT EMEA 2026 Stage 2 준우승',
+        highlight: 'Mandatory EMEA 킥오프 본선 진출 기여 후 2026년 12월 16일 Team Liquid 2027 로스터 복귀 영입',
+        photo: '',
+        photos: [],
+        sourceUrl: 'https://liquipedia.net/valorant/Kicks',
+        achievements: [
+          { "year": "2026", "title": "VCT 2027 EMEA Kickoff EU Qualifier 본선 진출", "team": "Mandatory", "tier": "gold" },
+          { "year": "2026", "title": "VCT EMEA 2026 Stage 2 준우승", "team": "Team Liquid", "tier": "silver" }
+        ]
+      },
+      {
+        id: 'kachoww',
+        handle: 'Kachoww',
+        realName: 'Samet Arıcı',
+        country: 'TR',
+        flag: '🇹🇷',
+        league: 'EMEA',
+        currentTeam: 'Team Liquid',
+        status: 'Active',
+        role: 'Duelist',
+        winnings: 'VCT EMEA 2026 Stage 2 4위',
+        highlight: 'Fire Flux Esports 출신 튀르키예 신예 타격대 · 2026년 12월 16일 Team Liquid 2027 주전 합류',
+        photo: '',
+        photos: [],
+        sourceUrl: 'https://liquipedia.net/valorant/Team_Liquid',
+        achievements: [
+          { "year": "2026", "title": "VCT EMEA 2026 Stage 2 4위", "team": "Fire Flux Esports", "tier": "silver" }
+        ]
       }
     ];
 
     const DEFAULT_TRANSFERS = [
       // 2026 Stove League & Recent
+      { id: 'tr-097', date: '2026-12-16', playerId: 'nats', from: 'Team Liquid (Inactive)', to: 'Team Liquid', league: 'EMEA', type: '복귀', note: 'Team Liquid 2027 VCT EMEA 주전 IGL·감시자 복귀 확정 (Liquipedia·Pley.gg 공식 확인)', contractTerm: '2027 시즌~', buyout: '재계약', salary: '비공개' },
+      { id: 'tr-098', date: '2026-12-16', playerId: 'kicks', from: 'Mandatory', to: 'Team Liquid', league: 'EMEA', type: '이적', note: 'Mandatory EMEA 킥오프 본선 진출 기여 후 Team Liquid 2027 주전 복귀 영입', contractTerm: '2027 시즌~', buyout: '비공개', salary: '비공개' },
+      { id: 'tr-099', date: '2026-12-16', playerId: 'kachoww', from: 'Fire Flux Esports', to: 'Team Liquid', league: 'EMEA', type: '이적', note: '튀르키예 신예 타격대 Kachoww, Team Liquid 2027 5인 로스터 합류', contractTerm: '2027 시즌~', buyout: '비공개', salary: '비공개' },
       { id: 'tr-100', date: '2026-12-12', playerId: 'xavi8k', from: 'Global Esports', to: 'Rex Regum Qeon', league: 'Pacific', type: '이적', note: 'RRQ 2027 주전 5인 로스터 완성 및 IGL 합류 (VLR.gg 공식 확인)', contractTerm: '2027 시즌~', buyout: 'FA 영입', salary: '비공개' },
       { id: 'tr-101', date: '2026-12-04', playerId: 'zekken', from: 'MIBR', to: 'NRG', league: 'Americas', type: '이적', note: '2026 스토브리그 아메리카스 초대형 이적' , contractTerm: '2027 시즌~', buyout: '비공개', salary: '비공개' },
       { id: 'tr-102', date: '2026-12-01', playerId: 'zmjjkk', from: 'EDward Gaming', to: 'XLG Esports', league: 'CN', type: '이적', note: '5년 넘게 몸담은 EDG를 떠나 XLG 합류' , contractTerm: '2027 시즌~', buyout: '비공개', salary: '비공개' },
@@ -3237,9 +3279,17 @@
     "website": "https://valorantesports.com/partner-teams",
     "websiteLabel": "VCT 공식",
     "country": "🇳🇱",
-    "status": "진행중",
-    "note": "nAts 비활성 전환 후 kamo·GSR 2인 등록 · 잔여 3인 공식 발표 대기",
+    "status": "확정",
+    "note": "12월 16일 2027 공식 로스터 발표 · nAts(IGL) 현역 복귀 및 Kicks 복귀·Kachoww 영입으로 5인 완성",
     "roster": [
+      {
+        "handle": "nAts",
+        "playerId": "nats",
+        "flag": "🇷🇺",
+        "role": "Sentinel",
+        "roleKo": "감시자",
+        "isIGL": true
+      },
       {
         "handle": "kamo",
         "playerId": null,
@@ -3256,13 +3306,40 @@
         "roleKo": "척후대",
         "isIGL": false,
         "photo": "data:image/jpeg;base64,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"
+      },
+      {
+        "handle": "Kicks",
+        "playerId": "kicks",
+        "flag": "🇪🇪",
+        "role": "Controller",
+        "roleKo": "전략가 / 플렉스",
+        "isIGL": false
+      },
+      {
+        "handle": "Kachoww",
+        "playerId": "kachoww",
+        "flag": "🇹🇷",
+        "role": "Duelist",
+        "roleKo": "타격대",
+        "isIGL": false
       }
     ]
   },
   {
     "id": "th",
     "name": "Team Heretics",
-    "coaches": [],
+    "coaches": [
+      {
+        "handle": "neilzinho",
+        "flag": "🇬🇧",
+        "role": "감독"
+      },
+      {
+        "handle": "weber",
+        "flag": "🇬🇧",
+        "role": "코치"
+      }
+    ],
     "league": "EMEA",
     "website": "https://valorantesports.com/partner-teams",
     "websiteLabel": "VCT 공식",
@@ -4155,6 +4232,72 @@
     ]
   },
   {
+    "id": "9z",
+    "name": "9z Team",
+    "coaches": [
+      {
+        "handle": "phonics",
+        "flag": "🇧🇷",
+        "role": "감독"
+      },
+      {
+        "handle": "Godspeed",
+        "flag": "🇲🇽",
+        "role": "코치"
+      }
+    ],
+    "league": "Americas",
+    "isQualifier": true,
+    "qualifierBadge": "🌎 LATAM 결승 우승",
+    "website": "https://liquipedia.net/valorant/VCT/2027/Americas/Kickoff/Latin_America",
+    "websiteLabel": "대회 정보",
+    "country": "🇦🇷",
+    "status": "확정",
+    "note": "12월 17일(KST) VCT 2027 Americas LATAM 결승에서 Leones를 3:0 제압 · Melser(IGL)·Tacolilla·Dantedeu5·rubkkoide·Siduzord 본선 직행",
+    "roster": [
+      {
+        "handle": "Melser",
+        "playerId": null,
+        "flag": "🇨🇱",
+        "role": "Controller",
+        "roleKo": "전략가",
+        "isIGL": true
+      },
+      {
+        "handle": "Dantedeu5",
+        "playerId": null,
+        "flag": "🇦🇷",
+        "role": "Duelist",
+        "roleKo": "타격대",
+        "isIGL": false
+      },
+      {
+        "handle": "Tacolilla",
+        "playerId": null,
+        "flag": "🇨🇱",
+        "role": "Sentinel",
+        "roleKo": "감시자",
+        "isIGL": false
+      },
+      {
+        "handle": "rubkkoide",
+        "playerId": null,
+        "flag": "🇦🇷",
+        "role": "Initiator",
+        "roleKo": "척후대",
+        "isIGL": false
+      },
+      {
+        "handle": "Siduzord",
+        "playerId": null,
+        "flag": "🇧🇷",
+        "role": "Flex",
+        "roleKo": "플렉스",
+        "isIGL": false
+      }
+    ]
+  },
+  {
     "id": "mandatory",
     "name": "Mandatory",
     "coaches": [
@@ -4176,7 +4319,7 @@
     "websiteLabel": "팀 프로필",
     "country": "🇫🇷",
     "status": "진행중",
-    "note": "12월 5일 VCT 2027 EMEA 유럽 퀄리파이어 우승 · Kicks 퇴단(12/8) 후 5번째 멤버 발표 대기",
+    "note": "12월 5일 VCT 2027 EMEA 유럽 퀄리파이어 우승 · Kicks Team Liquid 이적(12/16 공식) 후 5번째 멤버 발표 대기",
     "roster": [
       {
         "handle": "starxo",
@@ -4357,6 +4500,67 @@
         "roleKo": "감시자",
         "isIGL": false,
         "photo": "data:image/jpeg;base64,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"
+      }
+    ]
+  },
+  {
+    "id": "mixmymiks",
+    "name": "Mix My Miks",
+    "coaches": [
+      {
+        "handle": "Njoy",
+        "flag": "🇩🇰",
+        "role": "감독"
+      }
+    ],
+    "league": "EMEA",
+    "isQualifier": true,
+    "qualifierBadge": "🌍 MENA 퀄리파이어 우승",
+    "website": "https://liquipedia.net/valorant/VCT/2027/EMEA/Kickoff/MENA",
+    "websiteLabel": "대회 정보",
+    "country": "🇫🇷",
+    "status": "확정",
+    "note": "12월 6일 VCT 2027 EMEA MENA 퀄리파이어 우승 · nysHAA(IGL)·ip0TT·Neptunee·Yuta·Tr0mA 본선 직행",
+    "roster": [
+      {
+        "handle": "nysHAA",
+        "playerId": null,
+        "flag": "🇫🇷",
+        "role": "Initiator",
+        "roleKo": "척후대",
+        "isIGL": true
+      },
+      {
+        "handle": "ip0TT",
+        "playerId": null,
+        "flag": "🇹🇷",
+        "role": "Duelist",
+        "roleKo": "타격대",
+        "isIGL": false
+      },
+      {
+        "handle": "Neptunee",
+        "playerId": null,
+        "flag": "🇫🇷",
+        "role": "Sentinel",
+        "roleKo": "감시자 / 플렉스",
+        "isIGL": false
+      },
+      {
+        "handle": "Yuta",
+        "playerId": null,
+        "flag": "🇫🇷",
+        "role": "Controller",
+        "roleKo": "전략가",
+        "isIGL": false
+      },
+      {
+        "handle": "Tr0mA",
+        "playerId": null,
+        "flag": "🇲🇦",
+        "role": "Flex",
+        "roleKo": "플렉스 / 타격대",
+        "isIGL": false
       }
     ]
   },
@@ -4715,7 +4919,7 @@
       { player: 'lucas', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 180, kd: 0.81, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' }
     ];
 
-    const DATA_VERSION = '2026.12.16-v40';
+    const DATA_VERSION = '2026.12.17-v41';
     let state = {
       players: [],
       transfers: [],
