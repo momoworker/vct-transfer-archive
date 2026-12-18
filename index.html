@@ -1906,11 +1906,69 @@
         achievements: [
           { "year": "2026", "title": "VCT EMEA 2026 Stage 2 4위", "team": "Fire Flux Esports", "tier": "silver" }
         ]
+      },
+      {
+        id: 'chloric',
+        handle: 'chloric',
+        realName: 'Caide Heaton',
+        country: 'US',
+        flag: '🇺🇸',
+        league: 'EMEA',
+        currentTeam: 'Team Heretics',
+        status: 'Active',
+        role: 'Controller / IGL',
+        winnings: 'VCT EMEA 신임 IGL',
+        highlight: '2026년 12월 17일 Team Heretics 2027 시즌 신임 IGL로 공식 합류',
+        photo: '',
+        photos: [],
+        sourceUrl: 'https://liquipedia.net/valorant/Chloric',
+        achievements: []
+      },
+      {
+        id: 'hiro',
+        handle: 'hiro',
+        realName: 'Emirhan Kat',
+        country: 'NL',
+        flag: '🇳🇱',
+        league: 'EMEA',
+        currentTeam: 'Team Heretics',
+        status: 'Active',
+        role: 'Sentinel / Flex',
+        winnings: 'VCT EMEA 2024 Stage 2 우승',
+        highlight: '전 Fnatic·Natus Vincere 감시자/플렉스 · 2026년 12월 17일 Team Heretics 공식 영입',
+        photo: '',
+        photos: [],
+        sourceUrl: 'https://liquipedia.net/valorant/Hiro',
+        achievements: [
+          { "year": "2024", "title": "VCT EMEA 2024 Stage 2 우승", "team": "Fnatic", "tier": "gold" }
+        ]
+      },
+      {
+        id: 'jamelinho213',
+        handle: 'Jamelinho213',
+        realName: 'Ryad Bentot',
+        country: 'FR',
+        flag: '🇫🇷',
+        league: 'EMEA',
+        currentTeam: 'Team Heretics',
+        status: 'Active',
+        role: 'Duelist / Flex',
+        winnings: 'VCT Challengers EMEA LCQ 우승',
+        highlight: 'Eintracht Frankfurt 출신 프랑스 17세 신예 · 2026년 12월 17일 Team Heretics 합류',
+        photo: '',
+        photos: [],
+        sourceUrl: 'https://liquipedia.net/valorant/Jamelinho213',
+        achievements: [
+          { "year": "2026", "title": "VALORANT Challengers 2026 EMEA LCQ 우승", "team": "Eintracht Frankfurt", "tier": "gold" }
+        ]
       }
     ];
 
     const DEFAULT_TRANSFERS = [
       // 2026 Stove League & Recent
+      { id: 'tr-094', date: '2026-12-17', playerId: 'chloric', from: 'FA', to: 'Team Heretics', league: 'EMEA', type: '이적', note: 'Team Heretics 2027 시즌 신임 IGL 공식 영입 (Inven Global·Liquipedia 확인)', contractTerm: '2027 시즌~', buyout: 'FA 영입', salary: '비공개' },
+      { id: 'tr-095', date: '2026-12-17', playerId: 'hiro', from: 'Natus Vincere', to: 'Team Heretics', league: 'EMEA', type: '이적', note: '전 Fnatic·NAVI 감시자 hiro, Team Heretics 2027 주전 공식 합류', contractTerm: '2027 시즌~', buyout: 'FA 영입', salary: '비공개' },
+      { id: 'tr-096', date: '2026-12-17', playerId: 'jamelinho213', from: 'Eintracht Frankfurt', to: 'Team Heretics', league: 'EMEA', type: '이적', note: '프랑스 17세 유망주 Jamelinho213, Team Heretics 2027 로스터 합류로 5인 완성', contractTerm: '2027 시즌~', buyout: '비공개', salary: '비공개' },
       { id: 'tr-097', date: '2026-12-16', playerId: 'nats', from: 'Team Liquid (Inactive)', to: 'Team Liquid', league: 'EMEA', type: '복귀', note: 'Team Liquid 2027 VCT EMEA 주전 IGL·감시자 복귀 확정 (Liquipedia·Pley.gg 공식 확인)', contractTerm: '2027 시즌~', buyout: '재계약', salary: '비공개' },
       { id: 'tr-098', date: '2026-12-16', playerId: 'kicks', from: 'Mandatory', to: 'Team Liquid', league: 'EMEA', type: '이적', note: 'Mandatory EMEA 킥오프 본선 진출 기여 후 Team Liquid 2027 주전 복귀 영입', contractTerm: '2027 시즌~', buyout: '비공개', salary: '비공개' },
       { id: 'tr-099', date: '2026-12-16', playerId: 'kachoww', from: 'Fire Flux Esports', to: 'Team Liquid', league: 'EMEA', type: '이적', note: '튀르키예 신예 타격대 Kachoww, Team Liquid 2027 5인 로스터 합류', contractTerm: '2027 시즌~', buyout: '비공개', salary: '비공개' },
@@ -3344,9 +3402,17 @@
     "website": "https://valorantesports.com/partner-teams",
     "websiteLabel": "VCT 공식",
     "country": "🇪🇸",
-    "status": "진행중",
-    "note": "Wo0t·Boo 퇴단 후 RieNs·benjyfishy 잔류 · 잔여 3인 발표 대기",
+    "status": "확정",
+    "note": "12월 17일 chloric(IGL)·hiro·Jamelinho213 영입 발표 · RieNs·benjyfishy 잔류와 함께 2027 5인 로스터 완성",
     "roster": [
+      {
+        "handle": "chloric",
+        "playerId": "chloric",
+        "flag": "🇺🇸",
+        "role": "Controller",
+        "roleKo": "전략가",
+        "isIGL": true
+      },
       {
         "handle": "RieNs",
         "playerId": null,
@@ -3363,6 +3429,22 @@
         "roleKo": "감시자",
         "isIGL": false,
         "photo": "data:image/jpeg;base64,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"
+      },
+      {
+        "handle": "hiro",
+        "playerId": "hiro",
+        "flag": "🇳🇱",
+        "role": "Sentinel",
+        "roleKo": "감시자 / 플렉스",
+        "isIGL": false
+      },
+      {
+        "handle": "Jamelinho213",
+        "playerId": "jamelinho213",
+        "flag": "🇫🇷",
+        "role": "Duelist",
+        "roleKo": "타격대 / 플렉스",
+        "isIGL": false
       }
     ]
   },
@@ -3501,13 +3583,13 @@
     "name": "Xi Lai Gaming (XLG)",
     "coaches": [
       {
-        "handle": "hvoya",
+        "handle": "steady",
         "flag": "🇷🇺",
         "role": "감독"
       },
       {
-        "handle": "steady",
-        "flag": "🇷🇺",
+        "handle": "Century",
+        "flag": "🇨🇳",
         "role": "코치"
       }
     ],
@@ -4439,11 +4521,6 @@
         "handle": "fleecs",
         "flag": "🇹🇷",
         "role": "코치"
-      },
-      {
-        "handle": "baroś",
-        "flag": "🇹🇷",
-        "role": "코치"
       }
     ],
     "league": "EMEA",
@@ -4919,7 +4996,7 @@
       { player: 'lucas', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 180, kd: 0.81, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' }
     ];
 
-    const DATA_VERSION = '2026.12.17-v41';
+    const DATA_VERSION = '2026.12.18-v42';
     let state = {
       players: [],
       transfers: [],
