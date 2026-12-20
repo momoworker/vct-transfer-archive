@@ -1961,10 +1961,16 @@
         achievements: [
           { "year": "2026", "title": "VALORANT Challengers 2026 EMEA LCQ 우승", "team": "Eintracht Frankfurt", "tier": "gold" }
         ]
-      }
+      },
+  {"id":"darker","handle":"Darker","realName":"Juan Sebastián Castro Cicuamia","country":"CO","flag":"🇨🇴","league":"Americas","currentTeam":"KRÜ Esports","status":"Active","role":"Controller / Flex","winnings":"VALORANT Champions 2026 우승","highlight":"LOUD 소속 2026 챔피언스 우승 멤버 · 2026년 12월 19일 KRÜ Esports 2027 주전 공식 합류","photo":"","photos":[],"sourceUrl":"https://liquipedia.net/valorant/Darker","achievements":[{"year":"2026","title":"VALORANT Champions 2026 우승","team":"LOUD","tier":"gold"}]},
+  {"id":"shyy","handle":"Shyy","realName":"Fabian Usnayo","country":"CL","flag":"🇨🇱","league":"Americas","currentTeam":"KRÜ Esports","status":"Active","role":"Flex / Sentinel","winnings":"VCT Americas 2024 Stage 2 3위","highlight":"전 KRÜ·Leviatán·FURIA 베테랑 · 2026년 12월 19일 KRÜ Esports 2027 로스터 공식 복귀","photo":"","photos":[],"sourceUrl":"https://liquipedia.net/valorant/Shyy","achievements":[{"year":"2024","title":"VCT Americas 2024 Stage 2 3위","team":"KRÜ Esports","tier":"bronze"}]},
+  {"id":"verno","handle":"Verno","realName":"Andrew Maust","country":"US","flag":"🇺🇸","league":"Americas","currentTeam":"FA","status":"FA","role":"Initiator","winnings":"VCT Americas 2025~2026 주전 척후대","highlight":"전 MIBR 척후대 · 2026년 12월 18일 MIBR과 공식 결별 후 FA 전환","photo":"","photos":[],"sourceUrl":"https://www.vlr.gg/team/transactions/7386/mibr/","achievements":[]}
     ];
 
     const DEFAULT_TRANSFERS = [
+  {"id":"tr-965","date":"2026-12-19","playerId":"darker","from":"LOUD","to":"KRÜ Esports","league":"Americas","type":"이적","note":"2026 챔피언스 우승 멤버 Darker, KRÜ Esports 2027 시즌 주전 공식 합류 (Liquipedia 확인)","contractTerm":"2027 시즌~","buyout":"FA 영입","salary":"비공개"},
+  {"id":"tr-966","date":"2026-12-19","playerId":"shyy","from":"FURIA","to":"KRÜ Esports","league":"Americas","type":"복귀","note":"전 KRÜ·FURIA 베테랑 Shyy, KRÜ Esports 2027 시즌 공식 복귀 (benG·david·raised 동시 합류)","contractTerm":"2027 시즌~","buyout":"FA 영입","salary":"비공개"},
+  {"id":"tr-967","date":"2026-12-18","playerId":"verno","from":"MIBR","to":"FA","league":"Americas","type":"방출","note":"MIBR 비활성 전환 후 2026년 12월 18일 공식 결별·FA 전환 (VLR.gg 공식 확인)","contractTerm":"-","buyout":"계약 종료","salary":"-"},
       // 2026 Stove League & Recent
       { id: 'tr-094', date: '2026-12-17', playerId: 'chloric', from: 'FA', to: 'Team Heretics', league: 'EMEA', type: '이적', note: 'Team Heretics 2027 시즌 신임 IGL 공식 영입 (Inven Global·Liquipedia 확인)', contractTerm: '2027 시즌~', buyout: 'FA 영입', salary: '비공개' },
       { id: 'tr-095', date: '2026-12-17', playerId: 'hiro', from: 'Natus Vincere', to: 'Team Heretics', league: 'EMEA', type: '이적', note: '전 Fnatic·NAVI 감시자 hiro, Team Heretics 2027 주전 공식 합류', contractTerm: '2027 시즌~', buyout: 'FA 영입', salary: '비공개' },
@@ -3041,20 +3047,72 @@
     "websiteLabel": "VCT 공식",
     "country": "🇧🇷",
     "status": "발표 대기",
-    "note": "aspas·zekken 이적 및 Verno·Mazino 비활성 전환 · Happy 코치 잔류, 2027 공식 로스터 발표 대기",
+    "note": "aspas·zekken·Verno(12/18) 공식 결별 및 Mazino 비활성 전환 · Happy 코치 잔류, 2027 공식 로스터 발표 대기",
     "roster": []
   },
   {
     "id": "kru",
     "name": "KRÜ Esports",
-    "coaches": [],
+    "coaches": [
+      {
+        "handle": "ZONYK",
+        "flag": "🇨🇱",
+        "role": "감독"
+      },
+      {
+        "handle": "Fadeout",
+        "flag": "🇦🇷",
+        "role": "코치"
+      }
+    ],
     "league": "Americas",
-    "website": "https://valorantesports.com/partner-teams",
-    "websiteLabel": "VCT 공식",
+    "website": "https://liquipedia.net/valorant/KR%C3%9C_Esports",
+    "websiteLabel": "팀 프로필",
     "country": "🇦🇷",
-    "status": "발표 대기",
-    "note": "2026 시즌 종료 후 로스터 재편 중 · 2027 공식 로스터 발표 대기",
-    "roster": []
+    "status": "확정",
+    "note": "12월 19일 2027 로스터 공식 확정 · 2026 챔피언스 우승 Darker·복귀 Shyy·david·raised·아카데미 콜업 benG 5인 리빌딩 (공식 IGL 미발표)",
+    "roster": [
+      {
+        "handle": "Shyy",
+        "playerId": "shyy",
+        "flag": "🇨🇱",
+        "role": "Flex",
+        "roleKo": "플렉스",
+        "isIGL": true
+      },
+      {
+        "handle": "Darker",
+        "playerId": "darker",
+        "flag": "🇨🇴",
+        "role": "Controller",
+        "roleKo": "전략가",
+        "isIGL": false
+      },
+      {
+        "handle": "raised",
+        "playerId": null,
+        "flag": "🇧🇷",
+        "role": "Duelist",
+        "roleKo": "타격대",
+        "isIGL": false
+      },
+      {
+        "handle": "david",
+        "playerId": null,
+        "flag": "🇨🇱",
+        "role": "Initiator",
+        "roleKo": "척후대",
+        "isIGL": false
+      },
+      {
+        "handle": "benG",
+        "playerId": null,
+        "flag": "🇨🇱",
+        "role": "Sentinel",
+        "roleKo": "감시자",
+        "isIGL": false
+      }
+    ]
   },
   {
     "id": "vit",
@@ -4512,6 +4570,67 @@
     ]
   },
   {
+    "id": "yfp",
+    "name": "YFP",
+    "coaches": [
+      {
+        "handle": "Ivansk1r",
+        "flag": "🇵🇱",
+        "role": "감독"
+      }
+    ],
+    "league": "Americas",
+    "isQualifier": true,
+    "qualifierBadge": "🌎 LCQ 우승",
+    "website": "https://liquipedia.net/valorant/YFP",
+    "websiteLabel": "팀 프로필",
+    "country": "🇺🇸",
+    "status": "확정",
+    "note": "12월 19일(KST) VCT 2027 Americas LCQ 결승에서 Leones를 3:1 제압(LCQ 비자 이슈로 Saadhak 대타 출전) · flyuh(IGL) 포함 주전 5인 본선 합류",
+    "roster": [
+      {
+        "handle": "flyuh",
+        "playerId": null,
+        "flag": "🇺🇸",
+        "role": "Initiator",
+        "roleKo": "척후대",
+        "isIGL": true
+      },
+      {
+        "handle": "Jerrwin",
+        "playerId": null,
+        "flag": "🇨🇦",
+        "role": "Duelist",
+        "roleKo": "타격대",
+        "isIGL": false
+      },
+      {
+        "handle": "moose",
+        "playerId": null,
+        "flag": "🇨🇦",
+        "role": "Sentinel",
+        "roleKo": "감시자",
+        "isIGL": false
+      },
+      {
+        "handle": "Notexxd",
+        "playerId": null,
+        "flag": "🇧🇲",
+        "role": "Controller",
+        "roleKo": "전략가",
+        "isIGL": false
+      },
+      {
+        "handle": "toozy",
+        "playerId": null,
+        "flag": "🇺🇸",
+        "role": "Flex",
+        "roleKo": "플렉스",
+        "isIGL": false
+      }
+    ]
+  },
+  {
     "id": "mandatory",
     "name": "Mandatory",
     "coaches": [
@@ -5128,7 +5247,7 @@
       { player: 'lucas', team: 'Dragon Ranger Gaming', league: 'CN', flag: '🇨🇳', eventId: 'ev-2026-sem', eventShort: 'Shanghai Masters 26', maps: 2, rounds: null, rating: null, acs: 180, kd: 0.81, kast: null, adr: null, kpr: null, apr: null, fkfd: null, hs: null, kmax: null, vlrUrl: 'https://liquipedia.net/valorant/Shanghai_Esports_Masters/2026/Statistics' }
     ];
 
-    const DATA_VERSION = '2026.12.19-v43';
+    const DATA_VERSION = '2026.12.20-v44';
     let state = {
       players: [],
       transfers: [],
